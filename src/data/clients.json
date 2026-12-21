@@ -1,0 +1,30 @@
+[
+  {
+    "id": "sample-client",
+    "name": "Sample Client Ltd",
+    "logo": "/images/clients/sample-client-logo.png",
+    "website": null,
+    "industry": "Distribution",
+    "country": "Bangladesh",
+    "consentToPublish": false,
+    "projects": [
+      {
+        "title": "Distributor system rollout",
+        "summary": "Sample project summary.",
+        "year": 2026,
+        "serviceIds": ["software-development"],
+        "productId": "xitoss-distributor",
+        "image": "/images/clients/sample-client-project.jpg",
+        "link": null
+      }
+    ],
+    "testimonial": {
+      "quote": "Sample testimonial quote.",
+      "author": "Sample Person",
+      "role": "Managing Director",
+      "photo": "/images/clients/sample-client-person.jpg"
+    },
+    "order": 1,
+    "live": false
+  }
+]

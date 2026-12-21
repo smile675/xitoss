@@ -1,0 +1,150 @@
+[
+  {
+    "id": "softcard",
+    "name": "Softcard",
+    "tagline": "Professional profiles and contact cards behind a printable QR code.",
+    "status": "live",
+    "featured": true,
+    "logo": null,
+    "heroImage": null,
+    "problem": "Printed visiting cards go out of date, and a phone number on paper still has to be typed in by hand. Softcard puts a QR code on the card, flyer or email signature instead. A scan opens a professional profile with a Save contact button, and the owner can change the details at any time without reprinting.",
+    "audience": [
+      "Professionals and employees who use visiting cards",
+      "Freelancers and consultants",
+      "Small business owners"
+    ],
+    "features": [
+      {
+        "icon": "qr-code",
+        "title": "Free static QR codes",
+        "description": "Make a QR code for a contact card, link, Wi-Fi network, event and more, built entirely in the browser. No account needed and nothing is stored."
+      },
+      {
+        "icon": "id-card",
+        "title": "Dynamic profiles",
+        "description": "A profile page behind a permanent QR code. Edit the details at any time and the printed code keeps working."
+      },
+      {
+        "icon": "contact",
+        "title": "Save contact in one tap",
+        "description": "Visitors save the owner's details straight to their phone's contacts, always generated from the current profile."
+      },
+      {
+        "icon": "chart-column",
+        "title": "Views and saves",
+        "description": "See how often a profile is viewed and saved, with daily charts on Premium."
+      },
+      {
+        "icon": "palette",
+        "title": "Designs and themes",
+        "description": "Premium profiles get extra page designs, colour themes, custom QR designs and visiting card designs."
+      }
+    ],
+    "screenshots": [],
+    "pricingModel": "Free Basic plan with up to 3 profiles. Premium is a paid subscription with more profiles, full portfolio sections, designs and statistics. Current prices are on softcard.online.",
+    "cta": {
+      "label": "Visit softcard.online",
+      "href": "https://softcard.online",
+      "external": true
+    },
+    "order": 1,
+    "live": true
+  },
+  {
+    "id": "kebuntrade",
+    "name": "KebunTrade",
+    "tagline": "A B2B marketplace for agricultural and poultry trade in Malaysia.",
+    "status": "coming-soon",
+    "featured": true,
+    "logo": null,
+    "heroImage": null,
+    "problem": "Farms and small producers find buyers mostly through personal contacts, and traders spend time calling around for supply and prices. KebunTrade gives suppliers a public profile and product listings, lets traders send enquiries and receive quotations, and publishes aggregated data on supply, demand and prices.",
+    "audience": [
+      "Suppliers: farms, cooperatives and small processors",
+      "Traders: wholesalers, retailers, restaurants, hotels and exporters"
+    ],
+    "features": [
+      {
+        "icon": "store",
+        "title": "Public marketplace",
+        "description": "Browse, search and filter products and suppliers without an account."
+      },
+      {
+        "icon": "sprout",
+        "title": "Supplier profiles",
+        "description": "Company details, farms, production capacity, certifications and a gallery in one place."
+      },
+      {
+        "icon": "messages-square",
+        "title": "Enquiries and quotations",
+        "description": "Traders send enquiries; suppliers reply with quotations that have a validity date."
+      },
+      {
+        "icon": "file-text",
+        "title": "PDF documents",
+        "description": "Every quotation and document can be downloaded as a PDF with a verification link."
+      },
+      {
+        "icon": "chart-no-axes-combined",
+        "title": "Market data",
+        "description": "Aggregated insights on supply, demand, prices and regions."
+      }
+    ],
+    "screenshots": [],
+    "pricingModel": "[TO CONFIRM: KebunTrade pricing, e.g. free to join with paid supporter slots]",
+    "cta": {
+      "label": "Ask about KebunTrade",
+      "href": "/contact",
+      "external": false
+    },
+    "order": 2,
+    "live": true
+  },
+  {
+    "id": "xitoss-distributor",
+    "name": "Xitoss Distributor",
+    "tagline": "An all-in-one management system for distribution businesses.",
+    "status": "live",
+    "featured": true,
+    "logo": null,
+    "heroImage": null,
+    "problem": "Small and medium distributors that supply the retail market often run products, orders, customers and staff on separate spreadsheets and phone calls. Xitoss Distributor brings them into one system, from showing products to buyers to reporting on sales.",
+    "audience": ["Small and medium distributors supplying the retail market"],
+    "features": [
+      {
+        "icon": "package",
+        "title": "Product showcase",
+        "description": "Show your products and company profile, and receive product requests from potential buyers."
+      },
+      {
+        "icon": "receipt-text",
+        "title": "Orders and sales documents",
+        "description": "Manage orders and create sales documents."
+      },
+      {
+        "icon": "users",
+        "title": "Customer relationships",
+        "description": "Keep customer details and history in one place."
+      },
+      {
+        "icon": "chart-column",
+        "title": "Real-time reports",
+        "description": "Detailed reporting on product and sales performance."
+      },
+      {
+        "icon": "list-checks",
+        "title": "Team tasks",
+        "description": "Oversee internal activities and track employee tasks."
+      }
+    ],
+    "screenshots": [],
+    "pricingModel": "One-time payment with 1 year of free maintenance. We handle the initial setup and deployment. Pricing on request.",
+    "cta": {
+      "label": "Ask for pricing",
+      "href": "/contact",
+      "external": false
+    },
+    "order": 3,
+    "live": true
+  }
+]

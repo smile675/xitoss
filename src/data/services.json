@@ -1,0 +1,69 @@
+[
+  {
+    "id": "software-development",
+    "name": "Software Development",
+    "icon": "code",
+    "summary": "Web applications, business systems and SaaS products.",
+    "description": "We design, build and run software for businesses: from a landing page to a full web application with accounts, payments and reporting. We use the same stack and practices as our own products, so what we deliver is tested, version-controlled and ready to run in production.",
+    "offerings": [
+      "Custom web applications",
+      "SaaS products",
+      "Business management systems",
+      "Landing pages and company websites",
+      "Android and iOS applications",
+      "DevOps, cloud hosting and deployment"
+    ],
+    "deliverables": [
+      "Source-controlled code",
+      "Deployment",
+      "1 year maintenance (licensed products)"
+    ],
+    "engagementModel": "[TO CONFIRM: how software projects are priced and run, e.g. fixed price per scope or monthly]",
+    "image": null,
+    "relatedProductIds": ["softcard", "kebuntrade", "xitoss-distributor"],
+    "order": 1,
+    "live": true
+  },
+  {
+    "id": "data-science",
+    "name": "Data Science",
+    "icon": "chart-line",
+    "summary": "Turning business data into reports, insights and decisions.",
+    "description": "We help businesses collect, clean and understand their data. That can mean a dashboard that shows sales as they happen, a pipeline that brings scattered spreadsheets into one place, or an analysis that answers a specific question about customers, prices or supply.",
+    "offerings": [
+      "Data collection and cleaning",
+      "Dashboards and reporting",
+      "Data pipelines and databases",
+      "Statistical analysis and forecasting"
+    ],
+    "deliverables": [
+      "Clean, documented datasets",
+      "Dashboards or reports",
+      "A written summary of findings"
+    ],
+    "engagementModel": "[TO CONFIRM: how data projects are priced and run]",
+    "image": null,
+    "relatedProductIds": ["kebuntrade"],
+    "order": 2,
+    "live": true
+  },
+  {
+    "id": "research-and-development",
+    "name": "Research & Development",
+    "icon": "flask-conical",
+    "summary": "Researching a problem and turning the answer into a working product.",
+    "description": "Before building, we research: the market, the users, existing solutions and what the data says. We then prototype, test with real users and turn what works into a product. This is how we build our own products, and we offer the same process to partners.",
+    "offerings": [
+      "Market and user research",
+      "Feasibility studies",
+      "Prototypes and proofs of concept",
+      "Research publications"
+    ],
+    "deliverables": ["Research report", "Working prototype", "Recommendations for the next step"],
+    "engagementModel": "[TO CONFIRM: how research projects are priced and run]",
+    "image": null,
+    "relatedProductIds": [],
+    "order": 3,
+    "live": true
+  }
+]

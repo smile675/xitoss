@@ -1,0 +1,14 @@
+[
+  {
+    "id": "sample-research",
+    "topic": "Sample research title",
+    "abstract": "Short abstract of the research. Replace this object with a real publication, add its image to public/images/research/ and set live to true.",
+    "link": "https://example.org/sample-research",
+    "image": "/images/research/sample-research.jpg",
+    "publishedDate": null,
+    "authors": ["Ismail Hossain"],
+    "tags": [],
+    "order": 1,
+    "live": false
+  }
+]
