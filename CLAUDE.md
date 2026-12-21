@@ -1,10 +1,13 @@
 # Xitoss website — instructions for Claude
+
 Read before any work:
+
 1. docs/WEBSITE_SPEC.md — pages, content, data model (source of truth)
 2. docs/DESIGN.md — visual rules and tokens
 3. docs/DEVELOPMENT_GUIDE.md — Git workflow and build plan
 
 Hard rules:
+
 - The production branch is `master` (not `main`). Never commit, push or merge to `master`. Never force-push.
 - Always work on a branch from `development` named per the guide (feature/, content/, fix/, docs/, chore/).
 - Run `git branch --show-current` before committing.
