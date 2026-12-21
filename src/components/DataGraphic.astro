@@ -1,0 +1,72 @@
+---
+// Decorative data-style illustration for the Home hero (DESIGN §8): a grid, bars and a
+// trend line in brand colours. Abstract and minimal; hidden from screen readers.
+const bars = [38, 52, 44, 66, 58, 80, 72, 96];
+const points = [
+  [20, 170],
+  [80, 150],
+  [140, 158],
+  [200, 120],
+  [260, 128],
+  [320, 92],
+  [380, 70],
+  [440, 44],
+];
+const line = points.map(([x, y]) => `${x},${y}`).join(' ');
+---
+
+<svg
+  viewBox="0 0 460 300"
+  class="h-auto w-full"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+  role="presentation"
+>
+  <g stroke="var(--color-line-dark)" stroke-width="1">
+    {[40, 90, 140, 190, 240].map((y) => (
+      <line x1="0" y1={y} x2="460" y2={y} />
+    ))}
+    {[60, 120, 180, 240, 300, 360, 420].map((x) => (
+      <line x1={x} y1="20" x2={x} y2="260" />
+    ))}
+  </g>
+  <g>
+    {bars.map((h, i) => (
+      <rect
+        x={i * 55 + 14}
+        y={260 - h * 1.6}
+        width="28"
+        height={h * 1.6}
+        rx="4"
+        fill={i === bars.length - 1 ? 'var(--color-highlight)' : 'var(--color-accent)'}
+        opacity={i === bars.length - 1 ? 1 : 0.5}
+      />
+    ))}
+  </g>
+  <polyline
+    points={line}
+    stroke="var(--color-accent-soft)"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  {points.map(([x, y], i) => (
+    <circle
+      cx={x}
+      cy={y}
+      r={i === points.length - 1 ? 6 : 3.5}
+      fill="var(--color-ink)"
+      stroke="var(--color-accent-soft)"
+      stroke-width="2.5"
+    />
+  ))}
+  <line
+    x1="0"
+    y1="260"
+    x2="460"
+    y2="260"
+    stroke="var(--color-text-muted-dark)"
+    stroke-width="1.5"
+  />
+</svg>

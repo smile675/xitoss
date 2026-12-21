@@ -7,16 +7,17 @@
     "countryCode": "BD",
     "legalEntity": "Xitoss (Sole Proprietorship)",
     "address": {
-      "line1": "[TO CONFIRM: street address]",
+      "line1": "House 12, College Road",
       "city": "Sonaimuri",
       "district": "Noakhali",
-      "postalCode": "[TO CONFIRM: postal code]",
+      "postalCode": "3860",
       "country": "Bangladesh"
     },
-    "mapUrl": null,
-    "image": null,
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sonaimuri+Noakhali+Bangladesh",
+    "image": "/images/branches/bd-head-office.jpg",
     "order": 1,
-    "live": true
+    "live": true,
+    "sample": true
   },
   {
     "id": "my-kuala-lumpur",

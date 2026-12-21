@@ -10,11 +10,13 @@
  *
  * The first call also checks things the schemas can't: every reference between files
  * (relatedProductIds, branchId, productId, serviceIds) must point to an existing id, and
- * every icon must be a Lucide icon name.
+ * every icon must be a Lucide icon name (or a Simple Icons slug for technologies).
  * A broken reference throws, which fails `npm run build`.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { isIconName } from './icons';
+import { isBrandIcon } from './brand-icons';
+import { isProductionBuild } from './env';
 
 /** collections whose items have `id`, `order` and `live` */
 export type ItemCollection =
@@ -27,7 +29,28 @@ export type ItemCollection =
   | 'licenses'
   | 'clients'
   | 'research'
-  | 'faqs';
+  | 'faqs'
+  | 'stats'
+  | 'reasons'
+  | 'industries'
+  | 'technologies';
+
+const ALL_ITEM_COLLECTIONS: ItemCollection[] = [
+  'services',
+  'products',
+  'process',
+  'branches',
+  'contacts',
+  'social',
+  'licenses',
+  'clients',
+  'research',
+  'faqs',
+  'stats',
+  'reasons',
+  'industries',
+  'technologies',
+];
 
 export type Item<C extends ItemCollection> = CollectionEntry<C>['data'];
 
@@ -125,6 +148,18 @@ async function validateReferences(): Promise<void> {
       checkIcon(feature.icon, `products.json "${data.id}" features[${i}]`);
     });
   }
+  for (const name of ['reasons', 'industries'] as const) {
+    for (const { data } of await getCollection(name)) {
+      checkIcon(data.icon, `${name}.json "${data.id}"`);
+    }
+  }
+  for (const { data } of await getCollection('technologies')) {
+    if (!isBrandIcon(data.icon)) {
+      errors.push(
+        `technologies.json "${data.id}" icon "${data.icon}" is not a Simple Icons slug (see https://simpleicons.org)`,
+      );
+    }
+  }
   for (const { data } of await getCollection('services')) {
     checkIcon(data.icon, `services.json "${data.id}"`);
     for (const ref of data.relatedProductIds) {
@@ -148,6 +183,18 @@ async function validateReferences(): Promise<void> {
       }
     });
   }
+  // Release guard: sample data must never reach the live site.
+  if (isProductionBuild()) {
+    const names = ['site', 'company', ...ALL_ITEM_COLLECTIONS] as const;
+    for (const name of names) {
+      for (const { data } of await getCollection(name)) {
+        if ((data as { sample?: boolean }).sample) {
+          errors.push(`${name}.json "${data.id}" is still marked "sample": true`);
+        }
+      }
+    }
+  }
+
   if (errors.length > 0) {
     throw new Error(`Invalid data in src/data:\n  - ${errors.join('\n  - ')}`);
   }

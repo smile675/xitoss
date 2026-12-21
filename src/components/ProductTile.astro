@@ -1,0 +1,44 @@
+---
+// Compact product card for the Home page: picture, name and status, tagline,
+// up to three features as a checklist, and links.
+import Badge from './Badge.astro';
+import Icon from './Icon.astro';
+import ProductVisual from './ProductVisual.astro';
+import type { Item } from '../lib/data';
+
+interface Props {
+  product: Item<'products'>;
+}
+
+const { product } = Astro.props;
+const features = product.features.slice(0, 3);
+---
+
+<article class="group relative flex h-full flex-col rounded-feature border border-line bg-surface p-4 transition-[border-color,box-shadow] hover:border-accent hover:shadow-[0_6px_24px_-12px_rgb(11_18_32/0.18)]">
+  <ProductVisual product={product} class="h-[220px]" />
+  <div class="flex flex-1 flex-col px-2 pt-5 pb-2">
+    <div class="flex flex-wrap items-center gap-2.5">
+      <h3 class="text-h3">
+        <a href={`/products/${product.id}`} class="after:absolute after:inset-0 focus:outline-none">
+          {product.name}
+        </a>
+      </h3>
+      <Badge status={product.status} />
+    </div>
+    <p class="mt-2 text-body text-text-muted">{product.tagline}</p>
+    <ul class="mt-4 space-y-2 text-[15px] leading-snug text-text">
+      {features.map((feature) => (
+        <li class="flex gap-2.5">
+          <Icon name="circle-check" size={20} class="mt-px text-accent-strong" />
+          <span>{feature.title}</span>
+        </li>
+      ))}
+    </ul>
+    <span
+      class="mt-auto inline-flex items-center gap-1.5 pt-5 font-semibold text-accent-strong"
+      aria-hidden="true"
+    >
+      Learn more <span class="transition-transform group-hover:translate-x-0.5">→</span>
+    </span>
+  </div>
+</article>

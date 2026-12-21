@@ -12,12 +12,14 @@
     "preview": "astro preview",
     "check": "astro check && eslint . && prettier --check .",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "check:release": "node scripts/check-release.mjs"
   },
   "dependencies": {
     "@lucide/astro": "^1.94.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
+    "simple-icons": "^16.41.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

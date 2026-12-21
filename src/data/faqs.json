@@ -43,5 +43,65 @@
     "productId": "softcard",
     "order": 5,
     "live": true
+  },
+  {
+    "id": "payment-methods",
+    "question": "Which payment methods do you accept?",
+    "answer": "Bank transfer for projects and licences. Softcard Premium is paid online by card through our payment provider.",
+    "category": "billing",
+    "productId": null,
+    "order": 6,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "maintenance-after-year-one",
+    "question": "What happens after the first year of maintenance?",
+    "answer": "You can continue with a yearly maintenance plan, or keep using the software without it. We will send the options before the free year ends.",
+    "category": "billing",
+    "productId": null,
+    "order": 7,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "source-code-ownership",
+    "question": "Do we own the source code of a custom project?",
+    "answer": "For custom projects, yes: the code is handed over in a repository you control. Our own products are licensed, not sold.",
+    "category": "general",
+    "productId": null,
+    "order": 8,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "support-channels",
+    "question": "Which support channels are available?",
+    "answer": "Email and WhatsApp for all customers. Product-specific help is also available inside each product.",
+    "category": "support",
+    "productId": null,
+    "order": 9,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "kebuntrade-launch",
+    "question": "When will KebunTrade launch?",
+    "answer": "KebunTrade is in its final stage of development. Contact us to be told when it opens for suppliers and traders.",
+    "category": "products",
+    "productId": "kebuntrade",
+    "order": 10,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "distributor-setup-time",
+    "question": "How long does it take to set up Xitoss Distributor?",
+    "answer": "Most setups take one to two weeks, including importing your products and customers and training your team.",
+    "category": "products",
+    "productId": "xitoss-distributor",
+    "order": 11,
+    "live": true,
+    "sample": true
   }
 ]

@@ -1,0 +1,31 @@
+---
+// Home hero illustration: the Distributor dashboard with a Softcard phone in front and
+// two small floating cards. Decorative only.
+import DistributorMockup from './mockups/DistributorMockup.astro';
+import SoftcardMockup from './mockups/SoftcardMockup.astro';
+import Icon from './Icon.astro';
+---
+
+<div class="relative mx-auto w-full max-w-[560px] pb-10 lg:pb-6" aria-hidden="true">
+  <div class="rounded-feature border border-line-dark bg-ink-2 p-3 md:p-4">
+    <DistributorMockup />
+  </div>
+  <div class="absolute right-0 bottom-0 w-[30%] lg:right-[-4%] drop-shadow-[0_18px_30px_rgb(0_0_0/0.45)]">
+    <SoftcardMockup />
+  </div>
+  <div class="absolute top-[54%] left-[-4%] hidden items-center gap-2.5 rounded-card border border-line-dark bg-ink px-3.5 py-2.5 sm:flex">
+    <span class="flex size-8 items-center justify-center rounded-btn bg-accent-deep text-accent-soft">
+      <Icon name="chart-line" size={20} />
+    </span>
+    <span class="block">
+      <span class="block h-2 w-16 rounded-pill bg-text-muted-dark/60"></span>
+      <span class="mt-1.5 block h-2 w-10 rounded-pill bg-accent-soft"></span>
+    </span>
+  </div>
+  <div class="absolute top-[-4%] right-[18%] hidden items-center gap-2 rounded-card border border-line-dark bg-ink px-3 py-2 sm:flex">
+    <span class="flex size-7 items-center justify-center rounded-btn bg-highlight text-ink">
+      <Icon name="qr-code" size={20} />
+    </span>
+    <span class="block h-2 w-12 rounded-pill bg-text-muted-dark/60"></span>
+  </div>
+</div>

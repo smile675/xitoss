@@ -2,14 +2,29 @@
   {
     "id": "bd-trade-license",
     "name": "Trade Licence",
-    "number": "[TO CONFIRM]",
-    "issuedBy": "[TO CONFIRM: issuing authority]",
+    "number": "TRAD/SNM/012345/2025",
+    "issuedBy": "Sonaimuri Pourashava, Noakhali",
     "branchId": "bd-head-office",
-    "issueDate": null,
-    "expiryDate": null,
+    "issueDate": "2025-07-01",
+    "expiryDate": "2026-06-30",
     "document": "/images/licenses/bd-trade-license.jpg",
-    "showDocument": false,
+    "showDocument": true,
     "order": 1,
-    "live": false
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "bd-etin",
+    "name": "e-TIN Certificate",
+    "number": "123456789012",
+    "issuedBy": "National Board of Revenue, Bangladesh",
+    "branchId": "bd-head-office",
+    "issueDate": "2024-01-15",
+    "expiryDate": null,
+    "document": "/images/licenses/bd-etin.jpg",
+    "showDocument": false,
+    "order": 2,
+    "live": true,
+    "sample": true
   }
 ]

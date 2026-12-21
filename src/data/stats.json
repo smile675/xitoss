@@ -1,0 +1,30 @@
+[
+  {
+    "id": "years",
+    "countFrom": 2021,
+    "label": "Years building software",
+    "order": 1,
+    "live": true
+  },
+  {
+    "id": "projects",
+    "value": "50+",
+    "label": "Projects delivered",
+    "order": 2,
+    "live": true
+  },
+  {
+    "id": "clients",
+    "value": "20+",
+    "label": "Clients served",
+    "order": 3,
+    "live": true
+  },
+  {
+    "id": "countries",
+    "value": "2",
+    "label": "Countries",
+    "order": 4,
+    "live": true
+  }
+]

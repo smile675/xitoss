@@ -4,6 +4,39 @@
     "platform": "linkedin",
     "url": "https://www.linkedin.com/company/xitoss",
     "order": 1,
-    "live": false
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "facebook",
+    "platform": "facebook",
+    "url": "https://www.facebook.com/xitoss",
+    "order": 2,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "x",
+    "platform": "x",
+    "url": "https://x.com/xitoss",
+    "order": 3,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "youtube",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/@xitoss",
+    "order": 4,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "github",
+    "platform": "github",
+    "url": "https://github.com/xitoss",
+    "order": 5,
+    "live": true,
+    "sample": true
   }
 ]

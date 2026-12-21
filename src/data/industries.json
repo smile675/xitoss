@@ -1,0 +1,70 @@
+[
+  {
+    "id": "agriculture",
+    "icon": "sprout",
+    "name": "Agriculture & food supply",
+    "description": "Farms, cooperatives, processors and the traders who buy from them.",
+    "order": 1,
+    "live": true
+  },
+  {
+    "id": "distribution",
+    "icon": "truck",
+    "name": "Distribution & wholesale",
+    "description": "Distributors supplying products to the retail market.",
+    "order": 2,
+    "live": true
+  },
+  {
+    "id": "professionals",
+    "icon": "briefcase-business",
+    "name": "Professionals & SMEs",
+    "description": "Professionals, consultants and small businesses that need to be easy to find and contact.",
+    "order": 3,
+    "live": true
+  },
+  {
+    "id": "retail",
+    "icon": "store",
+    "name": "Retail",
+    "description": "Shops and retailers buying from suppliers and distributors.",
+    "order": 4,
+    "live": true
+  },
+  {
+    "id": "accounting",
+    "icon": "calculator",
+    "name": "Accounting",
+    "description": "Bookkeeping, payroll and financial reporting.",
+    "order": 5,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "e-commerce",
+    "icon": "shopping-cart",
+    "name": "E-commerce",
+    "description": "Online shops and marketplaces.",
+    "order": 6,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "education",
+    "icon": "graduation-cap",
+    "name": "Education",
+    "description": "Schools, training providers and learning platforms.",
+    "order": 7,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "healthcare",
+    "icon": "heart-pulse",
+    "name": "Healthcare",
+    "description": "Clinics and healthcare providers.",
+    "order": 8,
+    "live": true,
+    "sample": true
+  }
+]

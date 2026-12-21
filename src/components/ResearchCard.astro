@@ -1,0 +1,41 @@
+---
+// DESIGN §7 research card: 16:9 image, topic (H3), abstract clamped to 3 lines, date,
+// "Read publication ↗" (external, new tab).
+import Img from './Img.astro';
+import TextLink from './TextLink.astro';
+import type { Item } from '../lib/data';
+
+interface Props {
+  item: Item<'research'>;
+  headingLevel?: 2 | 3;
+}
+
+const { item, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const date = item.publishedDate
+  ? new Date(`${item.publishedDate}T00:00:00Z`).toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    })
+  : null;
+---
+
+<article class="flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface">
+  <Img src={item.image} alt="" label={item.topic} width={1600} height={900} class="rounded-none" />
+  <div class="flex flex-1 flex-col p-6">
+    {date && (
+      <time datetime={item.publishedDate} class="text-small text-text-muted">
+        {date}
+      </time>
+    )}
+    <Heading class:list={['text-h3', { 'mt-2': date }]}>{item.topic}</Heading>
+    <div class="mt-3 flex-1">
+      <p class="line-clamp-3 text-body text-text-muted">{item.abstract}</p>
+    </div>
+    <TextLink href={item.link} external class="mt-4">
+      Read publication<span class="sr-only">: {item.topic}</span>
+    </TextLink>
+  </div>
+</article>
