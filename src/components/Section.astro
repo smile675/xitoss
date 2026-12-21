@@ -1,0 +1,57 @@
+---
+// A page section with optional eyebrow, title and intro (DESIGN §5, §6).
+// tone: "light" (page bg), "white" (surface) or "dark" (ink).
+interface Props {
+  id?: string;
+  tone?: 'light' | 'white' | 'dark';
+  eyebrow?: string;
+  title?: string;
+  intro?: string;
+  /** centre the heading block */
+  center?: boolean;
+  class?: string;
+}
+
+const { id, tone = 'light', eyebrow, title, intro, center = false, class: className } = Astro.props;
+const dark = tone === 'dark';
+const headingId = id && title ? `${id}-title` : undefined;
+---
+
+<section
+  id={id}
+  aria-labelledby={headingId}
+  class:list={[
+    'section-y',
+    { 'bg-bg': tone === 'light', 'bg-surface': tone === 'white', 'bg-ink': dark },
+    className,
+  ]}
+>
+  <div class="container-site">
+    {(eyebrow || title || intro) && (
+      <div class:list={['mb-10 md:mb-12', { 'mx-auto text-center': center }]}>
+        {eyebrow && (
+          <p class:list={['text-eyebrow', dark ? 'text-accent-soft' : 'text-accent-strong']}>
+            {eyebrow}
+          </p>
+        )}
+        {title && (
+          <h2 id={headingId} class:list={['text-h2', { 'mt-3': eyebrow, 'text-white': dark }]}>
+            {title}
+          </h2>
+        )}
+        {intro && (
+          <p
+            class:list={[
+              'mt-4 max-w-intro text-body-lg',
+              { 'mx-auto': center },
+              dark ? 'text-text-muted-dark' : 'text-text-muted',
+            ]}
+          >
+            {intro}
+          </p>
+        )}
+      </div>
+    )}
+    <slot />
+  </div>
+</section>

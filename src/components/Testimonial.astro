@@ -1,0 +1,49 @@
+---
+// DESIGN §7 testimonial: quote in body-large, author photo 48 px round, name and role.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {
+  quote: string;
+  author: string;
+  role: string;
+  photo?: string | null;
+}
+
+const { quote, author, role, photo } = Astro.props;
+const hasPhoto = Boolean(photo) && existsSync(join(process.cwd(), 'public', photo!));
+const initials = author
+  .split(/\s+/)
+  .map((part) => part.charAt(0))
+  .slice(0, 2)
+  .join('');
+---
+
+<figure class="rounded-card border border-line bg-surface p-8">
+  <blockquote class="text-body-lg text-text">
+    <p>“{quote}”</p>
+  </blockquote>
+  <figcaption class="mt-6 flex items-center gap-3">
+    {hasPhoto ? (
+      <img
+        src={photo}
+        alt=""
+        width="48"
+        height="48"
+        loading="lazy"
+        class="size-12 rounded-full object-cover"
+      />
+    ) : (
+      <span
+        class="flex size-12 items-center justify-center rounded-full bg-frame font-semibold text-accent-strong"
+        aria-hidden="true"
+      >
+        {initials}
+      </span>
+    )}
+    <span>
+      <span class="block font-semibold text-text">{author}</span>
+      <span class="block text-small text-text-muted">{role}</span>
+    </span>
+  </figcaption>
+</figure>
