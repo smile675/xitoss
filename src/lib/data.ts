@@ -9,10 +9,12 @@
  * Never filter by `live` by hand. Clients also need `consentToPublish: true` to count as live.
  *
  * The first call also checks things the schemas can't: every reference between files
- * (relatedProductIds, branchId, productId, serviceIds) must point to an existing id.
+ * (relatedProductIds, branchId, productId, serviceIds) must point to an existing id, and
+ * every icon must be a Lucide icon name.
  * A broken reference throws, which fails `npm run build`.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { isIconName } from './icons';
 
 /** collections whose items have `id`, `order` and `live` */
 export type ItemCollection =
@@ -110,7 +112,21 @@ async function validateReferences(): Promise<void> {
     }
   };
 
+  const checkIcon = (name: string, where: string) => {
+    if (!isIconName(name)) {
+      errors.push(
+        `${where} icon "${name}" is not a Lucide icon name (see https://lucide.dev/icons)`,
+      );
+    }
+  };
+
+  for (const { data } of await getCollection('products')) {
+    data.features.forEach((feature, i) => {
+      checkIcon(feature.icon, `products.json "${data.id}" features[${i}]`);
+    });
+  }
   for (const { data } of await getCollection('services')) {
+    checkIcon(data.icon, `services.json "${data.id}"`);
     for (const ref of data.relatedProductIds) {
       check(productIds, ref, `services.json "${data.id}" relatedProductIds`, 'products');
     }
@@ -133,6 +149,6 @@ async function validateReferences(): Promise<void> {
     });
   }
   if (errors.length > 0) {
-    throw new Error(`Invalid references in src/data:\n  - ${errors.join('\n  - ')}`);
+    throw new Error(`Invalid data in src/data:\n  - ${errors.join('\n  - ')}`);
   }
 }

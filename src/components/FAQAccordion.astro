@@ -1,0 +1,30 @@
+---
+// DESIGN §7 FAQ accordion: native <details>/<summary> (accessible, works without JS);
+// the chevron rotates when open.
+import Icon from './Icon.astro';
+import type { Item } from '../lib/data';
+
+interface Props {
+  faqs: Item<'faqs'>[];
+}
+
+const { faqs } = Astro.props;
+---
+
+<div class="divide-y divide-line rounded-card border border-line bg-surface">
+  {faqs.map((faq) => (
+    <details class="group" id={`faq-${faq.id}`}>
+      <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 font-display text-[18px] leading-snug font-semibold text-text md:px-8 [&::-webkit-details-marker]:hidden">
+        {faq.question}
+        <Icon
+          name="chevron-down"
+          size={20}
+          class="text-accent-strong transition-transform group-open:rotate-180"
+        />
+      </summary>
+      <div class="px-6 pb-6 text-body text-text-muted md:px-8">
+        <p class="max-w-prose">{faq.answer}</p>
+      </div>
+    </details>
+  ))}
+</div>

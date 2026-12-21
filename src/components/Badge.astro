@@ -1,0 +1,25 @@
+---
+// Product status badge (DESIGN §3, §7). The text always says the status.
+interface Props {
+  status: 'live' | 'beta' | 'coming-soon';
+  class?: string;
+}
+
+const { status, class: className } = Astro.props;
+const styles = {
+  live: { label: 'Live', cls: 'bg-status-live-bg text-status-live-text' },
+  beta: { label: 'Beta', cls: 'bg-status-beta-bg text-status-beta-text' },
+  'coming-soon': { label: 'Coming soon', cls: 'bg-status-soon-bg text-status-soon-text' },
+} as const;
+const { label, cls } = styles[status];
+---
+
+<span
+  class:list={[
+    'inline-flex items-center rounded-pill px-2.5 py-[5px] text-[13px] leading-none font-semibold whitespace-nowrap',
+    cls,
+    className,
+  ]}
+>
+  {label}
+</span>

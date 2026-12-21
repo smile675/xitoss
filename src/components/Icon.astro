@@ -1,0 +1,27 @@
+---
+// A Lucide icon by name (DESIGN §8: 1.8 stroke; sizes 20/24/40). Decorative by default.
+import { findIcon } from '../lib/icons';
+
+interface Props {
+  name: string;
+  size?: 20 | 24 | 40;
+  class?: string;
+  /** accessible label; omit for decorative icons (the default) */
+  label?: string;
+}
+
+const { name, size = 24, class: className, label } = Astro.props;
+const LucideIcon = findIcon(name);
+if (!LucideIcon) {
+  throw new Error(`Unknown Lucide icon "${name}" (see https://lucide.dev/icons)`);
+}
+---
+
+<LucideIcon
+  size={size}
+  stroke-width={1.8}
+  class:list={['shrink-0', className]}
+  aria-hidden={label ? undefined : 'true'}
+  aria-label={label}
+  role={label ? 'img' : undefined}
+/>
