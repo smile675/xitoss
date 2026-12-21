@@ -1,0 +1,19 @@
+---
+// Floating WhatsApp button (owner request), from the primary WhatsApp entry in contacts.json.
+import Icon from './Icon.astro';
+import { getLive } from '../lib/data';
+
+const whatsapp = (await getLive('contacts')).find((c) => c.type === 'whatsapp' && c.primary);
+---
+
+{whatsapp && (
+  <a
+    href={whatsapp.href}
+    target="_blank"
+    rel="noopener"
+    class="fixed right-4 bottom-4 z-40 inline-flex size-14 items-center justify-center rounded-pill bg-accent-strong text-white shadow-[0_8px_24px_-8px_rgb(11_18_32/0.5)] transition-colors hover:bg-accent-deep md:right-6 md:bottom-6"
+  >
+    <Icon name="message-circle" size={24} />
+    <span class="sr-only">Chat with us on WhatsApp (opens in new tab)</span>
+  </a>
+)}

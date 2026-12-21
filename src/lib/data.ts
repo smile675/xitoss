@@ -10,11 +10,12 @@
  *
  * The first call also checks things the schemas can't: every reference between files
  * (relatedProductIds, branchId, productId, serviceIds) must point to an existing id, and
- * every icon must be a Lucide icon name.
+ * every icon must be a Lucide icon name (or a Simple Icons slug for technologies).
  * A broken reference throws, which fails `npm run build`.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { isIconName } from './icons';
+import { isBrandIcon } from './brand-icons';
 
 /** collections whose items have `id`, `order` and `live` */
 export type ItemCollection =
@@ -27,7 +28,11 @@ export type ItemCollection =
   | 'licenses'
   | 'clients'
   | 'research'
-  | 'faqs';
+  | 'faqs'
+  | 'stats'
+  | 'reasons'
+  | 'industries'
+  | 'technologies';
 
 export type Item<C extends ItemCollection> = CollectionEntry<C>['data'];
 
@@ -124,6 +129,18 @@ async function validateReferences(): Promise<void> {
     data.features.forEach((feature, i) => {
       checkIcon(feature.icon, `products.json "${data.id}" features[${i}]`);
     });
+  }
+  for (const name of ['reasons', 'industries'] as const) {
+    for (const { data } of await getCollection(name)) {
+      checkIcon(data.icon, `${name}.json "${data.id}"`);
+    }
+  }
+  for (const { data } of await getCollection('technologies')) {
+    if (!isBrandIcon(data.icon)) {
+      errors.push(
+        `technologies.json "${data.id}" icon "${data.icon}" is not a Simple Icons slug (see https://simpleicons.org)`,
+      );
+    }
   }
   for (const { data } of await getCollection('services')) {
     checkIcon(data.icon, `services.json "${data.id}"`);

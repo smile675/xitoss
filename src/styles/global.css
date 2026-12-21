@@ -153,11 +153,11 @@
   }
 }
 
-/* section padding: 64 px mobile, 96 px desktop */
+/* section padding: 56 px mobile, 80 px desktop (compact, owner decision 2026-12-22) */
 @utility section-y {
-  padding-block: 64px;
+  padding-block: 56px;
   @media (width >= theme(--breakpoint-md)) {
-    padding-block: 96px;
+    padding-block: 80px;
   }
 }
 

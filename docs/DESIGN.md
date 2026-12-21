@@ -95,7 +95,7 @@
 
 - **Container:** max-width 1200 px, side padding 24 px (16 px under 480 px).
 - **Spacing scale (px):** 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, 104.
-- **Section padding:** 96–104 px top and bottom on desktop, 64 px on mobile.
+- **Section padding:** 80 px top and bottom on desktop, 56 px on mobile (compact; owner decision 2026-12-22, was 96–104 / 64).
 - **Grid:** cards use `repeat(auto-fit, minmax(280px, 1fr))` with a 20 px gap, so the layout adapts without breakpoint-specific code.
 - **Breakpoints:** `sm 640`, `md 768`, `lg 1024`, `xl 1280`. Design mobile-first.
 - **Radius:** buttons 8 px; cards 14 px; large feature cards 16 px; CTA band 20 px; badges full pill.
@@ -132,6 +132,12 @@ Pages alternate **dark (ink)** and **light (bg)** sections to create rhythm:
 | **Contact form** | Visible `<label>` for every field; 48 px inputs; inline error messages; success and failure states; consent checkbox required. |
 | **Footer** | Dark ink; logo and motto; 3 link columns; social icons (24 px, `aria-label`); a divider, then the copyright line. |
 | **Page header (inner)** | Dark ink; eyebrow; H1; intro max 640 px wide. |
+| **Product tile (Home)** | White card, radius 16, padding 16; picture area 220 px tall (screenshot, else drawn mockup on `--color-frame`); name + badge; tagline; 3 feature ticks; whole card is the link. |
+| **Drawn mockups** | Flat SVG illustrations of Softcard (phone), KebunTrade (browser) and Xitoss Distributor (dashboard) in brand colours, no gradients, no invented numbers. Stand-ins until real screenshots exist. |
+| **Stats row** | Up to 4 cells divided by 1 px lines; value in Space Grotesk 32 px bold, label small below. On dark in the hero. |
+| **Reason tile / industry tile** | Reasons: grid of cells divided by 1 px lines, 24 px icon, 18 px title, 15 px text. Industries: bordered card, 44 px icon square on `--color-frame`, title and short text. |
+| **Technology logo** | Simple Icons logo, 28 px, monochrome (`--color-text-muted-dark`, white on hover), name below, in a dark bordered tile. No brand colours. |
+| **Floating WhatsApp button** | 56 px circle, bottom-right (16 px, 24 px from md), `--color-accent-strong`, message icon, screen-reader label; z-index below the mobile menu. |
 
 ---
 

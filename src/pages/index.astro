@@ -1,32 +1,56 @@
 ---
-// Home (WEBSITE_SPEC §4.1). Section rhythm (DESIGN §6): dark hero → services → products →
-// dark "How we work" → clients / research (only when live) → CTA band → footer.
+// Home (WEBSITE_SPEC §4.1, compact v2). Dense, information-rich, with drawn product graphics.
+// Rhythm: dark hero + stats → services → products → why choose us → dark "How we work" +
+// technology stack → industries → clients / research (when live) → FAQ preview → CTA band.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import Button from '../components/Button.astro';
 import TextLink from '../components/TextLink.astro';
+import Icon from '../components/Icon.astro';
+import HeroVisual from '../components/HeroVisual.astro';
+import StatsRow from '../components/StatsRow.astro';
 import ServiceCard from '../components/ServiceCard.astro';
-import ProductCard from '../components/ProductCard.astro';
+import ProductTile from '../components/ProductTile.astro';
 import Step from '../components/Step.astro';
+import TechLogo from '../components/TechLogo.astro';
 import ResearchCard from '../components/ResearchCard.astro';
 import ClientLogos from '../components/ClientLogos.astro';
-import DataGraphic from '../components/DataGraphic.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
 import CTABand from '../components/CTABand.astro';
 import { getCompany, getLive } from '../lib/data';
 import { getOrganizationJsonLd } from '../lib/seo';
 
-const [company, services, products, steps, clients, research, organization] = await Promise.all([
+const [
+  company,
+  stats,
+  services,
+  products,
+  reasons,
+  steps,
+  technologies,
+  industries,
+  clients,
+  research,
+  faqs,
+  organization,
+] = await Promise.all([
   getCompany(),
+  getLive('stats'),
   getLive('services'),
   getLive('products'),
+  getLive('reasons'),
   getLive('process'),
+  getLive('technologies'),
+  getLive('industries'),
   getLive('clients'),
   getLive('research'),
+  getLive('faqs'),
   getOrganizationJsonLd(),
 ]);
 
 const featured = products.filter((product) => product.featured);
 const latestResearch = research.slice(0, 3);
+const topFaqs = faqs.filter((faq) => faq.productId === null).slice(0, 4);
 
 // The motto is two sentences; the second is set in the soft accent (DESIGN §3).
 const [mottoFirst, ...mottoRest] = company.motto.split(/(?<=\.)\s+/);
@@ -36,69 +60,123 @@ const mottoSecond = mottoRest.join(' ');
 <BaseLayout jsonLd={[organization]}>
   <!-- 1. Hero -->
   <section class="overflow-hidden bg-ink" aria-labelledby="hero-title">
-    <div class="container-site grid items-center gap-12 pt-14 pb-20 md:pt-20 md:pb-28 lg:grid-cols-[1.15fr_1fr]">
-      <div>
-        <p class="text-eyebrow text-accent-soft">Software · Data Science · R&amp;D</p>
-        <h1 id="hero-title" class="mt-5 text-display text-white">
-          {mottoFirst}
-          {mottoSecond && <span class="block text-accent-soft">{mottoSecond}</span>}
-        </h1>
-        <p class="mt-6 max-w-intro text-body-lg text-text-muted-dark">{company.shortDescription}</p>
-        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-          {products.length > 0 && <Button href="/products">Explore our products</Button>}
-          <Button href="/contact" variant="secondary" onDark>
-            Start a project
-          </Button>
+    <div class="container-site pt-12 pb-14 md:pt-16 md:pb-20">
+      <div class="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
+        <div>
+          <p class="text-eyebrow text-accent-soft">Software · Data Science · R&amp;D</p>
+          <h1 id="hero-title" class="mt-5 text-display text-white">
+            {mottoFirst}
+            {mottoSecond && <span class="block text-accent-soft">{mottoSecond}</span>}
+          </h1>
+          <p class="mt-6 max-w-intro text-body-lg text-text-muted-dark">
+            {company.shortDescription}
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            {products.length > 0 && <Button href="/products">Explore our products</Button>}
+            <Button href="/contact" variant="secondary" onDark>
+              Start a project
+            </Button>
+          </div>
+          {services.length > 0 && (
+            <ul class="mt-9 flex flex-wrap gap-2" aria-label="Our services">
+              {services.map((service) => (
+                <li>
+                  <a
+                    href={`/services/${service.id}`}
+                    class="inline-flex min-h-11 items-center gap-2 rounded-pill border border-line-dark px-3.5 text-[14px] font-medium text-text-on-dark transition-colors hover:border-accent-soft"
+                  >
+                    <Icon name={service.icon} size={20} class="text-accent-soft" />
+                    {service.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
+        <HeroVisual />
       </div>
-      <div class="hidden rounded-feature border border-line-dark bg-ink-2 p-6 sm:block md:p-8">
-        <DataGraphic />
-      </div>
+      {stats.length > 0 && (
+        <div class="mt-12 md:mt-16">
+          <StatsRow stats={stats} onDark />
+        </div>
+      )}
     </div>
   </section>
 
-  <!-- 2. What we do -->
+  <!-- 2. Services -->
   {services.length > 0 && (
     <Section
       id="services"
       tone="white"
       eyebrow="What we do"
       title="From research to a running product"
-      intro="How we work with businesses, built on the same research-led process as our own products."
+      intro="Software, data and research services, built on the same process as our own products."
     >
-      <ul class="grid-cards">
+      <ul class="grid gap-5 md:grid-cols-3">
         {services.map((service) => (
           <li>
-            <ServiceCard service={service} />
+            <ServiceCard service={service} offerings={4} />
           </li>
         ))}
       </ul>
     </Section>
   )}
 
-  <!-- 3. Featured products -->
+  <!-- 3. Products -->
   {featured.length > 0 && (
-    <Section
-      id="products"
-      eyebrow="Our products"
-      title="Ready-to-use platforms"
-      intro="Products we design, build and run ourselves."
-    >
-      <div class="space-y-6">
-        {featured.map((product, i) => (
-          <ProductCard product={product} reverse={i % 2 === 1} />
-        ))}
-      </div>
-      {products.length > featured.length && (
-        <TextLink href="/products" class="mt-8">
-          See all products
+    <Section id="products" eyebrow="Our products" title="Ready-to-use platforms">
+      <div class="-mt-4 mb-10 flex flex-col gap-4 md:-mt-6 md:flex-row md:items-end md:justify-between">
+        <p class="max-w-intro text-body-lg text-text-muted">
+          Products we design, build and run ourselves, ready for your business.
+        </p>
+        <TextLink href="/products" class="shrink-0">
+          All products
         </TextLink>
-      )}
+      </div>
+      <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {featured.map((product) => (
+          <li>
+            <ProductTile product={product} />
+          </li>
+        ))}
+      </ul>
     </Section>
   )}
 
-  <!-- 4. How we work -->
-  {steps.length > 0 && (
+  <!-- 4. Why choose us -->
+  {reasons.length > 0 && (
+    <section class="section-y bg-surface" aria-labelledby="why-title">
+      <div class="container-site grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-14">
+        <div>
+          <p class="text-eyebrow text-accent-strong">Why {company.name}</p>
+          <h2 id="why-title" class="mt-3 text-h2">
+            Built to work, and to keep working
+          </h2>
+          <p class="mt-4 text-body-lg text-text-muted">
+            We are a small, research-led team. We build software the way we build our own products:
+            carefully, with data, and for the long run.
+          </p>
+          <Button href="/about" variant="secondary" class="mt-7">
+            About us
+          </Button>
+        </div>
+        <ul class="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 xl:grid-cols-3">
+          {reasons.map((reason) => (
+            <li class="bg-surface p-6">
+              <Icon name={reason.icon} size={24} class="text-accent-strong" />
+              <h3 class="mt-4 font-display text-[18px] leading-snug font-semibold">
+                {reason.title}
+              </h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-text-muted">{reason.description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- 5. How we work + technology stack -->
+  {(steps.length > 0 || technologies.length > 0) && (
     <Section
       id="how-we-work"
       tone="dark"
@@ -106,15 +184,61 @@ const mottoSecond = mottoRest.join(' ');
       title="Research first, then build"
       intro="Every project follows the same steps, whether it is our own product or yours."
     >
-      <ol class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-        {steps.map((step, i) => (
-          <Step step={step} last={i === steps.length - 1} />
-        ))}
-      </ol>
+      {steps.length > 0 && (
+        <ol class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step, i) => (
+            <Step step={step} last={i === steps.length - 1} />
+          ))}
+        </ol>
+      )}
+      {technologies.length > 0 && (
+        <div class="mt-16 border-t border-line-dark pt-12">
+          <h3 class="text-h3 text-white">Our technology stack</h3>
+          <p class="mt-2 text-body text-text-muted-dark">
+            Proven, open tools that we use in production every day.
+          </p>
+          <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+            {technologies.map((tech) => (
+              <li class="flex flex-col items-center gap-3 rounded-card border border-line-dark bg-ink-2 px-3 py-5 text-center text-text-muted-dark transition-colors hover:border-accent hover:text-white">
+                <TechLogo slug={tech.icon} />
+                <span class="text-small">{tech.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </Section>
   )}
 
-  <!-- 5. Clients strip (hidden until a client is live and consented) -->
+  <!-- 6. Industries -->
+  {industries.length > 0 && (
+    <Section
+      id="industries"
+      eyebrow="Industries we serve"
+      title="Software for real businesses"
+      intro="Our products and services are shaped by the businesses that use them."
+    >
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {industries.map((industry) => (
+          <li class="flex gap-4 rounded-card border border-line bg-surface p-5">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-btn bg-frame text-accent-strong">
+              <Icon name={industry.icon} size={24} />
+            </span>
+            <span>
+              <span class="block font-display text-[17px] leading-snug font-semibold text-text">
+                {industry.name}
+              </span>
+              <span class="mt-1 block text-[14px] leading-relaxed text-text-muted">
+                {industry.description}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+
+  <!-- 7. Clients (only when a client is live and consented) -->
   {clients.length > 0 && (
     <Section id="clients" tone="white" eyebrow="Clients" title="Who we work with" center>
       <ClientLogos clients={clients} />
@@ -124,7 +248,7 @@ const mottoSecond = mottoRest.join(' ');
     </Section>
   )}
 
-  <!-- 6. Latest research (hidden until research is live) -->
+  <!-- 8. Latest research (only when research is live) -->
   {latestResearch.length > 0 && (
     <Section id="research" eyebrow="Research" title="Latest research">
       <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -142,6 +266,26 @@ const mottoSecond = mottoRest.join(' ');
     </Section>
   )}
 
-  <!-- 7. Call to action -->
+  <!-- 9. FAQ preview -->
+  {topFaqs.length > 0 && (
+    <section class="section-y bg-surface" aria-labelledby="faq-title">
+      <div class="container-site grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-14">
+        <div>
+          <p class="text-eyebrow text-accent-strong">FAQ</p>
+          <h2 id="faq-title" class="mt-3 text-h2">
+            Common questions
+          </h2>
+          <p class="mt-4 text-body-lg text-text-muted">Can't find your answer? Ask us directly.</p>
+          <div class="mt-6 flex flex-wrap gap-x-6">
+            <TextLink href="/faq">All questions</TextLink>
+            <TextLink href="/contact">Contact us</TextLink>
+          </div>
+        </div>
+        <FAQAccordion faqs={topFaqs} />
+      </div>
+    </section>
+  )}
+
+  <!-- 10. Call to action -->
   <CTABand />
 </BaseLayout>

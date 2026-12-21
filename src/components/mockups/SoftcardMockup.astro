@@ -1,0 +1,103 @@
+---
+// Drawn illustration of a Softcard profile on a phone (stand-in until real screenshots exist).
+// Decorative: hidden from screen readers. Flat brand colours only.
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+// a deterministic 21×21 QR-like pattern with the three finder squares
+const size = 21;
+const finder = (x: number, y: number) =>
+  (x < 7 && y < 7) || (x >= size - 7 && y < 7) || (x < 7 && y >= size - 7);
+const cells: [number, number][] = [];
+for (let y = 0; y < size; y++) {
+  for (let x = 0; x < size; x++) {
+    if (finder(x, y)) continue;
+    if ((x * 7 + y * 13 + ((x * y) % 5)) % 3 === 0) cells.push([x, y]);
+  }
+}
+const finders = [
+  [0, 0],
+  [size - 7, 0],
+  [0, size - 7],
+];
+const q = 4; // cell size in px
+---
+
+<svg
+  viewBox="0 0 250 500"
+  class:list={['h-auto w-full', className]}
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect x="2" y="2" width="246" height="496" rx="36" fill="var(--color-ink)" />
+  <rect x="12" y="12" width="226" height="476" rx="28" fill="var(--color-surface)" />
+  <rect x="95" y="20" width="60" height="8" rx="4" fill="var(--color-ink)" />
+  <!-- cover -->
+  <path
+    d="M12 40 a28 28 0 0 1 28 -28 h170 a28 28 0 0 1 28 28 v70 h-226z"
+    fill="var(--color-accent-deep)"
+  />
+  <g stroke="var(--color-accent)" stroke-width="2" opacity="0.6" fill="none">
+    <path d="M150 30 l20 20 h40" />
+    <path d="M160 70 l14 14 h52" />
+    <circle cx="212" cy="50" r="3" />
+  </g>
+  <circle cx="125" cy="112" r="38" fill="var(--color-surface)" />
+  <circle cx="125" cy="112" r="32" fill="var(--color-accent-pale)" />
+  <circle cx="125" cy="103" r="12" fill="var(--color-accent-strong)" />
+  <path d="M103 136 a22 18 0 0 1 44 0z" fill="var(--color-accent-strong)" />
+  <!-- name and role -->
+  <rect x="70" y="162" width="110" height="12" rx="6" fill="var(--color-ink)" />
+  <rect x="85" y="182" width="80" height="8" rx="4" fill="var(--color-text-muted)" opacity="0.55" />
+  <rect x="95" y="196" width="60" height="8" rx="4" fill="var(--color-text-muted)" opacity="0.35" />
+  <!-- save contact -->
+  <rect x="35" y="220" width="180" height="36" rx="10" fill="var(--color-accent-strong)" />
+  <text
+    x="125"
+    y="243"
+    text-anchor="middle"
+    font-family="var(--font-sans)"
+    font-size="14"
+    font-weight="600"
+    fill="#fff"
+  >
+    Save contact
+  </text>
+  <!-- quick actions -->
+  {[55, 98, 141, 184].map((cx) => (
+    <g>
+      <circle cx={cx + 11} cy="284" r="17" fill="var(--color-frame)" />
+      <circle
+        cx={cx + 11}
+        cy="284"
+        r="6"
+        fill="none"
+        stroke="var(--color-accent-strong)"
+        stroke-width="2.5"
+      />
+    </g>
+  ))}
+  <!-- QR -->
+  <rect x="73" y="322" width="104" height="104" rx="10" fill="var(--color-frame)" />
+  <g transform="translate(83 332)">
+    {cells.map(([x, y]) => (
+      <rect x={x * q} y={y * q} width={q} height={q} fill="var(--color-ink)" />
+    ))}
+    {finders.map(([x, y]) => (
+      <g>
+        <rect x={x * q} y={y * q} width={7 * q} height={7 * q} fill="var(--color-ink)" />
+        <rect x={x * q + q} y={y * q + q} width={5 * q} height={5 * q} fill="var(--color-frame)" />
+        <rect
+          x={x * q + 2 * q}
+          y={y * q + 2 * q}
+          width={3 * q}
+          height={3 * q}
+          fill="var(--color-ink)"
+        />
+      </g>
+    ))}
+  </g>
+  <rect x="80" y="444" width="90" height="8" rx="4" fill="var(--color-text-muted)" opacity="0.35" />
+</svg>

@@ -80,13 +80,19 @@
 ## 4. Page content
 
 ### 4.1 Home `/`
-1. **Hero:** eyebrow "Software · Data Science · R&D", the motto as the H1, `company.shortDescription`, buttons "Explore our products" → `/products` and "Start a project" → `/contact`.
-2. **What we do:** a card for each live service (icon, name, summary) linking to its detail page.
-3. **Featured products:** live products where `featured: true`, showing name, status badge, tagline and a screenshot. Each links to its detail page.
-4. **How we work:** steps from `process.json`.
-5. **Clients strip:** logos of live clients. *Hidden if there are none.*
-6. **Latest research:** up to 3 live research items. *Hidden if there are none.*
-7. **Call to action band:** "Let's build something that lasts", plus email and WhatsApp from `contacts.json` (primary entries).
+Compact and information-rich (owner decision, 2026-12-22). Every section after the hero is hidden when its collection has no live items.
+1. **Hero:** eyebrow "Software · Data Science · R&D", the motto as the H1 (second sentence in the soft accent), `company.shortDescription`, buttons "Explore our products" → `/products` and "Start a project" → `/contact`, a chip for each live service, and a drawn illustration (dashboard + phone). Below it, the **stats row** from `stats.json` (only real, checkable numbers).
+2. **What we do:** a card for each live service (icon, name, summary, first 4 `offerings`) linking to its detail page.
+3. **Featured products:** live products where `featured: true`, as compact cards: picture, name, status badge, tagline, first 3 feature titles. The picture is the product's `heroImage` when the file exists, otherwise a drawn mockup (Softcard, KebunTrade, Xitoss Distributor), otherwise a placeholder.
+4. **Why choose us:** tiles from `reasons.json` (icon, title, description), next to a short intro and an About link.
+5. **How we work:** steps from `process.json`, then the **technology stack** from `technologies.json` (Simple Icons logos, monochrome).
+6. **Industries we serve:** tiles from `industries.json`.
+7. **Clients strip:** logos of live clients.
+8. **Latest research:** up to 3 live research items.
+9. **FAQ preview:** up to 4 live FAQs that are not product-specific, with links to `/faq` and `/contact`.
+10. **Call to action band:** "Let's build something that lasts", plus email and WhatsApp from `contacts.json` (primary entries).
+
+A **floating WhatsApp button** (primary WhatsApp contact) shows on every page.
 
 ### 4.2 About `/about`
 1. Intro: `company.story` (2–3 paragraphs).
@@ -370,6 +376,30 @@ lastUpdated: 2026-12-21
 
 ---
 
+#### `stats.json`: the Home stats row
+```json
+[{ "id": "projects", "value": "25+", "label": "Projects delivered", "order": 1, "live": true }]
+```
+`value` is shown as written. **Only real, checkable numbers**; entries ship with `live: false` until the owner supplies them.
+
+#### `reasons.json`: "Why choose us"
+```json
+[{ "id": "research-first", "icon": "microscope", "title": "Research first", "description": "…", "order": 1, "live": true }]
+```
+
+#### `industries.json`: "Industries we serve"
+```json
+[{ "id": "agriculture", "icon": "sprout", "name": "Agriculture & food supply", "description": "…", "order": 1, "live": true }]
+```
+
+#### `technologies.json`: technology stack
+```json
+[{ "id": "postgresql", "icon": "postgresql", "name": "PostgreSQL", "category": "data", "order": 9, "live": true }]
+```
+`icon` is a [Simple Icons](https://simpleicons.org) slug (the build fails on an unknown slug). `category` is one of `language | backend | frontend | data | infrastructure | payments`. List only tools actually used in production.
+
+`icon` in `services.json`, `products.json` features, `reasons.json` and `industries.json` is a [Lucide](https://lucide.dev/icons) name; the build fails on an unknown name.
+
 ## 6. Folder structure
 
 ```
@@ -395,7 +425,8 @@ xitoss-website/
 │  ├─ data/                      # ONE JSON file per object type (section 5)
 │  │  ├─ site.json  company.json  services.json  products.json  process.json
 │  │  ├─ branches.json  contacts.json  social.json  licenses.json
-│  │  └─ clients.json  research.json  faqs.json
+│  │  ├─ clients.json  research.json  faqs.json
+│  │  └─ stats.json  reasons.json  industries.json  technologies.json
 │  ├─ content/legal/             # privacy-policy.md, terms.md, refund-policy.md
 │  ├─ content.config.ts          # Zod schemas + collection definitions
 │  ├─ lib/data.ts                # getLive(), hasLive(), getById(), reference checks

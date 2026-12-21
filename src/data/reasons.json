@@ -1,0 +1,50 @@
+[
+  {
+    "id": "research-first",
+    "icon": "microscope",
+    "title": "Research first",
+    "description": "We study the problem, the users and the data before we write code.",
+    "order": 1,
+    "live": true
+  },
+  {
+    "id": "products-in-production",
+    "icon": "rocket",
+    "title": "Products in production",
+    "description": "We build and run our own products, so we know what it takes to keep software working.",
+    "order": 2,
+    "live": true
+  },
+  {
+    "id": "ready-to-use",
+    "icon": "package-check",
+    "title": "Ready-to-use platforms",
+    "description": "Start from a working product instead of from zero, and avoid long waits.",
+    "order": 3,
+    "live": true
+  },
+  {
+    "id": "setup-handled",
+    "icon": "server-cog",
+    "title": "Setup handled for you",
+    "description": "We take care of the initial setup and deployment, for a smooth launch.",
+    "order": 4,
+    "live": true
+  },
+  {
+    "id": "maintenance-included",
+    "icon": "shield-check",
+    "title": "Maintenance included",
+    "description": "Licensed products come with 1 year of free maintenance.",
+    "order": 5,
+    "live": true
+  },
+  {
+    "id": "data-driven",
+    "icon": "chart-no-axes-combined",
+    "title": "Data you can use",
+    "description": "Reports and dashboards are part of the product, not an extra.",
+    "order": 6,
+    "live": true
+  }
+]

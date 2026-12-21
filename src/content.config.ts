@@ -285,6 +285,47 @@ const faqs = defineCollection({
   }),
 });
 
+const stats = defineCollection({
+  loader: jsonArray('stats.json'),
+  schema: z.strictObject({
+    ...item,
+    /** shown as written, e.g. "50+" or "5 years"; only real, checkable numbers */
+    value: z.string().min(1),
+    label: z.string().min(1),
+  }),
+});
+
+const reasons = defineCollection({
+  loader: jsonArray('reasons.json'),
+  schema: z.strictObject({
+    ...item,
+    icon,
+    title: z.string().min(1),
+    description: z.string().min(1),
+  }),
+});
+
+const industries = defineCollection({
+  loader: jsonArray('industries.json'),
+  schema: z.strictObject({
+    ...item,
+    icon,
+    name: z.string().min(1),
+    description: z.string().min(1),
+  }),
+});
+
+const technologies = defineCollection({
+  loader: jsonArray('technologies.json'),
+  schema: z.strictObject({
+    ...item,
+    /** Simple Icons slug, e.g. "postgresql" (https://simpleicons.org) */
+    icon: z.string().regex(/^[a-z0-9]+$/, 'icon must be a Simple Icons slug, e.g. "postgresql"'),
+    name: z.string().min(1),
+    category: z.enum(['language', 'backend', 'frontend', 'data', 'infrastructure', 'payments']),
+  }),
+});
+
 export const collections = {
   site,
   company,
@@ -298,4 +339,8 @@ export const collections = {
   clients,
   research,
   faqs,
+  stats,
+  reasons,
+  industries,
+  technologies,
 };

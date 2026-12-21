@@ -1,0 +1,130 @@
+[
+  {
+    "id": "python",
+    "icon": "python",
+    "name": "Python",
+    "category": "language",
+    "order": 1,
+    "live": true
+  },
+  {
+    "id": "typescript",
+    "icon": "typescript",
+    "name": "TypeScript",
+    "category": "language",
+    "order": 2,
+    "live": true
+  },
+  {
+    "id": "django",
+    "icon": "django",
+    "name": "Django",
+    "category": "backend",
+    "order": 3,
+    "live": true
+  },
+  {
+    "id": "flask",
+    "icon": "flask",
+    "name": "Flask",
+    "category": "backend",
+    "order": 4,
+    "live": true
+  },
+  {
+    "id": "htmx",
+    "icon": "htmx",
+    "name": "htmx",
+    "category": "frontend",
+    "order": 5,
+    "live": true
+  },
+  {
+    "id": "alpinedotjs",
+    "icon": "alpinedotjs",
+    "name": "Alpine.js",
+    "category": "frontend",
+    "order": 6,
+    "live": true
+  },
+  {
+    "id": "tailwindcss",
+    "icon": "tailwindcss",
+    "name": "Tailwind CSS",
+    "category": "frontend",
+    "order": 7,
+    "live": true
+  },
+  {
+    "id": "astro",
+    "icon": "astro",
+    "name": "Astro",
+    "category": "frontend",
+    "order": 8,
+    "live": true
+  },
+  {
+    "id": "postgresql",
+    "icon": "postgresql",
+    "name": "PostgreSQL",
+    "category": "data",
+    "order": 9,
+    "live": true
+  },
+  {
+    "id": "redis",
+    "icon": "redis",
+    "name": "Redis",
+    "category": "data",
+    "order": 10,
+    "live": true
+  },
+  {
+    "id": "celery",
+    "icon": "celery",
+    "name": "Celery",
+    "category": "data",
+    "order": 11,
+    "live": true
+  },
+  {
+    "id": "docker",
+    "icon": "docker",
+    "name": "Docker",
+    "category": "infrastructure",
+    "order": 12,
+    "live": true
+  },
+  {
+    "id": "caddy",
+    "icon": "caddy",
+    "name": "Caddy",
+    "category": "infrastructure",
+    "order": 13,
+    "live": true
+  },
+  {
+    "id": "cloudflare",
+    "icon": "cloudflare",
+    "name": "Cloudflare",
+    "category": "infrastructure",
+    "order": 14,
+    "live": true
+  },
+  {
+    "id": "github",
+    "icon": "github",
+    "name": "GitHub",
+    "category": "infrastructure",
+    "order": 15,
+    "live": true
+  },
+  {
+    "id": "paddle",
+    "icon": "paddle",
+    "name": "Paddle",
+    "category": "payments",
+    "order": 16,
+    "live": true
+  }
+]

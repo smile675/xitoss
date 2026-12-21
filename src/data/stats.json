@@ -1,0 +1,30 @@
+[
+  {
+    "id": "years",
+    "value": "[TO CONFIRM]",
+    "label": "Years building software",
+    "order": 1,
+    "live": false
+  },
+  {
+    "id": "projects",
+    "value": "[TO CONFIRM]",
+    "label": "Projects delivered",
+    "order": 2,
+    "live": false
+  },
+  {
+    "id": "clients",
+    "value": "[TO CONFIRM]",
+    "label": "Clients served",
+    "order": 3,
+    "live": false
+  },
+  {
+    "id": "countries",
+    "value": "[TO CONFIRM]",
+    "label": "Countries",
+    "order": 4,
+    "live": false
+  }
+]
