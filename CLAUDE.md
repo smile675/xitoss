@@ -13,6 +13,6 @@ Hard rules:
 - Run `git branch --show-current` before committing.
 - Business content lives only in src/data/*.json; never hard-code it.
 - Never invent facts; use [TO CONFIRM: …].
-- `npm run build` must pass before merging into development.
+- `npm run check` and `npm run build` must pass locally before merging into development. No CI runs on `development` or feature branches (owner's choice, to avoid cost); GitHub Actions runs only on the release PR into `master`. Don't add workflows or Cloudflare preview builds for other branches.
 - Deployment is automatic (Cloudflare builds `master`). Never run `wrangler deploy` by hand, and never change DNS.
 - The owner opens and merges pull requests on GitHub (the `gh` CLI is not used). Push the branch and say which PR to open.

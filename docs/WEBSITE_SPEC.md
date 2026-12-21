@@ -41,7 +41,7 @@
 | Styling | Tailwind CSS with design tokens from `DESIGN.md` | Consistent spacing/colour; tokens defined once. |
 | Icons | Lucide (SVG) | Clean stroke icons, referenced by name in JSON. |
 | Contact form | Third-party form endpoint (e.g. Web3Forms/Formspree) configured in `site.json` | No server needed. If the endpoint is empty, the form is hidden and only direct contact options show. |
-| Hosting | **Cloudflare Workers (static assets), free plan**, connected to GitHub. Merging into `master` deploys production automatically; `development` gets a `noindex` preview URL. | Free, CDN included, private repo OK. Full steps in `DEVELOPMENT_GUIDE.md` §12. |
+| Hosting | **Cloudflare Workers (static assets), free plan**, connected to GitHub. Merging into `master` deploys production automatically; nothing is built for `development` (checked locally). | Free, CDN included, private repo OK. Full steps in `DEVELOPMENT_GUIDE.md` §12. |
 
 ---
 

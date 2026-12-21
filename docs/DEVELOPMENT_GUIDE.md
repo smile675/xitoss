@@ -53,11 +53,11 @@ master          ← production (live site). Protected. Updated only by PR from d
 4. **Protect `master`** (Settings → Branches / Rulesets):
    - Require a pull request before merging
    - Allow merges only from `development` (ruleset or review discipline)
-   - Require status checks to pass (the build workflow, §8)
+   - Require status checks to pass: **Check and build** (the workflow in §8)
    - Block force pushes and deletion
    - Do not allow bypassing the above settings
-5. **Protect `development`** (lighter): block force pushes and deletion; require the build check to pass.
-6. Hosting: **Cloudflare Workers (static assets), free plan**, connected to this repo. `master` deploys to production at www.xitoss.com; `development` gets a preview URL marked `noindex`. Full steps are in **§12 Deployment**.
+5. **Protect `development`** (lighter): block force pushes and deletion. No status check: nothing runs on `development` (owner decision, 2026-12-21, to keep CI cost at zero); it is checked locally.
+6. Hosting: **Cloudflare Workers (static assets), free plan**, connected to this repo. Only `master` is built and deployed, to www.xitoss.com; `development` has no preview deployment and is checked locally. Full steps are in **§12 Deployment**.
 
 ---
 
@@ -84,12 +84,13 @@ npm run build
 git push -u origin feature/page-about
 
 # 6. Open a PR on GitHub: feature/page-about → development
-#    (recommended even when working alone, since it gives a review page and runs the build check)
+#    (recommended even when working alone, since it gives a review page; no CI runs here,
+#    so run `npm run check` and `npm run build` locally before pushing)
 #    Merge it with "Squash and merge"; then delete the branch.
 ```
 
 **Release to production:**
-1. Make sure `development` builds, is deployed to staging, and has been checked (§7).
+1. Make sure `development` passes `npm run check` and `npm run build` locally, and has been checked in the browser with `npm run preview` (§7).
 2. On GitHub, open a **Pull Request: `development → master`**, titled `Release vX.Y.Z`, with the list of merged branches in the description.
 3. The owner reviews and merges it ("Create a merge commit", so the history shows each release).
 4. Tag the release on `master`: `vX.Y.Z` (GitHub → Releases → Draft new release).
@@ -119,7 +120,7 @@ Do the branches **in this order**. Each one is merged into `development` before 
 |---|---|---|---|
 | 0 | `docs/project-docs` | Add `docs/WEBSITE_SPEC.md`, `docs/DESIGN.md`, `docs/DEVELOPMENT_GUIDE.md`, and a root `CLAUDE.md` pointing to them | Docs in repo |
 | 1 | `chore/project-setup` | Astro + TypeScript + Tailwind, folder structure (spec §6), lint/format (ESLint, Prettier), npm scripts (`dev`, `build`, `preview`, `check`), `.editorconfig`, `.gitignore`, README | `npm run build` passes on an empty site |
-| 2 | `chore/ci-build-check` | GitHub Actions workflow running `npm ci && npm run check && npm run build` on PRs to `development` and `master` | Check shows on PRs |
+| 2 | `chore/ci-build-check` | GitHub Actions workflow running `npm ci && npm run check && npm run build` on PRs into `master` only | Check shows on the release PR |
 | 3 | `feature/data-layer` | All JSON files from spec §5 with initial and sample objects; Zod schemas in `content.config.ts`; `lib/data.ts` (`getLive`, `hasLive`, `getById`, reference validation) | A broken JSON field fails the build with a clear message |
 | 4 | `feature/design-tokens` | `global.css` tokens and the Tailwind theme from DESIGN.md; fonts; base typography; focus styles | Token page or demo renders correctly |
 | 5 | `feature/layout-shell` | BaseLayout, SEO component (meta, OG, canonical, JSON-LD), Header with data-driven nav (live rules), mobile menu, Footer, skip link, 404 page | Nav hides Clients/Research with no live items |
@@ -133,7 +134,7 @@ Do the branches **in this order**. Each one is merged into `development` before 
 | 13 | `feature/pages-legal` | Prose layout and `/privacy-policy`, `/terms`, `/refund-policy` from Markdown | Owner-approved text, or clear `[TO CONFIRM]` markers |
 | 14 | `feature/page-clients` | `/clients`, built only if live and consented clients exist; Home strip | Toggling `live` shows/hides it |
 | 15 | `feature/page-research` | `/research`, built only if live research exists; Home section | Toggling `live` shows/hides it |
-| 2b | `chore/deploy-cloudflare` | `wrangler.jsonc`, `site` in `astro.config.mjs`, a `noindex` switch for previews (§12.3); connect the repo in Cloudflare; preview URL for `development` working | `development` preview URL loads; production not yet on the custom domain |
+| 2b | `chore/deploy-cloudflare` | `wrangler.jsonc`, `site` in `astro.config.mjs`, the `noindex` switch for non-production builds (§12.3), `wrangler dev` checked locally | Built `dist/` serves correctly under `npx wrangler dev`; Cloudflare connected for `master` only |
 | 16 | `feature/seo-sitemap` | `@astrojs/sitemap` (live pages only), `robots.txt`, favicons, OG default image | Sitemap lists only live pages |
 | 17 | `chore/qa-launch` | Lighthouse, accessibility and link checks; fixes | Checklist §7 all green |
 | — | **Release** | PR `development → master`, tag `v1.0.0` | Live on www.xitoss.com |
@@ -166,14 +167,14 @@ Content work (e.g. `content/company-story`, `content/product-screenshots`) can h
 
 ## 8. CI (GitHub Actions)
 
-`.github/workflows/build.yml`, run on `pull_request` to `development` and `master`:
+`.github/workflows/build.yml`, run **only** on `pull_request` into `master` (the release PR) and by hand (`workflow_dispatch`). Nothing runs on `development` or feature branches, to keep GitHub Actions cost at zero (owner decision, 2026-12-21). This workflow only checks; it never deploys (Cloudflare deploys, §12).
 1. Checkout
 2. Setup Node (LTS) with npm cache
 3. `npm ci`
 4. `npm run check` (Astro/TypeScript and the data schemas)
 5. `npm run build`
 
-Make this the **required status check** in the branch protection rules (§3).
+Make this the **required status check** for `master` in the branch protection rules (§3). Before every merge into `development`, run `npm run check` and `npm run build` locally instead.
 
 ---
 
@@ -234,8 +235,7 @@ Hard rules:
 | Event | What Cloudflare does | Result |
 |---|---|---|
 | A PR is merged into **`master`** | Builds (`npx astro build`), then deploys (`npx wrangler deploy`) | **www.xitoss.com updates** (production) |
-| A push or merge into **`development`** (or any other branch) | Builds, then uploads a preview version (`npx wrangler versions upload`) | A **preview URL** to check before release; not public, `noindex` |
-| Anything else | Nothing | — |
+| A push or merge into **`development`** or any other branch | Nothing (non-production builds are turned off) | Checked locally with `npm run preview` / `npx wrangler dev` |
 
 Nobody deploys by hand. **Merging the `development → master` PR is the release.**
 
@@ -265,7 +265,7 @@ export default defineConfig({
 
 **`package.json`**: add `wrangler` as a dev dependency (`npm install -D wrangler`) and keep the normal `build` script (`astro build`).
 
-### 12.3 Keep previews out of Google
+### 12.3 Keep non-production builds out of Google
 
 Cloudflare Workers Builds provides the branch name to the build as an environment variable (`WORKERS_CI_BRANCH`; check the name in Cloudflare's "Builds → environment variables" docs when setting this up). Use it in `BaseLayout.astro`:
 
@@ -287,11 +287,11 @@ Local builds (no variable) are also `noindex`, which is safe. Before the first r
    - Build command: `npx astro build`
    - Deploy command: `npx wrangler deploy`
    - **Production branch: `master`**
-   - **Non-production branch builds: enabled**, with deploy command `npx wrangler versions upload` (this gives preview URLs)
+   - **Non-production branch builds: disabled** (no builds for `development` or other branches; owner decision, 2026-12-21)
    - Root directory: `/`
-4. Environment variables (Settings → Variables), if used: `PUBLIC_FORM_ENDPOINT`, `NODE_VERSION` (an LTS version, e.g. `22`). Never commit secrets.
-5. Merge `chore/deploy-cloudflare` into `development` and confirm the preview URL loads.
-6. The first production deploy happens with the first `development → master` release PR. The site is then live on `xitoss-website.<account>.workers.dev`.
+4. Environment variables (Settings → Variables), if used: `PUBLIC_FORM_ENDPOINT`, `NODE_VERSION` (`26`, matching `.node-version`). Never commit secrets.
+5. Merge `chore/deploy-cloudflare` into `development` after checking it locally with `npx wrangler dev`.
+6. The first production deploy happens with the first `development → master` release PR. The site is then live on `xitoss-website.<account>.workers.dev`; check it there before switching DNS.
 
 ### 12.5 Custom domain and DNS (do this once, carefully)
 
@@ -299,9 +299,10 @@ xitoss.com's DNS and email (info@xitoss.com) are at **Hostinger** today; the own
 
 **GitHub Pages cut-over (this repo only)**
 Until launch, the old site is served by **GitHub Pages from `master`** (the root `CNAME` file holds `xitoss.com`). The new site's source is not servable by Pages, so the first release into `master` would break the live site if Pages still serves it. Order:
-- Before the first release PR: Cloudflare is connected and the `development` preview works (branch `chore/deploy-cloudflare`).
-- The `CNAME` file is removed in `chore/project-setup`; Pages keeps its custom-domain setting until it is turned off.
-- At launch: merge the release PR, point DNS at Cloudflare (steps below), then turn off GitHub Pages (repo Settings → Pages → Unpublish / Source: None).
+- **Before the first release PR, freeze the old site:** create a branch `legacy-site` from the current `master` (GitHub → branch dropdown → type `legacy-site` → "Create branch from master"), then in Settings → Pages set the source branch to `legacy-site`. The old site keeps running unchanged, and merging the release into `master` no longer affects it. (Without this, Pages would serve the repo's README as xitoss.com after the release merge.)
+- The `CNAME` file was removed from `development` in `chore/project-setup`; `legacy-site` keeps it.
+- Cloudflare is connected for `master` (branch `chore/deploy-cloudflare`, §12.4).
+- At launch: merge the release PR, check the site on the `workers.dev` URL, point DNS at Cloudflare (steps below), then turn off GitHub Pages (Settings → Pages → Unpublish) and delete `legacy-site`.
 
 **Before switching**
 1. In Hostinger → DNS Zone, **screenshot or export every record**, especially:
