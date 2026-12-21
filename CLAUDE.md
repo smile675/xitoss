@@ -1,0 +1,15 @@
+# Xitoss website — instructions for Claude
+Read before any work:
+1. docs/WEBSITE_SPEC.md — pages, content, data model (source of truth)
+2. docs/DESIGN.md — visual rules and tokens
+3. docs/DEVELOPMENT_GUIDE.md — Git workflow and build plan
+
+Hard rules:
+- The production branch is `master` (not `main`). Never commit, push or merge to `master`. Never force-push.
+- Always work on a branch from `development` named per the guide (feature/, content/, fix/, docs/, chore/).
+- Run `git branch --show-current` before committing.
+- Business content lives only in src/data/*.json; never hard-code it.
+- Never invent facts; use [TO CONFIRM: …].
+- `npm run build` must pass before merging into development.
+- Deployment is automatic (Cloudflare builds `master`). Never run `wrangler deploy` by hand, and never change DNS.
+- The owner opens and merges pull requests on GitHub (the `gh` CLI is not used). Push the branch and say which PR to open.
