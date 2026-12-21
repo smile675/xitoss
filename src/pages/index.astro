@@ -1,112 +1,147 @@
 ---
-// Temporary placeholder: a showcase of the shared UI components (DESIGN.md §7).
-// Replaced by the Home page in branch feature/page-home.
+// Home (WEBSITE_SPEC §4.1). Section rhythm (DESIGN §6): dark hero → services → products →
+// dark "How we work" → clients / research (only when live) → CTA band → footer.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
 import Button from '../components/Button.astro';
 import TextLink from '../components/TextLink.astro';
-import Badge from '../components/Badge.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Step from '../components/Step.astro';
-import FAQAccordion from '../components/FAQAccordion.astro';
-import Testimonial from '../components/Testimonial.astro';
-import Img from '../components/Img.astro';
+import ResearchCard from '../components/ResearchCard.astro';
+import ClientLogos from '../components/ClientLogos.astro';
+import DataGraphic from '../components/DataGraphic.astro';
 import CTABand from '../components/CTABand.astro';
 import { getCompany, getLive } from '../lib/data';
 import { getOrganizationJsonLd } from '../lib/seo';
 
-const [company, services, products, steps, faqs, organization] = await Promise.all([
+const [company, services, products, steps, clients, research, organization] = await Promise.all([
   getCompany(),
   getLive('services'),
   getLive('products'),
   getLive('process'),
-  getLive('faqs'),
+  getLive('clients'),
+  getLive('research'),
   getOrganizationJsonLd(),
 ]);
+
+const featured = products.filter((product) => product.featured);
+const latestResearch = research.slice(0, 3);
+
+// The motto is two sentences; the second is set in the soft accent (DESIGN §3).
+const [mottoFirst, ...mottoRest] = company.motto.split(/(?<=\.)\s+/);
+const mottoSecond = mottoRest.join(' ');
 ---
 
 <BaseLayout jsonLd={[organization]}>
-  <PageHeader
-    eyebrow="Component showcase"
-    title={company.motto}
-    intro="Temporary page: every shared component, rendered from the sample data."
-  >
-    <div class="mt-8 flex flex-wrap gap-3">
-      <Button href="/products">Primary button</Button>
-      <Button href="/contact" variant="secondary" onDark>
-        Secondary on dark
-      </Button>
-      <TextLink href="/about" onDark>
-        Text link on dark
-      </TextLink>
-    </div>
-  </PageHeader>
-
-  <Section
-    id="buttons"
-    eyebrow="Buttons and badges"
-    title="Buttons, links and badges"
-    intro="Primary, secondary, white and external variants."
-  >
-    <div class="flex flex-wrap items-center gap-3">
-      <Button href="/contact">Primary</Button>
-      <Button href="/contact" variant="secondary">
-        Secondary
-      </Button>
-      <Button href="https://softcard.online" external>
-        External
-      </Button>
-      <TextLink href="/about">Learn more</TextLink>
-      <TextLink href="https://softcard.online" external>
-        softcard.online
-      </TextLink>
-      <Badge status="live" />
-      <Badge status="beta" />
-      <Badge status="coming-soon" />
-    </div>
-  </Section>
-
-  <Section id="services" tone="white" eyebrow="What we do" title="Service cards">
-    <ul class="grid-cards">
-      {services.map((service) => (
-        <li>
-          <ServiceCard service={service} />
-        </li>
-      ))}
-    </ul>
-  </Section>
-
-  <Section id="products" eyebrow="Products" title="Product rows">
-    <div class="space-y-6">
-      {products.map((product, i) => (
-        <ProductCard product={product} reverse={i % 2 === 1} />
-      ))}
-    </div>
-  </Section>
-
-  <Section id="process" tone="dark" eyebrow="How we work" title="Process steps">
-    <ol class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-      {steps.map((step, i) => (
-        <Step step={step} last={i === steps.length - 1} />
-      ))}
-    </ol>
-  </Section>
-
-  <Section id="faq" eyebrow="FAQ" title="FAQ accordion and testimonial">
-    <div class="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-      <FAQAccordion faqs={faqs} />
-      <div class="space-y-6">
-        <Testimonial
-          quote="Sample testimonial quote, shown here to check the component."
-          author="Sample Person"
-          role="Managing Director, Sample Client Ltd"
-        />
-        <Img src={null} alt="Image placeholder" width={1600} height={900} />
+  <!-- 1. Hero -->
+  <section class="overflow-hidden bg-ink" aria-labelledby="hero-title">
+    <div class="container-site grid items-center gap-12 pt-14 pb-20 md:pt-20 md:pb-28 lg:grid-cols-[1.15fr_1fr]">
+      <div>
+        <p class="text-eyebrow text-accent-soft">Software · Data Science · R&amp;D</p>
+        <h1 id="hero-title" class="mt-5 text-display text-white">
+          {mottoFirst}
+          {mottoSecond && <span class="block text-accent-soft">{mottoSecond}</span>}
+        </h1>
+        <p class="mt-6 max-w-intro text-body-lg text-text-muted-dark">{company.shortDescription}</p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          {products.length > 0 && <Button href="/products">Explore our products</Button>}
+          <Button href="/contact" variant="secondary" onDark>
+            Start a project
+          </Button>
+        </div>
+      </div>
+      <div class="hidden rounded-feature border border-line-dark bg-ink-2 p-6 sm:block md:p-8">
+        <DataGraphic />
       </div>
     </div>
-  </Section>
+  </section>
 
+  <!-- 2. What we do -->
+  {services.length > 0 && (
+    <Section
+      id="services"
+      tone="white"
+      eyebrow="What we do"
+      title="From research to a running product"
+      intro="How we work with businesses, built on the same research-led process as our own products."
+    >
+      <ul class="grid-cards">
+        {services.map((service) => (
+          <li>
+            <ServiceCard service={service} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+
+  <!-- 3. Featured products -->
+  {featured.length > 0 && (
+    <Section
+      id="products"
+      eyebrow="Our products"
+      title="Ready-to-use platforms"
+      intro="Products we design, build and run ourselves."
+    >
+      <div class="space-y-6">
+        {featured.map((product, i) => (
+          <ProductCard product={product} reverse={i % 2 === 1} />
+        ))}
+      </div>
+      {products.length > featured.length && (
+        <TextLink href="/products" class="mt-8">
+          See all products
+        </TextLink>
+      )}
+    </Section>
+  )}
+
+  <!-- 4. How we work -->
+  {steps.length > 0 && (
+    <Section
+      id="how-we-work"
+      tone="dark"
+      eyebrow="How we work"
+      title="Research first, then build"
+      intro="Every project follows the same steps, whether it is our own product or yours."
+    >
+      <ol class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((step, i) => (
+          <Step step={step} last={i === steps.length - 1} />
+        ))}
+      </ol>
+    </Section>
+  )}
+
+  <!-- 5. Clients strip (hidden until a client is live and consented) -->
+  {clients.length > 0 && (
+    <Section id="clients" tone="white" eyebrow="Clients" title="Who we work with" center>
+      <ClientLogos clients={clients} />
+      <div class="mt-10 text-center">
+        <TextLink href="/clients">See our work</TextLink>
+      </div>
+    </Section>
+  )}
+
+  <!-- 6. Latest research (hidden until research is live) -->
+  {latestResearch.length > 0 && (
+    <Section id="research" eyebrow="Research" title="Latest research">
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {latestResearch.map((item) => (
+          <li>
+            <ResearchCard item={item} />
+          </li>
+        ))}
+      </ul>
+      {research.length > latestResearch.length && (
+        <TextLink href="/research" class="mt-8">
+          All research
+        </TextLink>
+      )}
+    </Section>
+  )}
+
+  <!-- 7. Call to action -->
   <CTABand />
 </BaseLayout>
