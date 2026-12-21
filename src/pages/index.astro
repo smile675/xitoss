@@ -1,11 +1,36 @@
 ---
-// Temporary placeholder. Replaced by the Home page in branch feature/page-home.
+// Temporary placeholder: a design-token demo (DESIGN.md §3–§5).
+// Replaced by the Home page in branch feature/page-home.
 // It reads through src/lib/data.ts so the build runs the data checks.
+import { Font } from 'astro:assets';
 import '../styles/global.css';
 import { getCompany, getLive } from '../lib/data';
 
 const company = await getCompany();
 const products = await getLive('products');
+
+const swatches = [
+  ['ink', 'bg-ink', 'text-white'],
+  ['ink-2', 'bg-ink-2', 'text-white'],
+  ['line-dark', 'bg-line-dark', 'text-white'],
+  ['accent', 'bg-accent', 'text-white'],
+  ['accent-strong', 'bg-accent-strong', 'text-white'],
+  ['accent-deep', 'bg-accent-deep', 'text-white'],
+  ['accent-soft', 'bg-accent-soft', 'text-ink'],
+  ['accent-pale', 'bg-accent-pale', 'text-ink'],
+  ['highlight', 'bg-highlight', 'text-ink'],
+  ['bg', 'bg-bg', 'text-ink'],
+  ['surface', 'bg-surface', 'text-ink'],
+  ['line', 'bg-line', 'text-ink'],
+  ['text-muted', 'bg-text-muted', 'text-white'],
+  ['text-muted-dark', 'bg-text-muted-dark', 'text-ink'],
+] as const;
+
+const badges = [
+  ['Live', 'bg-status-live-bg text-status-live-text'],
+  ['Beta', 'bg-status-beta-bg text-status-beta-text'],
+  ['Coming soon', 'bg-status-soon-bg text-status-soon-text'],
+] as const;
 ---
 
 <!doctype html>
@@ -14,19 +39,86 @@ const products = await getLive('products');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>{company.name}</title>
+    <title>{company.name} — design tokens</title>
+    <Font cssVariable="--font-space-grotesk" preload />
+    <Font cssVariable="--font-inter" />
   </head>
   <body>
     <main>
-      <h1>{company.name}</h1>
-      <p>{company.motto}</p>
-      <ul>
-        {products.map((product) => (
-          <li>
-            {product.name}: {product.tagline}
-          </li>
-        ))}
-      </ul>
+      <section class="bg-ink section-y">
+        <div class="container-site">
+          <p class="text-eyebrow text-accent-soft">Software · Data Science · R&amp;D</p>
+          <h1 class="text-display mt-4 text-white">{company.motto}</h1>
+          <p class="text-body-lg mt-6 max-w-intro text-text-muted-dark">
+            {company.shortDescription}
+          </p>
+          <p class="text-small mt-6 text-text-muted-dark">
+            Focus ring on dark:{' '}
+            <a class="text-accent-soft underline" href="#tokens">
+              tab to me
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <section id="tokens" class="section-y">
+        <div class="container-site">
+          <p class="text-eyebrow text-accent-strong">Design tokens</p>
+          <h2 class="text-h2 mt-3">Colours</h2>
+          <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+            {swatches.map(([name, bg, fg]) => (
+              <li class={`${bg} ${fg} rounded-card border border-line p-4 text-small`}>{name}</li>
+            ))}
+          </ul>
+
+          <h2 class="text-h2 mt-16">Type scale</h2>
+          <div class="mt-8 space-y-4">
+            <p class="text-display text-text">Display 64/40</p>
+            <p class="text-h2 text-text">Heading 2 44/32</p>
+            <p class="text-h3 text-text">Heading 3 24/22</p>
+            <p class="text-eyebrow text-accent-strong">Eyebrow 14/13</p>
+            <p class="text-body-lg">Body large 19/17. {company.story[0]}</p>
+            <p class="text-body max-w-prose">Body 16. {company.story[1]}</p>
+            <p class="text-small">Small / meta 14</p>
+            <p class="text-body">
+              A{' '}
+              <a class="text-accent-strong underline-offset-4 hover:underline" href="#tokens">
+                text link on light →
+              </a>
+            </p>
+          </div>
+
+          <h2 class="text-h2 mt-16">Badges and cards</h2>
+          <div class="mt-8 flex flex-wrap gap-3">
+            {badges.map(([label, cls]) => (
+              <span class={`${cls} rounded-pill px-2.5 py-1 text-[13px] font-semibold`}>
+                {label}
+              </span>
+            ))}
+          </div>
+          <ul class="grid-cards mt-8">
+            {products.map((product) => (
+              <li class="rounded-card border border-line bg-surface p-8">
+                <h3 class="text-h3">{product.name}</h3>
+                <p class="text-body mt-2">{product.tagline}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="on-accent-deep bg-accent-deep py-16">
+        <div class="container-site">
+          <h2 class="text-h2 text-white">Let's build something that lasts</h2>
+          <p class="text-body-lg mt-3 text-white">
+            CTA band colour.{' '}
+            <a class="underline" href="#tokens">
+              Focus ring here is white
+            </a>
+            .
+          </p>
+        </div>
+      </section>
     </main>
   </body>
 </html>
