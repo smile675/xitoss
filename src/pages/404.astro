@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you were looking for does not exist."
+  noindex
+>
+  <section class="bg-ink pt-16 pb-20 md:pt-24 md:pb-28">
+    <div class="container-site">
+      <p class="text-eyebrow text-accent-soft">Error 404</p>
+      <h1 class="mt-4 text-display text-white">Page not found</h1>
+      <p class="mt-5 max-w-intro text-body-lg text-text-muted-dark">
+        The page you were looking for does not exist or has moved.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href="/">Go to the home page</Button>
+        <Button href="/contact" variant="secondary" onDark>
+          Contact us
+        </Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

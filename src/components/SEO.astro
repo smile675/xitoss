@@ -1,0 +1,52 @@
+---
+// Per-page SEO (WEBSITE_SPEC §4.11): title, description, canonical, Open Graph, Twitter,
+// robots (noindex on every build except Cloudflare's build of master) and JSON-LD.
+import { getCompany, getSite } from '../lib/data';
+import { isProductionBuild } from '../lib/seo';
+
+interface Props {
+  /** page title; omitted on Home, which uses the default title */
+  title?: string;
+  description?: string;
+  /** root path of the share image; defaults to site.defaultOgImage */
+  image?: string;
+  /** force noindex (e.g. the 404 page) */
+  noindex?: boolean;
+  /** JSON-LD objects to embed */
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, image, noindex = false, jsonLd = [] } = Astro.props;
+const [site, company] = await Promise.all([getSite(), getCompany()]);
+
+const fullTitle = title ? site.titleTemplate.replace('%s', title) : site.defaultTitle;
+const metaDescription = description ?? site.defaultDescription;
+const path = Astro.url.pathname
+  .replace(/\.html$/, '')
+  .replace(/\/index$/, '/')
+  .replace(/(.)\/$/, '$1');
+const canonical = new URL(path, site.siteUrl).href;
+const ogImage = new URL(image ?? site.defaultOgImage, site.siteUrl).href;
+const robots = noindex || !isProductionBuild() ? 'noindex, nofollow' : null;
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={metaDescription} />
+<link rel="canonical" href={canonical} />
+{robots && <meta name="robots" content={robots} />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={company.name} />
+<meta property="og:title" content={title ?? site.defaultTitle} />
+<meta property="og:description" content={metaDescription} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:locale" content="en" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title ?? site.defaultTitle} />
+<meta name="twitter:description" content={metaDescription} />
+<meta name="twitter:image" content={ogImage} />
+
+{jsonLd.map((data) => (
+  <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+))}
