@@ -37,7 +37,8 @@
     "name": "Accounting",
     "description": "Bookkeeping, payroll and financial reporting.",
     "order": 5,
-    "live": false
+    "live": true,
+    "sample": true
   },
   {
     "id": "e-commerce",
@@ -45,7 +46,8 @@
     "name": "E-commerce",
     "description": "Online shops and marketplaces.",
     "order": 6,
-    "live": false
+    "live": true,
+    "sample": true
   },
   {
     "id": "education",
@@ -53,7 +55,8 @@
     "name": "Education",
     "description": "Schools, training providers and learning platforms.",
     "order": 7,
-    "live": false
+    "live": true,
+    "sample": true
   },
   {
     "id": "healthcare",
@@ -61,6 +64,7 @@
     "name": "Healthcare",
     "description": "Clinics and healthcare providers.",
     "order": 8,
-    "live": false
+    "live": true,
+    "sample": true
   }
 ]

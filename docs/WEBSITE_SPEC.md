@@ -147,6 +147,8 @@ Markdown files in `src/content/legal/`, each with frontmatter `title` and `lastU
 ## 5. Data model
 
 ### 5.1 Rules
+- Field-by-field reference for the owner: **`docs/DATA_REFERENCE.md`**.
+- Development uses sample data marked `"sample": true`; the production build fails while any remains, and `npm run check:release` lists them (owner decision, 2026-12-22).
 - **One JSON file per object type** in `src/data/`. Never merge everything into one file.
 - **Collections** are JSON **arrays** of objects. **Singletons** (`company.json`, `site.json`) are a single JSON **object**.
 - Every collection item has:

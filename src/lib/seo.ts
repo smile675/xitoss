@@ -4,13 +4,7 @@
  */
 import { getCompany, getLive, getSite } from './data';
 
-/**
- * Only the Cloudflare build of `master` may be indexed. Cloudflare Workers Builds sets
- * WORKERS_CI_BRANCH; local builds don't, so they are noindex, which is safe.
- */
-export function isProductionBuild(): boolean {
-  return process.env.WORKERS_CI_BRANCH === 'master';
-}
+export { isProductionBuild } from './env';
 
 /** absolute URL on the canonical site for a root path such as "/images/brand/logo-mark.png" */
 export async function absoluteUrl(path: string): Promise<string> {

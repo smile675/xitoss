@@ -1,0 +1,251 @@
+# Xitoss Website — Data Reference
+
+> **Purpose:** the shape of every data file in `src/data/`, field by field, so the owner can edit content without reading code. The schemas that enforce these rules are in `src/content.config.ts`; a wrong field **fails `npm run build`** with the file, entry and field named.
+
+---
+
+## How to read this
+
+| Notation | Meaning |
+|---|---|
+| `string` | Text in double quotes: `"Softcard"` |
+| `number` | A number without quotes: `3`, `2026` |
+| `boolean` | `true` or `false` (no quotes) |
+| `string \| null` | Text, or `null` when there is nothing |
+| `string[]` | A list of texts: `["a", "b"]` (can be empty: `[]`) |
+| `"a" \| "b"` | Exactly one of these values |
+| **id** | lowercase-kebab-case (`my-new-item`), unique in its file, **never changed once live** (used in URLs and references) |
+| **image path** | a file in `public/images/<type>/`, written from the site root: `"/images/products/softcard-logo.png"`; lowercase kebab-case name; `.png .jpg .jpeg .webp .svg .avif` |
+| **Lucide icon** | an icon name from https://lucide.dev/icons, e.g. `"qr-code"`, `"chart-line"` |
+| **date** | `"YYYY-MM-DD"`, e.g. `"2026-12-22"` |
+| **URL** | a full link starting with `https://` (or `http://`) |
+| **href** | a page path (`"/contact"`), a full URL, `mailto:…` or `tel:…` |
+| ✱ | required field; all others may be `null`, empty or left out only where the type says so |
+
+### Fields every list item has
+
+Every file that is a **list** (`[ … ]`) has these on each item:
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` ✱ | id | Unique, never change once live |
+| `order` ✱ | number | Sort order, smallest first |
+| `live` ✱ | boolean | `false` hides the item everywhere (pages, menus, sitemap). A page or menu link built from a list appears only if at least one item is live |
+| `sample` | boolean | `true` = invented sample data for development. **The production build fails while any item has it.** Replace the data, then delete the field (or set `false`) |
+
+`site.json` and `company.json` are **single objects** (`{ … }`), not lists; they have `sample` but no `id`, `order` or `live`.
+
+### Before publishing
+
+Run `npm run check:release`. It lists every `"sample": true` entry and every `[TO CONFIRM` placeholder. It must print "Release check passed" before the release PR into `master`.
+
+---
+
+## `site.json` (single object): site settings
+
+| Field | Type | Notes |
+|---|---|---|
+| `siteUrl` ✱ | URL | `https://www.xitoss.com` |
+| `defaultTitle` ✱ | string | Browser title of the Home page |
+| `titleTemplate` ✱ | string | Must contain `%s`, replaced by the page title: `"%s \| Xitoss"` |
+| `defaultDescription` ✱ | string | Search/share description when a page has none |
+| `defaultOgImage` ✱ | image path | Share image, 1200×630 |
+| `contactFormEndpoint` ✱ | `""` \| URL | Form service URL (Web3Forms/Formspree). `""` hides the form |
+| `analyticsId` ✱ | string | `""` for none |
+| `sample` | boolean | See above |
+
+## `company.json` (single object): identity and About page
+
+| Field | Type | Notes |
+|---|---|---|
+| `name` ✱ | string | `"Xitoss"` |
+| `legalName` ✱ | string | As registered |
+| `entityType` ✱ | string | `"Sole Proprietorship"` |
+| `motto` ✱ | string | Two sentences; the second is shown in light blue on Home |
+| `shortDescription` ✱ | string | One sentence under the Home headline |
+| `story` ✱ | string[] | 1+ paragraphs for About |
+| `mission` ✱ | string | |
+| `vision` ✱ | string | |
+| `values` ✱ | `{ title, description }[]` | Both strings |
+| `foundedYear` ✱ | number \| null | e.g. `2021` |
+| `logo` ✱ | object | `mark` (on light), `markOnDark` (white), `markMono` (grey): all image paths |
+| `proprietor` ✱ | object | `name` ✱ string, `title` ✱ string, `photo` image path \| null, `bio` ✱ string (60–100 words), `linkedin` URL \| null |
+| `sample` | boolean | |
+
+## `services.json` (list)
+
+| Field | Type | Notes |
+|---|---|---|
+| `name` ✱ | string | |
+| `icon` ✱ | Lucide icon | |
+| `summary` ✱ | string | One line on cards |
+| `description` ✱ | string | Detail page intro |
+| `offerings` ✱ | string[] | "What we offer"; the first 4 show on Home |
+| `deliverables` ✱ | string[] | "What you get" |
+| `engagementModel` ✱ | string | How the work is priced and run |
+| `image` ✱ | image path \| null | |
+| `relatedProductIds` ✱ | id[] | Ids from `products.json` (build fails on an unknown id) |
+
+## `products.json` (list)
+
+| Field | Type | Notes |
+|---|---|---|
+| `name` ✱ | string | |
+| `tagline` ✱ | string | One line |
+| `status` ✱ | `"live"` \| `"beta"` \| `"coming-soon"` | The badge. Not the same as `live` (visibility) |
+| `featured` ✱ | boolean | Shown on Home |
+| `logo` ✱ | image path \| null | Square, ≥ 256 px |
+| `heroImage` ✱ | image path \| null | Main screenshot, 1600×1000. When `null` or the file is missing, Home shows a drawn mockup (Softcard, KebunTrade, Xitoss Distributor) |
+| `problem` ✱ | string | "The problem it solves" |
+| `audience` ✱ | string[] | "Who it's for" |
+| `features` ✱ | `{ icon, title, description }[]` | `icon` Lucide icon ✱, `title` ✱, `description` ✱; the first 3 titles show on Home |
+| `screenshots` ✱ | `{ src, alt }[]` | `src` image path ✱, `alt` ✱ text describing the picture |
+| `pricingModel` ✱ | string | Text only; "Pricing on request" is fine |
+| `cta` ✱ | object | `label` ✱ string, `href` ✱ href, `external` ✱ boolean (opens in a new tab) |
+
+## `process.json` (list): "How we work"
+
+| Field | Type | Notes |
+|---|---|---|
+| `step` ✱ | number | Whole number shown as 01, 02… |
+| `title` ✱ | string | |
+| `description` ✱ | string | |
+
+## `stats.json` (list): Home stats row
+
+| Field | Type | Notes |
+|---|---|---|
+| `value` | string | Shown as written: `"50+"`. **Only real, checkable numbers** |
+| `countFrom` | number | Instead of `value`: a start year; shown as years since then plus "+" (`2021` → `5+` in 2026, `6+` in 2027) |
+| `label` ✱ | string | `"Projects delivered"` |
+
+Each stat needs **either** `value` **or** `countFrom`, not both. Up to 4 look best.
+
+## `reasons.json` (list): "Why choose us"
+
+| Field | Type | Notes |
+|---|---|---|
+| `icon` ✱ | Lucide icon | |
+| `title` ✱ | string | |
+| `description` ✱ | string | One or two short sentences |
+
+## `industries.json` (list): "Industries we serve"
+
+| Field | Type | Notes |
+|---|---|---|
+| `icon` ✱ | Lucide icon | |
+| `name` ✱ | string | |
+| `description` ✱ | string | One sentence |
+
+## `technologies.json` (list): technology stack
+
+| Field | Type | Notes |
+|---|---|---|
+| `icon` ✱ | string | Simple Icons slug from https://simpleicons.org (lowercase, no dashes: `"postgresql"`, `"tailwindcss"`) |
+| `name` ✱ | string | |
+| `category` ✱ | `"language"` \| `"backend"` \| `"frontend"` \| `"data"` \| `"infrastructure"` \| `"payments"` | |
+
+List only tools actually used in production. 8 or 16 fill the grid evenly.
+
+## `branches.json` (list): offices
+
+| Field | Type | Notes |
+|---|---|---|
+| `name` ✱ | string | |
+| `type` ✱ | string | `"Head Office"`, `"Subsidiary"`… |
+| `country` ✱ | string | |
+| `countryCode` ✱ | string | Two capital letters: `"BD"` |
+| `legalEntity` ✱ | string | |
+| `address` ✱ | object | `line1`, `city`, `district`, `postalCode`, `country`: all strings (may be `""`) |
+| `mapUrl` ✱ | URL \| null | Google Maps link |
+| `image` ✱ | image path \| null | |
+
+`my-kuala-lumpur` (Xitoss Malaysia Sdn Bhd) stays `live: false` until the company is registered: no mention of it may appear on the site before then (WEBSITE_SPEC §1).
+
+## `contacts.json` (list)
+
+| Field | Type | Notes |
+|---|---|---|
+| `type` ✱ | `"email"` \| `"phone"` \| `"whatsapp"` \| `"support-email"` | |
+| `label` ✱ | string | |
+| `value` ✱ | string | As displayed: `"+60 11-1622 0501"` |
+| `href` ✱ | href | `mailto:…`, `tel:…` or `https://wa.me/…` |
+| `branchId` ✱ | id | From `branches.json` |
+| `primary` ✱ | boolean | The primary `email` and `whatsapp` are used in the contact band and the floating WhatsApp button |
+
+## `social.json` (list)
+
+| Field | Type | Notes |
+|---|---|---|
+| `platform` ✱ | `"linkedin"` \| `"facebook"` \| `"x"` \| `"instagram"` \| `"youtube"` \| `"github"` | Decides the icon |
+| `url` ✱ | URL | |
+
+## `licenses.json` (list): About → Company information
+
+| Field | Type | Notes |
+|---|---|---|
+| `name` ✱ | string | `"Trade Licence"` |
+| `number` ✱ | string | Publish only numbers approved for public display |
+| `issuedBy` ✱ | string | |
+| `branchId` ✱ | id | From `branches.json` |
+| `issueDate` ✱ | date \| null | |
+| `expiryDate` ✱ | date \| null | |
+| `document` ✱ | image path \| null | Scan of the document |
+| `showDocument` ✱ | boolean | Show the scan on the site |
+
+## `clients.json` (list): Clients & Work
+
+A client shows only when **both** `live` and `consentToPublish` are `true`.
+
+| Field | Type | Notes |
+|---|---|---|
+| `name` ✱ | string | |
+| `logo` ✱ | image path \| null | Transparent PNG/SVG, shown greyscale up to 40 px tall |
+| `website` ✱ | URL \| null | |
+| `industry` ✱ | string | |
+| `country` ✱ | string | |
+| `consentToPublish` ✱ | boolean | The client agreed to be shown |
+| `projects` ✱ | object[] | See below |
+| `testimonial` ✱ | object \| null | See below |
+
+Each **project**: `title` ✱ string, `summary` ✱ string, `year` ✱ number, `serviceIds` ✱ id[] (from `services.json`), `productId` ✱ id \| null (from `products.json`), `image` ✱ image path \| null, `link` ✱ URL \| null.
+
+**testimonial**: `quote` ✱ string, `author` ✱ string, `role` ✱ string, `photo` ✱ image path \| null (48 px round; initials when null).
+
+## `research.json` (list)
+
+| Field | Type | Notes |
+|---|---|---|
+| `topic` ✱ | string | Title |
+| `abstract` ✱ | string | Cards show the first 3 lines |
+| `link` ✱ | URL | Where the publication lives (opens in a new tab) |
+| `image` ✱ | image path | 16:9, e.g. 1600×900 |
+| `publishedDate` ✱ | date \| null | |
+| `authors` ✱ | string[] | |
+| `tags` ✱ | string[] | |
+
+## `faqs.json` (list)
+
+| Field | Type | Notes |
+|---|---|---|
+| `question` ✱ | string | |
+| `answer` ✱ | string | |
+| `category` ✱ | `"general"` \| `"products"` \| `"billing"` \| `"support"` | Groups on the FAQ page |
+| `productId` ✱ | id \| null | Set for product questions (shown on that product's page); `null` for general ones (Home shows the first 4) |
+
+---
+
+## Images
+
+| Folder | Used by | Size |
+|---|---|---|
+| `public/images/brand/` | logo marks, proprietor photo, favicon, share image | marks 128 px PNG; photo ~600 px square |
+| `public/images/products/` | product logos, hero images, screenshots | logo 256 px; screenshots ≤ 1600 px wide, ≤ 300 KB |
+| `public/images/clients/` | logos, project images, testimonial photos | logo ≤ 40 px tall when shown; project 1200×675 |
+| `public/images/research/` | research covers | 1600×900 |
+| `public/images/branches/` | office photos | 1200×675 |
+| `public/images/licenses/` | document scans | ~1200 px wide |
+
+Name files after the item's `id`: `softcard-logo.png`, `softcard-01.png`, `greenfield-agro-logo.png`. A missing image never breaks the page: a grey box with a label is shown instead.
+
+The sample images in these folders were generated for development; replace them along with their `"sample": true` entries.

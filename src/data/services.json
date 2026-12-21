@@ -18,11 +18,12 @@
       "Deployment",
       "1 year maintenance (licensed products)"
     ],
-    "engagementModel": "[TO CONFIRM: how software projects are priced and run, e.g. fixed price per scope or monthly]",
+    "engagementModel": "Fixed price per agreed scope, paid in milestones. Larger products can also be built in monthly phases. Every project starts with a short discovery call and a written proposal.",
     "image": null,
     "relatedProductIds": ["softcard", "kebuntrade", "xitoss-distributor"],
     "order": 1,
-    "live": true
+    "live": true,
+    "sample": true
   },
   {
     "id": "data-science",
@@ -41,11 +42,12 @@
       "Dashboards or reports",
       "A written summary of findings"
     ],
-    "engagementModel": "[TO CONFIRM: how data projects are priced and run]",
+    "engagementModel": "A short paid discovery to look at your data, then a fixed price for the dashboards, pipelines or analysis we agree on.",
     "image": null,
     "relatedProductIds": ["kebuntrade"],
     "order": 2,
-    "live": true
+    "live": true,
+    "sample": true
   },
   {
     "id": "research-and-development",
@@ -60,10 +62,11 @@
       "Research publications"
     ],
     "deliverables": ["Research report", "Working prototype", "Recommendations for the next step"],
-    "engagementModel": "[TO CONFIRM: how research projects are priced and run]",
+    "engagementModel": "Scoped as a fixed-price study with a clear question, method and timeline, followed by an optional prototype phase.",
     "image": null,
     "relatedProductIds": [],
     "order": 3,
-    "live": true
+    "live": true,
+    "sample": true
   }
 ]

@@ -37,8 +37,14 @@ const href = z
     'must be a path starting with "/", or an http(s):, mailto: or tel: link',
   );
 
+/**
+ * true = invented sample data for development. The production build (Cloudflare's build of
+ * master) fails while any entry still has it; remove it once the data is real.
+ */
+const sample = z.boolean().optional();
+
 /** fields every collection item has */
-const item = { id, order: z.number(), live: z.boolean() };
+const item = { id, order: z.number(), live: z.boolean(), sample };
 
 // ---------- loaders ----------
 
@@ -84,6 +90,7 @@ const site = defineCollection({
   loader: jsonObject('site'),
   schema: z.strictObject({
     id: z.literal('site'),
+    sample,
     siteUrl: url,
     defaultTitle: z.string().min(1),
     titleTemplate: z.string().includes('%s', { error: 'titleTemplate must contain %s' }),
@@ -98,6 +105,7 @@ const company = defineCollection({
   loader: jsonObject('company'),
   schema: z.strictObject({
     id: z.literal('company'),
+    sample,
     name: z.string().min(1),
     legalName: z.string().min(1),
     entityType: z.string().min(1),
@@ -287,12 +295,18 @@ const faqs = defineCollection({
 
 const stats = defineCollection({
   loader: jsonArray('stats.json'),
-  schema: z.strictObject({
-    ...item,
-    /** shown as written, e.g. "50+" or "5 years"; only real, checkable numbers */
-    value: z.string().min(1),
-    label: z.string().min(1),
-  }),
+  schema: z
+    .strictObject({
+      ...item,
+      /** shown as written, e.g. "50+"; only real, checkable numbers */
+      value: z.string().min(1).optional(),
+      /** instead of `value`: a start year; shown as the years since then plus "+", e.g. 2021 → "5+" */
+      countFrom: z.number().int().min(1900).max(2100).optional(),
+      label: z.string().min(1),
+    })
+    .refine((stat) => (stat.value === undefined) !== (stat.countFrom === undefined), {
+      error: 'a stat needs either "value" or "countFrom", not both',
+    }),
 });
 
 const reasons = defineCollection({

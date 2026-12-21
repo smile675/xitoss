@@ -1,30 +1,161 @@
 [
   {
-    "id": "sample-client",
-    "name": "Sample Client Ltd",
-    "logo": "/images/clients/sample-client-logo.png",
+    "id": "greenfield-agro",
+    "name": "Greenfield Agro Ltd",
+    "logo": "/images/clients/greenfield-agro-logo.png",
     "website": null,
-    "industry": "Distribution",
-    "country": "Bangladesh",
-    "consentToPublish": false,
+    "industry": "Agriculture",
+    "country": "Malaysia",
+    "consentToPublish": true,
     "projects": [
       {
-        "title": "Distributor system rollout",
-        "summary": "Sample project summary.",
-        "year": 2026,
+        "title": "Supplier listings and quotations",
+        "summary": "Moved supplier listings, enquiries and quotations from phone calls to a shared online workflow.",
+        "year": 2025,
         "serviceIds": ["software-development"],
-        "productId": "xitoss-distributor",
-        "image": "/images/clients/sample-client-project.jpg",
+        "productId": "kebuntrade",
+        "image": "/images/clients/greenfield-agro-project.jpg",
         "link": null
       }
     ],
     "testimonial": {
-      "quote": "Sample testimonial quote.",
-      "author": "Sample Person",
-      "role": "Managing Director",
-      "photo": "/images/clients/sample-client-person.jpg"
+      "quote": "We finally see enquiries, quotations and stock in one place. The team understood how our farms actually work.",
+      "author": "Aisha Rahman",
+      "role": "Operations Manager",
+      "photo": "/images/clients/greenfield-agro-person.jpg"
     },
     "order": 1,
-    "live": false
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "delta-distribution",
+    "name": "Delta Distribution Co.",
+    "logo": "/images/clients/delta-distribution-logo.png",
+    "website": null,
+    "industry": "Distribution",
+    "country": "Bangladesh",
+    "consentToPublish": true,
+    "projects": [
+      {
+        "title": "Distributor system rollout",
+        "summary": "Set up Xitoss Distributor for orders, sales documents and daily sales reports across three warehouses.",
+        "year": 2024,
+        "serviceIds": ["software-development"],
+        "productId": "xitoss-distributor",
+        "image": "/images/clients/delta-distribution-project.jpg",
+        "link": null
+      }
+    ],
+    "testimonial": {
+      "quote": "Our daily sales report used to take an evening. Now it is ready when we open the dashboard.",
+      "author": "Tanvir Ahmed",
+      "role": "Managing Director",
+      "photo": "/images/clients/delta-distribution-person.jpg"
+    },
+    "order": 2,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "meridian-consulting",
+    "name": "Meridian Consulting",
+    "logo": "/images/clients/meridian-consulting-logo.png",
+    "website": null,
+    "industry": "Professional services",
+    "country": "Malaysia",
+    "consentToPublish": true,
+    "projects": [
+      {
+        "title": "Team profiles with Softcard",
+        "summary": "Gave every consultant a Softcard profile and printed QR codes on new visiting cards.",
+        "year": 2025,
+        "serviceIds": ["software-development"],
+        "productId": "softcard",
+        "image": "/images/clients/meridian-consulting-project.jpg",
+        "link": null
+      }
+    ],
+    "testimonial": {
+      "quote": "Clients save our details in one tap, and we update titles without reprinting cards.",
+      "author": "Daniel Lim",
+      "role": "Partner",
+      "photo": "/images/clients/meridian-consulting-person.jpg"
+    },
+    "order": 3,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "bluepeak-retail",
+    "name": "Bluepeak Retail",
+    "logo": "/images/clients/bluepeak-retail-logo.png",
+    "website": null,
+    "industry": "Retail",
+    "country": "Bangladesh",
+    "consentToPublish": true,
+    "projects": [
+      {
+        "title": "Sales dashboard",
+        "summary": "Built a dashboard that combines point-of-sale exports into weekly product and branch reports.",
+        "year": 2024,
+        "serviceIds": ["data-science"],
+        "productId": null,
+        "image": "/images/clients/bluepeak-retail-project.jpg",
+        "link": null
+      }
+    ],
+    "testimonial": null,
+    "order": 4,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "riverline-foods",
+    "name": "Riverline Foods",
+    "logo": "/images/clients/riverline-foods-logo.png",
+    "website": null,
+    "industry": "Food processing",
+    "country": "Bangladesh",
+    "consentToPublish": true,
+    "projects": [
+      {
+        "title": "Supply research study",
+        "summary": "Researched raw-material supply and prices to plan purchasing for the next season.",
+        "year": 2025,
+        "serviceIds": ["research-and-development", "data-science"],
+        "productId": null,
+        "image": "/images/clients/riverline-foods-project.jpg",
+        "link": null
+      }
+    ],
+    "testimonial": null,
+    "order": 5,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "northstar-logistics",
+    "name": "Northstar Logistics",
+    "logo": "/images/clients/northstar-logistics-logo.png",
+    "website": null,
+    "industry": "Logistics",
+    "country": "Malaysia",
+    "consentToPublish": true,
+    "projects": [
+      {
+        "title": "Company website",
+        "summary": "Designed and built a fast company website with a quote request form.",
+        "year": 2023,
+        "serviceIds": ["software-development"],
+        "productId": null,
+        "image": "/images/clients/northstar-logistics-project.jpg",
+        "link": null
+      }
+    ],
+    "testimonial": null,
+    "order": 6,
+    "live": true,
+    "sample": true
   }
 ]

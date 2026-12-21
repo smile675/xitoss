@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "check": "astro check && eslint . && prettier --check .",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "check:release": "node scripts/check-release.mjs"
   },
   "dependencies": {
     "@lucide/astro": "^1.94.0",

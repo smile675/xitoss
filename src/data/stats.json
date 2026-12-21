@@ -1,30 +1,30 @@
 [
   {
     "id": "years",
-    "value": "[TO CONFIRM]",
+    "countFrom": 2021,
     "label": "Years building software",
     "order": 1,
-    "live": false
+    "live": true
   },
   {
     "id": "projects",
-    "value": "[TO CONFIRM]",
+    "value": "50+",
     "label": "Projects delivered",
     "order": 2,
-    "live": false
+    "live": true
   },
   {
     "id": "clients",
-    "value": "[TO CONFIRM]",
+    "value": "20+",
     "label": "Clients served",
     "order": 3,
-    "live": false
+    "live": true
   },
   {
     "id": "countries",
-    "value": "[TO CONFIRM]",
+    "value": "2",
     "label": "Countries",
     "order": 4,
-    "live": false
+    "live": true
   }
 ]
