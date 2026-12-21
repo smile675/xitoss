@@ -1,0 +1,40 @@
+[
+  {
+    "id": "bd-head-office",
+    "name": "Xitoss — Head Office",
+    "type": "Head Office",
+    "country": "Bangladesh",
+    "countryCode": "BD",
+    "legalEntity": "Xitoss (Sole Proprietorship)",
+    "address": {
+      "line1": "[TO CONFIRM: street address]",
+      "city": "Sonaimuri",
+      "district": "Noakhali",
+      "postalCode": "[TO CONFIRM: postal code]",
+      "country": "Bangladesh"
+    },
+    "mapUrl": null,
+    "image": null,
+    "order": 1,
+    "live": true
+  },
+  {
+    "id": "my-kuala-lumpur",
+    "name": "Xitoss Malaysia Sdn Bhd",
+    "type": "Subsidiary",
+    "country": "Malaysia",
+    "countryCode": "MY",
+    "legalEntity": "Xitoss Malaysia Sdn Bhd",
+    "address": {
+      "line1": "",
+      "city": "",
+      "district": "",
+      "postalCode": "",
+      "country": "Malaysia"
+    },
+    "mapUrl": null,
+    "image": null,
+    "order": 2,
+    "live": false
+  }
+]

@@ -1,6 +1,11 @@
 ---
 // Temporary placeholder. Replaced by the Home page in branch feature/page-home.
+// It reads through src/lib/data.ts so the build runs the data checks.
 import '../styles/global.css';
+import { getCompany, getLive } from '../lib/data';
+
+const company = await getCompany();
+const products = await getLive('products');
 ---
 
 <!doctype html>
@@ -9,11 +14,19 @@ import '../styles/global.css';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Xitoss</title>
+    <title>{company.name}</title>
   </head>
   <body>
     <main>
-      <h1>Xitoss</h1>
+      <h1>{company.name}</h1>
+      <p>{company.motto}</p>
+      <ul>
+        {products.map((product) => (
+          <li>
+            {product.name}: {product.tagline}
+          </li>
+        ))}
+      </ul>
     </main>
   </body>
 </html>

@@ -1,0 +1,301 @@
+/**
+ * Content collections: one JSON file per object type in src/data/ (WEBSITE_SPEC §5).
+ *
+ * Every schema is strict: a misspelt or unknown field, a missing required field or a
+ * wrong type fails `npm run build` with the file, entry and field named.
+ * Duplicate ids and broken references between files are checked in src/lib/data.ts.
+ */
+import { defineCollection } from 'astro:content';
+import { file } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+// ---------- shared field types ----------
+
+/** lowercase-kebab-case id; used in URLs and references, never changed once live */
+const id = z
+  .string()
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'id must be lowercase-kebab-case, e.g. "softcard"');
+
+/** site-root path to a file in public/images/, e.g. "/images/products/softcard-hero.png" */
+const imagePath = z
+  .string()
+  .regex(
+    /^\/images\/[a-z0-9-]+\/[a-z0-9-]+\.(png|jpe?g|webp|svg|avif)$/,
+    'image must be a path like "/images/<type>/<id>-name.png" (lowercase kebab-case)',
+  );
+
+/** Lucide icon name, e.g. "qr-code" (https://lucide.dev/icons) */
+const icon = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'icon must be a Lucide icon name');
+
+const isoDate = z.iso.date('date must be written as YYYY-MM-DD');
+const url = z.url({ protocol: /^https?$/, error: 'must be a full http(s) URL' });
+/** an internal path ("/contact") or a full URL */
+const href = z
+  .string()
+  .regex(
+    /^(\/[^\s]*|https?:\/\/\S+|mailto:\S+|tel:\S+)$/,
+    'must be a path starting with "/", or an http(s):, mailto: or tel: link',
+  );
+
+/** fields every collection item has */
+const item = { id, order: z.number(), live: z.boolean() };
+
+// ---------- loaders ----------
+
+/** a JSON array of objects (a collection) */
+function jsonArray(fileName: string) {
+  return file(`src/data/${fileName}`, {
+    parser: (text) => {
+      const data: unknown = JSON.parse(text);
+      if (!Array.isArray(data)) {
+        throw new Error(`src/data/${fileName} must contain a JSON array [ … ]`);
+      }
+      const seen = new Set<string>();
+      for (const entry of data as Array<{ id?: unknown }>) {
+        if (typeof entry?.id !== 'string') {
+          throw new Error(`src/data/${fileName}: every object needs a string "id"`);
+        }
+        if (seen.has(entry.id)) {
+          throw new Error(`src/data/${fileName}: id "${entry.id}" is used more than once`);
+        }
+        seen.add(entry.id);
+      }
+      return data as Array<Record<string, unknown>>;
+    },
+  });
+}
+
+/** a JSON object (a singleton), stored as one entry whose id is the file's base name */
+function jsonObject(name: string) {
+  return file(`src/data/${name}.json`, {
+    parser: (text) => {
+      const data: unknown = JSON.parse(text);
+      if (data === null || typeof data !== 'object' || Array.isArray(data)) {
+        throw new Error(`src/data/${name}.json must contain a single JSON object { … }`);
+      }
+      return [{ ...(data as Record<string, unknown>), id: name }];
+    },
+  });
+}
+
+// ---------- singletons ----------
+
+const site = defineCollection({
+  loader: jsonObject('site'),
+  schema: z.strictObject({
+    id: z.literal('site'),
+    siteUrl: url,
+    defaultTitle: z.string().min(1),
+    titleTemplate: z.string().includes('%s', { error: 'titleTemplate must contain %s' }),
+    defaultDescription: z.string().min(1),
+    defaultOgImage: imagePath,
+    contactFormEndpoint: z.union([z.literal(''), url]),
+    analyticsId: z.string(),
+  }),
+});
+
+const company = defineCollection({
+  loader: jsonObject('company'),
+  schema: z.strictObject({
+    id: z.literal('company'),
+    name: z.string().min(1),
+    legalName: z.string().min(1),
+    entityType: z.string().min(1),
+    motto: z.string().min(1),
+    shortDescription: z.string().min(1),
+    story: z.array(z.string().min(1)).min(1),
+    mission: z.string().min(1),
+    vision: z.string().min(1),
+    values: z.array(z.strictObject({ title: z.string().min(1), description: z.string().min(1) })),
+    foundedYear: z.number().int().min(1900).max(2100).nullable(),
+    logo: z.strictObject({ mark: imagePath, markOnDark: imagePath, markMono: imagePath }),
+    proprietor: z.strictObject({
+      name: z.string().min(1),
+      title: z.string().min(1),
+      photo: imagePath.nullable(),
+      bio: z.string().min(1),
+      linkedin: url.nullable(),
+    }),
+  }),
+});
+
+// ---------- collections ----------
+
+const services = defineCollection({
+  loader: jsonArray('services.json'),
+  schema: z.strictObject({
+    ...item,
+    name: z.string().min(1),
+    icon,
+    summary: z.string().min(1),
+    description: z.string().min(1),
+    offerings: z.array(z.string().min(1)),
+    deliverables: z.array(z.string().min(1)),
+    engagementModel: z.string().min(1),
+    image: imagePath.nullable(),
+    relatedProductIds: z.array(id),
+  }),
+});
+
+const products = defineCollection({
+  loader: jsonArray('products.json'),
+  schema: z.strictObject({
+    ...item,
+    name: z.string().min(1),
+    tagline: z.string().min(1),
+    /** a badge; separate from `live`, which controls visibility */
+    status: z.enum(['live', 'beta', 'coming-soon']),
+    featured: z.boolean(),
+    logo: imagePath.nullable(),
+    heroImage: imagePath.nullable(),
+    problem: z.string().min(1),
+    audience: z.array(z.string().min(1)),
+    features: z.array(
+      z.strictObject({ icon, title: z.string().min(1), description: z.string().min(1) }),
+    ),
+    screenshots: z.array(z.strictObject({ src: imagePath, alt: z.string().min(1) })),
+    pricingModel: z.string().min(1),
+    cta: z.strictObject({ label: z.string().min(1), href, external: z.boolean() }),
+  }),
+});
+
+const processSteps = defineCollection({
+  loader: jsonArray('process.json'),
+  schema: z.strictObject({
+    ...item,
+    step: z.number().int().positive(),
+    title: z.string().min(1),
+    description: z.string().min(1),
+  }),
+});
+
+const branches = defineCollection({
+  loader: jsonArray('branches.json'),
+  schema: z.strictObject({
+    ...item,
+    name: z.string().min(1),
+    type: z.string().min(1),
+    country: z.string().min(1),
+    countryCode: z.string().regex(/^[A-Z]{2}$/, 'countryCode must be two capital letters, e.g. BD'),
+    legalEntity: z.string().min(1),
+    address: z.strictObject({
+      line1: z.string(),
+      city: z.string(),
+      district: z.string(),
+      postalCode: z.string(),
+      country: z.string(),
+    }),
+    mapUrl: url.nullable(),
+    image: imagePath.nullable(),
+  }),
+});
+
+const contacts = defineCollection({
+  loader: jsonArray('contacts.json'),
+  schema: z.strictObject({
+    ...item,
+    type: z.enum(['email', 'phone', 'whatsapp', 'support-email']),
+    label: z.string().min(1),
+    value: z.string().min(1),
+    href,
+    branchId: id,
+    primary: z.boolean(),
+  }),
+});
+
+const social = defineCollection({
+  loader: jsonArray('social.json'),
+  schema: z.strictObject({
+    ...item,
+    platform: z.enum(['linkedin', 'facebook', 'x', 'instagram', 'youtube', 'github']),
+    url,
+  }),
+});
+
+const licenses = defineCollection({
+  loader: jsonArray('licenses.json'),
+  schema: z.strictObject({
+    ...item,
+    name: z.string().min(1),
+    number: z.string().min(1),
+    issuedBy: z.string().min(1),
+    branchId: id,
+    issueDate: isoDate.nullable(),
+    expiryDate: isoDate.nullable(),
+    document: imagePath.nullable(),
+    showDocument: z.boolean(),
+  }),
+});
+
+const clients = defineCollection({
+  loader: jsonArray('clients.json'),
+  schema: z.strictObject({
+    ...item,
+    name: z.string().min(1),
+    logo: imagePath.nullable(),
+    website: url.nullable(),
+    industry: z.string().min(1),
+    country: z.string().min(1),
+    /** shown only when both this and `live` are true */
+    consentToPublish: z.boolean(),
+    projects: z.array(
+      z.strictObject({
+        title: z.string().min(1),
+        summary: z.string().min(1),
+        year: z.number().int().min(1990).max(2100),
+        serviceIds: z.array(id),
+        productId: id.nullable(),
+        image: imagePath.nullable(),
+        link: url.nullable(),
+      }),
+    ),
+    testimonial: z
+      .strictObject({
+        quote: z.string().min(1),
+        author: z.string().min(1),
+        role: z.string().min(1),
+        photo: imagePath.nullable(),
+      })
+      .nullable(),
+  }),
+});
+
+const research = defineCollection({
+  loader: jsonArray('research.json'),
+  schema: z.strictObject({
+    ...item,
+    topic: z.string().min(1),
+    abstract: z.string().min(1),
+    link: url,
+    image: imagePath,
+    publishedDate: isoDate.nullable(),
+    authors: z.array(z.string().min(1)),
+    tags: z.array(z.string().min(1)),
+  }),
+});
+
+const faqs = defineCollection({
+  loader: jsonArray('faqs.json'),
+  schema: z.strictObject({
+    ...item,
+    question: z.string().min(1),
+    answer: z.string().min(1),
+    category: z.enum(['general', 'products', 'billing', 'support']),
+    productId: id.nullable(),
+  }),
+});
+
+export const collections = {
+  site,
+  company,
+  services,
+  products,
+  process: processSteps,
+  branches,
+  contacts,
+  social,
+  licenses,
+  clients,
+  research,
+  faqs,
+};

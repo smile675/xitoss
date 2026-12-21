@@ -1,0 +1,15 @@
+[
+  {
+    "id": "bd-trade-license",
+    "name": "Trade Licence",
+    "number": "[TO CONFIRM]",
+    "issuedBy": "[TO CONFIRM: issuing authority]",
+    "branchId": "bd-head-office",
+    "issueDate": null,
+    "expiryDate": null,
+    "document": "/images/licenses/bd-trade-license.jpg",
+    "showDocument": false,
+    "order": 1,
+    "live": false
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "research",
+    "step": 1,
+    "title": "Research",
+    "description": "We study the problem, the people who have it and the data that describes it.",
+    "order": 1,
+    "live": true
+  },
+  {
+    "id": "design",
+    "step": 2,
+    "title": "Design",
+    "description": "We turn what we learned into a clear plan, a data model and screens you can review.",
+    "order": 2,
+    "live": true
+  },
+  {
+    "id": "build",
+    "step": 3,
+    "title": "Build",
+    "description": "We build in small, tested steps and show working software along the way.",
+    "order": 3,
+    "live": true
+  },
+  {
+    "id": "launch-and-measure",
+    "step": 4,
+    "title": "Launch and measure",
+    "description": "We deploy, watch how it is used and improve it based on the data.",
+    "order": 4,
+    "live": true
+  }
+]

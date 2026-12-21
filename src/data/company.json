@@ -1,0 +1,41 @@
+{
+  "name": "Xitoss",
+  "legalName": "Xitoss",
+  "entityType": "Sole Proprietorship",
+  "motto": "Built on Research. Driven by Data.",
+  "shortDescription": "Xitoss designs and builds modern, scalable software products for growing businesses — backed by real research and the data that matters.",
+  "story": [
+    "Xitoss is a software company based in Sonaimuri, Noakhali, Bangladesh. We build our own products and take on software, data and research work for other businesses.",
+    "Every product starts with research: who it is for, what slows them down today, and which data would help them decide better. We then build it as a working product, not a prototype, and keep improving it from how it is actually used.",
+    "Our products today are Softcard, a professional profile behind a printable QR code; KebunTrade, a B2B marketplace for agricultural and poultry trade; and Xitoss Distributor, a management system for distribution businesses."
+  ],
+  "mission": "To build reliable, research-led software that helps growing businesses work faster and decide with data.",
+  "vision": "To be known for products that are grounded in real research and stay useful for years.",
+  "values": [
+    {
+      "title": "Research first",
+      "description": "We study the problem and the people who have it before we write code."
+    },
+    {
+      "title": "Data over opinion",
+      "description": "We measure how our products are used and let that guide what we build next."
+    },
+    {
+      "title": "Built to last",
+      "description": "We choose simple, proven technology and maintain what we ship."
+    }
+  ],
+  "foundedYear": null,
+  "logo": {
+    "mark": "/images/brand/logo-mark.png",
+    "markOnDark": "/images/brand/logo-mark-white.png",
+    "markMono": "/images/brand/logo-mark-dark.png"
+  },
+  "proprietor": {
+    "name": "Ismail Hossain",
+    "title": "Proprietor",
+    "photo": null,
+    "bio": "[TO CONFIRM: a 60–100 word bio of Ismail Hossain]",
+    "linkedin": null
+  }
+}
