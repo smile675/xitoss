@@ -1,0 +1,48 @@
+---
+// Larger Home card for a small product group (three or fewer products), so the row is
+// filled: picture, name and status, tagline, first three features, and links.
+import Badge from './Badge.astro';
+import Icon from './Icon.astro';
+import ProductVisual from './ProductVisual.astro';
+import TextLink from './TextLink.astro';
+import type { Item } from '../lib/data';
+
+interface Props {
+  product: Item<'products'>;
+}
+
+const { product } = Astro.props;
+---
+
+<article class="flex h-full flex-col rounded-feature border border-line bg-surface p-3 transition-[border-color,box-shadow] hover:border-accent hover:shadow-[0_6px_24px_-12px_rgb(11_18_32/0.18)]">
+  <a href={`/products#${product.id}`} tabindex="-1" aria-hidden="true" class="block">
+    <ProductVisual product={product} class="h-[240px] w-full md:h-[280px]" />
+  </a>
+  <div class="flex flex-1 flex-col px-3 pt-5 pb-3">
+    <div class="flex flex-wrap items-center gap-2.5">
+      <h4 class="text-h3">
+        <a href={`/products#${product.id}`} class="hover:text-accent-strong">
+          {product.name}
+        </a>
+      </h4>
+      <Badge status={product.status} />
+    </div>
+    <p class="mt-2 text-body text-text-muted">{product.tagline}</p>
+    <ul class="mt-4 grid gap-2 text-[15px] leading-snug text-text sm:grid-cols-3">
+      {product.features.slice(0, 3).map((feature) => (
+        <li class="flex gap-2">
+          <Icon name="circle-check" size={20} class="mt-px shrink-0 text-accent-strong" />
+          <span>{feature.title}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-5">
+      {product.cta.external && (
+        <TextLink href={product.cta.href} external>
+          {product.cta.label}
+        </TextLink>
+      )}
+      <TextLink href={`/products/${product.id}`}>Learn more</TextLink>
+    </div>
+  </div>
+</article>

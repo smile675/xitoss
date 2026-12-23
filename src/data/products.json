@@ -391,7 +391,7 @@
     "id": "kebuntrade",
     "name": "KebunTrade",
     "tagline": "A B2B marketplace for agricultural and poultry trade in Malaysia.",
-    "status": "coming-soon",
+    "status": "live",
     "featured": true,
     "logo": "/images/products/kebuntrade-logo.png",
     "heroImage": "/images/products/kebuntrade-hero.webp",
@@ -443,9 +443,9 @@
     ],
     "pricingModel": "Free for suppliers and traders to join and list products. Paid supporter slots give businesses extra visibility on the marketplace.",
     "cta": {
-      "label": "Ask about KebunTrade",
-      "href": "/contact",
-      "external": false
+      "label": "Visit kebuntrade.com",
+      "href": "https://kebuntrade.com",
+      "external": true
     },
     "order": 7,
     "live": true,
