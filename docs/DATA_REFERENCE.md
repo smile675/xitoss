@@ -50,7 +50,8 @@ Run `npm run check:release`. It lists every `"sample": true` entry and every `[T
 | `titleTemplate` ✱ | string | Must contain `%s`, replaced by the page title: `"%s \| Xitoss"` |
 | `defaultDescription` ✱ | string | Search/share description when a page has none |
 | `defaultOgImage` ✱ | image path | Share image, 1200×630 |
-| `contactFormEndpoint` ✱ | `""` \| URL | Form service URL (Web3Forms/Formspree). `""` hides the form |
+| `contactFormEndpoint` ✱ | `""` \| URL | Form service URL, e.g. `https://api.web3forms.com/submit` or `https://formspree.io/f/<id>`. The `PUBLIC_FORM_ENDPOINT` environment variable overrides it. `""` hides the form in production (development builds show it, marked "not connected") |
+| `contactFormAccessKey` ✱ | string | Public access key sent as `access_key` (Web3Forms needs it; `""` for Formspree) |
 | `analyticsId` ✱ | string | `""` for none |
 | `sample` | boolean | See above |
 

@@ -127,7 +127,8 @@ A card for each live research item: image, topic, abstract (trimmed on cards), d
 
 ### 4.7 Contact `/contact`
 - Contact options from `contacts.json` (email, WhatsApp, phone), grouped by branch.
-- Enquiry form: name, email, company (optional), "What do you need?" (select: the live service names, plus a product enquiry option and "Other"), message, and a consent checkbox. It posts to `site.contactFormEndpoint`. Hidden if that value is empty.
+- Enquiry form: name, email, company (optional), "What do you need?" (select: the live service names, plus a product enquiry option and "Other"), message, and a consent checkbox. It posts JSON to `site.contactFormEndpoint` (or the `PUBLIC_FORM_ENDPOINT` environment variable), with `site.contactFormAccessKey` as `access_key` when set. Hidden in production if no endpoint is set; development builds show it with a "Preview, not connected" notice and send nothing. `/contact?topic=<service or product id>` preselects "What do you need?".
+- Below the form: "What happens next" (reply, short call, written proposal) and a link to Support.
 - Head office address from branches, and social links.
 
 ### 4.8 Support `/support`
@@ -172,6 +173,7 @@ Markdown files in `src/content/legal/`, each with frontmatter `title` and `lastU
   "defaultDescription": "Xitoss builds research-led software and data solutions for growing businesses.",
   "defaultOgImage": "/images/brand/og-default.png",
   "contactFormEndpoint": "",
+  "contactFormAccessKey": "",
   "analyticsId": ""
 }
 ```
