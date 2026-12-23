@@ -142,7 +142,14 @@ const jsonLd = {
       <ul class="grid gap-5 md:grid-cols-3">
         {product.screenshots.map((s) => (
           <li data-reveal>
-            <Img src={s.src} alt={s.alt} width={1600} height={1000} framed />
+            <a
+              href={s.src}
+              target="_blank"
+              rel="noopener"
+              class="block transition-opacity hover:opacity-90"
+            >
+              <Img src={s.src} alt={s.alt} width={1600} height={1000} framed />
+            </a>
           </li>
         ))}
       </ul>

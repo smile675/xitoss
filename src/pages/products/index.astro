@@ -155,8 +155,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
             <!-- right: scrolls -->
             <div class="space-y-6">
-              <div class="rounded-band bg-ink p-4 md:p-8" data-reveal>
-                <ProductVisual product={product} class="aspect-[3/2] w-full bg-surface" />
+              <div data-reveal>
+                <ProductVisual
+                  product={product}
+                  class="w-full shadow-[0_24px_48px_-28px_rgb(11_18_32/0.35)]"
+                />
               </div>
               <ul class="grid gap-4 sm:grid-cols-2">
                 {product.features.map((f) => (
@@ -173,7 +176,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 <ul class="grid grid-cols-3 gap-3" data-reveal>
                   {product.screenshots.map((s) => (
                     <li>
-                      <Img src={s.src} alt={s.alt} width={1600} height={1000} framed />
+                      <a
+                        href={s.src}
+                        target="_blank"
+                        rel="noopener"
+                        class="block transition-opacity hover:opacity-90"
+                      >
+                        <Img src={s.src} alt={s.alt} width={1600} height={1000} framed />
+                      </a>
                     </li>
                   ))}
                 </ul>

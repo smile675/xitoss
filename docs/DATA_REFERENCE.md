@@ -251,7 +251,7 @@ Each **project**: `title` ✱ string, `summary` ✱ string, `year` ✱ number, `
 | Folder | Used by | Size |
 |---|---|---|
 | `public/images/brand/` | logo marks, proprietor photo, favicon, share image | marks 128 px PNG; photo ~600 px square |
-| `public/images/products/` | product logos, hero images, screenshots | logo 256 px; screenshots ≤ 1600 px wide, ≤ 300 KB |
+| `public/images/products/` | product logos, hero images, screenshots | logo 256 px; hero and screenshots 1600×1000 (16:10), WebP or PNG, ≤ 300 KB |
 | `public/images/clients/` | logos, project images, testimonial photos | logo ≤ 40 px tall when shown; project 1200×675 |
 | `public/images/research/` | research covers | 1600×900 |
 | `public/images/branches/` | office photos | 1200×675 |
@@ -259,4 +259,4 @@ Each **project**: `title` ✱ string, `summary` ✱ string, `year` ✱ number, `
 
 Name files after the item's `id`: `softcard-logo.png`, `softcard-01.png`, `greenfield-agro-logo.png`. A missing image never breaks the page: a grey box with a label is shown instead.
 
-The sample images in these folders were generated for development; replace them along with their `"sample": true` entries.
+The sample images in these folders were generated for development; replace them along with their `"sample": true` entries. The sample product pictures (`<id>-hero.webp`, `<id>-01.webp` … `<id>-03.webp`) are realistic UI screens with invented data, made by `tools/ui-mockups/` (see its README): save a real 1600×1000 screenshot over the same file name to replace one.

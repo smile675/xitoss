@@ -7,7 +7,7 @@
     "status": "live",
     "featured": true,
     "logo": "/images/products/cashlepro-logo.png",
-    "heroImage": null,
+    "heroImage": "/images/products/cashlepro-hero.webp",
     "problem": "Small shops and vendors often sell from a notebook and count cash at night. CashlePro turns a phone into a point of sale: record every sale in seconds, keep stock up to date and see the day's cash, expenses and profit without separate accounting software.",
     "audience": [
       "Small shops and retail vendors",
@@ -43,16 +43,16 @@
     ],
     "screenshots": [
       {
-        "src": "/images/products/cashlepro-01.png",
-        "alt": "CashlePro sample screen 1"
+        "src": "/images/products/cashlepro-01.webp",
+        "alt": "Selling on the phone: product grid, cart and total"
       },
       {
-        "src": "/images/products/cashlepro-02.png",
-        "alt": "CashlePro sample screen 2"
+        "src": "/images/products/cashlepro-02.webp",
+        "alt": "Daily report with sales, profit, expenses and best sellers"
       },
       {
-        "src": "/images/products/cashlepro-03.png",
-        "alt": "CashlePro sample screen 3"
+        "src": "/images/products/cashlepro-03.webp",
+        "alt": "Cash book with money in and money out"
       }
     ],
     "pricingModel": "One-time payment with a lifetime licence. Includes an easy customisation setup for your interface and brand, initial setup and deployment by our team, and 1 year of free maintenance. Pricing on request.",
@@ -72,7 +72,7 @@
     "status": "live",
     "featured": true,
     "logo": "/images/products/xitoss-distributor-logo.png",
-    "heroImage": null,
+    "heroImage": "/images/products/xitoss-distributor-hero.webp",
     "problem": "Small and medium distributors that supply the retail market often run products, orders, customers and staff on separate spreadsheets and phone calls. Xitoss Distributor gives them a public product website that buyers can browse and request from, and a staff panel where the whole sales operation runs in one place.",
     "audience": ["Small and medium distributors supplying the retail market"],
     "features": [
@@ -104,16 +104,16 @@
     ],
     "screenshots": [
       {
-        "src": "/images/products/xitoss-distributor-01.png",
-        "alt": "Xitoss Distributor sample screenshot 1"
+        "src": "/images/products/xitoss-distributor-01.webp",
+        "alt": "Public product website with category filter and product grid"
       },
       {
-        "src": "/images/products/xitoss-distributor-02.png",
-        "alt": "Xitoss Distributor sample screenshot 2"
+        "src": "/images/products/xitoss-distributor-02.webp",
+        "alt": "Staff panel dashboard with sales, orders, returns and charts"
       },
       {
-        "src": "/images/products/xitoss-distributor-03.png",
-        "alt": "Xitoss Distributor sample screenshot 3"
+        "src": "/images/products/xitoss-distributor-03.webp",
+        "alt": "Sales operations: orders by status and delivery tracking"
       }
     ],
     "pricingModel": "One-time payment with a lifetime licence. Includes an easy customisation setup for your interface and brand, initial setup and deployment by our team, and 1 year of free maintenance. Pricing on request.",
@@ -135,7 +135,7 @@
     "status": "live",
     "featured": true,
     "logo": "/images/products/hotelfront-logo.png",
-    "heroImage": null,
+    "heroImage": "/images/products/hotelfront-hero.webp",
     "problem": "Hotels and guest houses take bookings from their website, by phone and at the desk, and keep them in different places. HotelFront puts every booking on one room calendar, takes online bookings through your own booking page, and keeps invoices, payments and accounts together.",
     "audience": ["Hotels and resorts", "Guest houses and homestays", "Serviced apartments"],
     "features": [
@@ -167,16 +167,16 @@
     ],
     "screenshots": [
       {
-        "src": "/images/products/hotelfront-01.png",
-        "alt": "HotelFront sample screen 1"
+        "src": "/images/products/hotelfront-01.webp",
+        "alt": "Hotel booking page with dates, guests and available rooms"
       },
       {
-        "src": "/images/products/hotelfront-02.png",
-        "alt": "HotelFront sample screen 2"
+        "src": "/images/products/hotelfront-02.webp",
+        "alt": "Front-desk room calendar showing bookings by source"
       },
       {
-        "src": "/images/products/hotelfront-03.png",
-        "alt": "HotelFront sample screen 3"
+        "src": "/images/products/hotelfront-03.webp",
+        "alt": "Guest invoice with revenue and payment summaries"
       }
     ],
     "pricingModel": "One-time payment with a lifetime licence. Includes an easy customisation setup for your interface and brand, initial setup and deployment by our team, and 1 year of free maintenance. Pricing on request.",
@@ -197,7 +197,7 @@
     "status": "live",
     "featured": true,
     "logo": "/images/products/shopfront-logo.png",
-    "heroImage": null,
+    "heroImage": "/images/products/shopfront-hero.webp",
     "problem": "Shops and growing brands need to sell online and in the outlet without keeping two sets of stock and sales. ShopFront gives them a branded online store and a point of sale for the outlet that share the same products, stock and customers.",
     "audience": [
       "Shops with one or more outlets",
@@ -233,16 +233,16 @@
     ],
     "screenshots": [
       {
-        "src": "/images/products/shopfront-01.png",
-        "alt": "ShopFront sample screen 1"
+        "src": "/images/products/shopfront-01.webp",
+        "alt": "Online store home page with collection banner and best sellers"
       },
       {
-        "src": "/images/products/shopfront-02.png",
-        "alt": "ShopFront sample screen 2"
+        "src": "/images/products/shopfront-02.webp",
+        "alt": "Product page with sizes, price and add to cart"
       },
       {
-        "src": "/images/products/shopfront-03.png",
-        "alt": "ShopFront sample screen 3"
+        "src": "/images/products/shopfront-03.webp",
+        "alt": "Outlet POS with product grid, loyalty customer and payment"
       }
     ],
     "pricingModel": "One-time payment with a lifetime licence. Includes an easy customisation setup for your interface and brand, initial setup and deployment by our team, and 1 year of free maintenance. Pricing on request.",
@@ -263,7 +263,7 @@
     "status": "live",
     "featured": true,
     "logo": "/images/products/publisher-logo.png",
-    "heroImage": null,
+    "heroImage": "/images/products/publisher-hero.webp",
     "problem": "Publishers need a fast, attractive site that brings readers back, plus a simple way for their team to write, edit and publish. Publisher handles articles, books and magazines in one place, with an editorial workflow and tools to grow a loyal readership.",
     "audience": [
       "News portals and online magazines",
@@ -299,16 +299,16 @@
     ],
     "screenshots": [
       {
-        "src": "/images/products/publisher-01.png",
-        "alt": "Publisher sample screen 1"
+        "src": "/images/products/publisher-01.webp",
+        "alt": "News home page with lead story, latest stories and most read"
       },
       {
-        "src": "/images/products/publisher-02.png",
-        "alt": "Publisher sample screen 2"
+        "src": "/images/products/publisher-02.webp",
+        "alt": "Long-read article page with bookshop and magazine panels"
       },
       {
-        "src": "/images/products/publisher-03.png",
-        "alt": "Publisher sample screen 3"
+        "src": "/images/products/publisher-03.webp",
+        "alt": "Editorial dashboard with readers, article statuses and queue"
       }
     ],
     "pricingModel": "One-time payment with a lifetime licence. Includes an easy customisation setup for your interface and brand, initial setup and deployment by our team, and 1 year of free maintenance. Pricing on request.",
@@ -328,7 +328,7 @@
     "status": "live",
     "featured": true,
     "logo": "/images/products/softcard-logo.png",
-    "heroImage": null,
+    "heroImage": "/images/products/softcard-hero.webp",
     "problem": "Printed visiting cards go out of date, and a phone number on paper still has to be typed in by hand. Softcard puts a QR code on the card, flyer or email signature instead. A scan opens a professional profile with a Save contact button, and the owner can change the details at any time without reprinting.",
     "audience": [
       "Professionals and employees who use visiting cards",
@@ -364,16 +364,16 @@
     ],
     "screenshots": [
       {
-        "src": "/images/products/softcard-01.png",
-        "alt": "Softcard sample screenshot 1"
+        "src": "/images/products/softcard-01.webp",
+        "alt": "Profile in the dark Terminal theme with contact actions"
       },
       {
-        "src": "/images/products/softcard-02.png",
-        "alt": "Softcard sample screenshot 2"
+        "src": "/images/products/softcard-02.webp",
+        "alt": "Profile in a light theme for a doctor"
       },
       {
-        "src": "/images/products/softcard-03.png",
-        "alt": "Softcard sample screenshot 3"
+        "src": "/images/products/softcard-03.webp",
+        "alt": "Sharing a profile by QR code, with view statistics"
       }
     ],
     "pricingModel": "Free Basic plan with up to 3 profiles. Premium is a paid subscription with more profiles, full portfolio sections, designs and statistics. Current prices are on softcard.online.",
@@ -394,7 +394,7 @@
     "status": "coming-soon",
     "featured": true,
     "logo": "/images/products/kebuntrade-logo.png",
-    "heroImage": null,
+    "heroImage": "/images/products/kebuntrade-hero.webp",
     "problem": "Farms and small producers find buyers mostly through personal contacts, and traders spend time calling around for supply and prices. KebunTrade gives suppliers a public profile and product listings, lets traders send enquiries and receive quotations, and publishes aggregated data on supply, demand and prices.",
     "audience": [
       "Suppliers: farms, cooperatives and small processors",
@@ -429,16 +429,16 @@
     ],
     "screenshots": [
       {
-        "src": "/images/products/kebuntrade-01.png",
-        "alt": "KebunTrade sample screenshot 1"
+        "src": "/images/products/kebuntrade-01.webp",
+        "alt": "Marketplace listings of poultry and produce with filters"
       },
       {
-        "src": "/images/products/kebuntrade-02.png",
-        "alt": "KebunTrade sample screenshot 2"
+        "src": "/images/products/kebuntrade-02.webp",
+        "alt": "Listing page for live broiler chicken with supplier details"
       },
       {
-        "src": "/images/products/kebuntrade-03.png",
-        "alt": "KebunTrade sample screenshot 3"
+        "src": "/images/products/kebuntrade-03.webp",
+        "alt": "Supplier dashboard with enquiries and guide price chart"
       }
     ],
     "pricingModel": "Free for suppliers and traders to join and list products. Paid supporter slots give businesses extra visibility on the marketplace.",
