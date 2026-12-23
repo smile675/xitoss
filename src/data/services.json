@@ -62,13 +62,8 @@
     ],
     "engagementModel": "A short paid discovery to look at your data, then a fixed price for the dashboards, pipelines or analysis we agree on.",
     "image": null,
-    "relatedProductIds": [
-      "kebuntrade"
-    ],
-    "techChoiceIds": [
-      "data-ai",
-      "business-systems"
-    ],
+    "relatedProductIds": ["kebuntrade"],
+    "techChoiceIds": ["data-ai", "business-systems"],
     "order": 2,
     "live": true,
     "sample": true
@@ -93,14 +88,8 @@
     ],
     "engagementModel": "Scoped as a fixed-price study with a clear question, method and timeline, followed by an optional prototype phase.",
     "image": null,
-    "relatedProductIds": [
-      "softcard",
-      "kebuntrade"
-    ],
-    "techChoiceIds": [
-      "data-ai",
-      "quick-tools"
-    ],
+    "relatedProductIds": ["softcard", "kebuntrade"],
+    "techChoiceIds": ["data-ai", "quick-tools"],
     "order": 3,
     "live": true,
     "sample": true

@@ -64,7 +64,7 @@ const jsonLd = {
         <h1 class="mt-5 text-h2 text-white">{service.name}</h1>
         <p class="mt-4 text-body-lg text-text-on-dark">{service.summary}</p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <Button href="/contact" variant="white">
+          <Button href={`/contact?topic=${service.id}`} variant="white">
             Discuss your project
           </Button>
           <Button href="#offer" variant="outline-white">

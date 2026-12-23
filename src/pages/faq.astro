@@ -1,0 +1,189 @@
+---
+// FAQ (WEBSITE_SPEC §4.9): live FAQs grouped by category (General, Products, Billing &
+// Payments, Support), product questions under the product's name. Accessible native
+// accordions; a search box filters questions (the page works fully without JS).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import Icon from '../components/Icon.astro';
+import TextLink from '../components/TextLink.astro';
+import { getLive } from '../lib/data';
+
+const [faqs, products] = await Promise.all([getLive('faqs'), getLive('products')]);
+
+const categories = [
+  { id: 'general', title: 'General', icon: 'circle-question-mark' },
+  { id: 'products', title: 'Products', icon: 'package' },
+  { id: 'billing', title: 'Billing & Payments', icon: 'receipt-text' },
+  { id: 'support', title: 'Support', icon: 'life-buoy' },
+] as const;
+
+const sections = categories
+  .map((cat) => {
+    const inCat = faqs.filter((f) => f.category === cat.id);
+    // product questions grouped under each product, in product order; the rest first
+    const blocks = [
+      { title: null as string | null, items: inCat.filter((f) => f.productId === null) },
+      ...products.map((p) => ({
+        title: p.name as string | null,
+        items: inCat.filter((f) => f.productId === p.id),
+      })),
+    ].filter((b) => b.items.length > 0);
+    return { ...cat, count: inCat.length, blocks };
+  })
+  .filter((s) => s.count > 0);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
+---
+
+<BaseLayout
+  title="FAQ"
+  description="Answers to common questions about Xitoss, our products, billing and payments, and support."
+  jsonLd={[jsonLd]}
+>
+  <PageHeader
+    eyebrow="FAQ"
+    title="Frequently asked questions"
+    intro="About working with us, our products, billing and support. Can't find your answer? Ask us directly."
+  >
+    <div class="mt-8 max-w-xl" data-faq-search hidden>
+      <label for="faq-search" class="sr-only">
+        Search questions
+      </label>
+      <div class="relative">
+        <Icon
+          name="search"
+          size={20}
+          class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-text-muted-dark"
+        />
+        <input
+          id="faq-search"
+          type="search"
+          placeholder="Search questions, e.g. payment, licence, Softcard"
+          autocomplete="off"
+          class="h-12 w-full rounded-btn border border-line-dark bg-white/[0.06] pr-4 pl-12 text-body text-white placeholder:text-text-muted-dark focus:border-accent-soft"
+        />
+      </div>
+    </div>
+  </PageHeader>
+
+  <Section tone="white">
+    <div class="grid gap-10 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-14">
+      <nav aria-label="FAQ categories" class="min-w-0 lg:sticky lg:top-24 lg:self-start">
+        <ul class="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
+          {sections.map((s) => (
+            <li class="shrink-0">
+              <a
+                href={`#${s.id}`}
+                class="flex items-center gap-3 rounded-btn border border-line px-4 py-2.5 font-semibold text-text transition-colors hover:border-accent-strong hover:text-accent-strong lg:border-transparent lg:hover:bg-bg"
+              >
+                <Icon name={s.icon} size={20} class="text-accent-strong" />
+                <span class="whitespace-nowrap">{s.title}</span>
+                <span class="ml-auto rounded-pill bg-accent-pale/40 px-2 text-small text-accent-deep">
+                  {s.count}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-6 hidden rounded-card border border-line bg-bg p-5 lg:block">
+          <p class="font-display text-[17px] font-semibold text-text">Still need help?</p>
+          <p class="mt-1 text-small text-text-muted">We are happy to answer anything else.</p>
+          <TextLink href="/contact" class="mt-1">
+            Contact us
+          </TextLink>
+        </div>
+      </nav>
+
+      <div class="space-y-14">
+        {sections.map((s) => (
+          <section
+            id={s.id}
+            class="scroll-mt-24"
+            aria-labelledby={`${s.id}-title`}
+            data-faq-section
+          >
+            <h2 id={`${s.id}-title`} class="flex items-center gap-3 text-h3">
+              <span class="inline-flex size-10 items-center justify-center rounded-btn bg-accent-pale/40 text-accent-strong">
+                <Icon name={s.icon} size={20} />
+              </span>
+              {s.title}
+            </h2>
+            <div class="mt-5 space-y-6">
+              {s.blocks.map((b) => (
+                <div data-faq-block>
+                  {b.title && <h3 class="mb-3 text-eyebrow text-text-muted">{b.title}</h3>}
+                  <FAQAccordion faqs={b.items} />
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+        <p
+          class="hidden rounded-card border border-line bg-bg p-6 text-body text-text-muted"
+          data-faq-empty
+        >
+          No questions match your search.{' '}
+          <a href="/contact" class="font-semibold text-accent-strong hover:underline">
+            Ask us directly
+          </a>
+          .
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="tint">
+    <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div>
+        <h2 class="text-h3">Using one of our products and need help?</h2>
+        <p class="mt-2 text-body text-text-muted">
+          Support channels and help for each product are on the Support page.
+        </p>
+      </div>
+      <a
+        href="/support"
+        class="inline-flex h-12 shrink-0 items-center gap-2 rounded-btn bg-accent-strong px-6 font-semibold text-white transition-colors hover:bg-accent-deep"
+      >
+        <Icon name="life-buoy" size={20} />
+        Go to Support
+      </a>
+    </div>
+  </Section>
+</BaseLayout>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-faq-search]');
+  const input = document.querySelector<HTMLInputElement>('#faq-search');
+  const empty = document.querySelector<HTMLElement>('[data-faq-empty]');
+  if (box && input && empty) {
+    box.hidden = false;
+    const items = [...document.querySelectorAll<HTMLDetailsElement>('[data-faq-section] details')];
+    const text = new Map(items.map((d) => [d, (d.textContent ?? '').toLowerCase()]));
+    const filter = () => {
+      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      for (const d of items) {
+        d.hidden = !words.every((w) => text.get(d)!.includes(w));
+      }
+      for (const block of document.querySelectorAll<HTMLElement>('[data-faq-block]')) {
+        block.hidden = !block.querySelector('details:not([hidden])');
+      }
+      let any = false;
+      for (const section of document.querySelectorAll<HTMLElement>('[data-faq-section]')) {
+        section.hidden = !section.querySelector('[data-faq-block]:not([hidden])');
+        any ||= !section.hidden;
+      }
+      empty.classList.toggle('hidden', any);
+    };
+    input.addEventListener('input', filter);
+  }
+</script>

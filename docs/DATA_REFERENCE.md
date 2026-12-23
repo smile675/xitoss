@@ -105,6 +105,7 @@ Run `npm run check:release`. It lists every `"sample": true` entry and every `[T
 | `screenshots` ✱ | `{ src, alt }[]` | `src` image path ✱, `alt` ✱ text describing the picture |
 | `pricingModel` ✱ | string | Text only; "Pricing on request" is fine |
 | `cta` ✱ | object | `label` ✱ string, `href` ✱ href, `external` ✱ boolean (opens in a new tab) |
+| `support` ✱ | object | `note` ✱ string (how this product's customers get help), `link` `{ label, href }` \| null (e.g. the product's own site). Shown on /support |
 
 ## `product-groups.json` (list): product groups
 
@@ -256,7 +257,7 @@ Each **project**: `title` ✱ string, `summary` ✱ string, `year` ✱ number, `
 | `question` ✱ | string | |
 | `answer` ✱ | string | |
 | `category` ✱ | `"general"` \| `"products"` \| `"billing"` \| `"support"` | Groups on the FAQ page |
-| `productId` ✱ | id \| null | Set for product questions (shown on that product's page); `null` for general ones (Home shows the first 4) |
+| `productId` ✱ | id \| null | Set for product questions (shown on that product's page and under the product's name on /faq); `null` for general ones (Home shows the first 4, Support the first 5 of `support` then `general`) |
 
 ---
 

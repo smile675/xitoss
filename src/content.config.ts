@@ -170,6 +170,11 @@ const products = defineCollection({
     screenshots: z.array(z.strictObject({ src: imagePath, alt: z.string().min(1) })),
     pricingModel: z.string().min(1),
     cta: z.strictObject({ label: z.string().min(1), href, external: z.boolean() }),
+    /** how customers of this product get help (Support page) */
+    support: z.strictObject({
+      note: z.string().min(1),
+      link: z.strictObject({ label: z.string().min(1), href }).nullable(),
+    }),
   }),
 });
 
