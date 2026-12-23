@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
 
 // https://docs.astro.build/en/reference/configuration-reference/
 // Static output for Cloudflare Workers static assets. Do not set `base`.
@@ -10,6 +11,13 @@ export default defineConfig({
   build: {
     format: 'file',
   },
+  // sitemap-index.xml + sitemap-0.xml from the pages actually built. Pages exist only for
+  // live items, so hidden products, services, clients and research never appear (SPEC §3).
+  integrations: [
+    sitemap({
+      filter: (page) => !/\/404(\.html)?$/.test(page),
+    }),
+  ],
   // DESIGN.md §4: Space Grotesk (headings) + Inter (body), self-hosted.
   // Fontsource files are downloaded at build time and served from our own domain.
   fonts: [

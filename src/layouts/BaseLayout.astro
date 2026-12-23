@@ -6,7 +6,6 @@ import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
-import { getCompany } from '../lib/data';
 
 interface Props {
   title?: string;
@@ -17,7 +16,6 @@ interface Props {
 }
 
 const props = Astro.props;
-const company = await getCompany();
 ---
 
 <!doctype html>
@@ -26,7 +24,11 @@ const company = await getCompany();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0b1220" />
-    <link rel="icon" type="image/png" href={company.logo.mark} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <Font cssVariable="--font-space-grotesk" preload />
     <Font cssVariable="--font-inter" />
     <SEO {...props} />

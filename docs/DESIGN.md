@@ -29,7 +29,7 @@
   - `logo-mark.png`: full-colour mark, used **on light** backgrounds
   - `logo-mark-white.png`: white mark, used **on dark** (ink) backgrounds
   - `logo-mark-dark.png`: greyscale mark, for print or single-colour use
-  - Favicons (`favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`) and the OG image are generated from the full-colour mark.
+  - Favicons (`/favicon.ico`, `favicon-32.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`) are the white mark on an ink (`#0B1220`) rounded tile, so the thin data lines stay visible in light and dark browser tabs. The OG image (`og-default.png`, 1200×630) is the white lockup, the motto, the three services and a small bar graphic on the dark hero background.
 - The mark's gradient is part of the logo and is allowed there; the "no gradients" rule in §3 applies to the UI.
 - If an SVG is made later, it replaces the PNGs with the same base names; no other change is needed.
 - Clear space around the logo: at least the height of the mark × 0.5. Minimum height 24 px.

@@ -64,7 +64,7 @@
 | 13 | Terms of Service | `/terms` | `src/content/legal/terms.md` | always | Footer |
 | 14 | Refund & Cancellation Policy | `/refund-policy` | `src/content/legal/refund-policy.md` | always | Footer |
 | 15 | 404 | `/404` | — | always | — |
-| — | `sitemap.xml`, `robots.txt` | auto-generated | live pages only | — | — |
+| — | `sitemap-index.xml`, `robots.txt` | auto-generated (`@astrojs/sitemap`, `src/pages/robots.txt.ts`) | live pages only; robots allows crawling only on the production build | — | — |
 
 **Pages required for Google Pay & Wallet Console / payment profiles:** Home (business website), `/support` (customer support URL), `/faq`, `/privacy-policy`, `/terms`, `/refund-policy`. These must always be reachable from the footer.
 
@@ -440,10 +440,10 @@ xitoss-website/
 │  └─ DEVELOPMENT_GUIDE.md
 ├─ public/
 │  ├─ favicon.ico                # copy of brand favicon (browsers look at root)
-│  ├─ robots.txt
+│  ├─ site.webmanifest           # app name and icons (robots.txt comes from src/pages/robots.txt.ts)
 │  └─ images/
 │     ├─ brand/                  # logo-mark.png, logo-mark-white.png, logo-mark-dark.png (DESIGN §2),
-│     │                          # favicon.ico, favicon-32.png, apple-touch-icon.png, og-default.png, proprietor.jpg
+│     │                          # favicon-32.png, icon-192.png, icon-512.png, apple-touch-icon.png, og-default.png, proprietor.jpg
 │     ├─ services/
 │     ├─ products/
 │     ├─ clients/
