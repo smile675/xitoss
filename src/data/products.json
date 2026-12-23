@@ -63,7 +63,11 @@
     },
     "live": true,
     "sample": true,
-    "order": 1
+    "order": 1,
+    "support": {
+      "note": "Licence holders get help by email or WhatsApp. Mention your company name and what you were doing when the problem happened. The first year of maintenance is included with the licence.",
+      "link": null
+    }
   },
   {
     "id": "xitoss-distributor",
@@ -125,7 +129,11 @@
     "order": 2,
     "live": true,
     "sample": true,
-    "groupId": "ready-to-use"
+    "groupId": "ready-to-use",
+    "support": {
+      "note": "Licence holders get help by email or WhatsApp. Mention your company name and what you were doing when the problem happened. The first year of maintenance is included with the licence.",
+      "link": null
+    }
   },
   {
     "id": "hotelfront",
@@ -187,7 +195,11 @@
     },
     "live": true,
     "sample": true,
-    "order": 3
+    "order": 3,
+    "support": {
+      "note": "Licence holders get help by email or WhatsApp. Mention your company name and what you were doing when the problem happened. The first year of maintenance is included with the licence.",
+      "link": null
+    }
   },
   {
     "id": "shopfront",
@@ -253,7 +265,11 @@
     },
     "live": true,
     "sample": true,
-    "order": 4
+    "order": 4,
+    "support": {
+      "note": "Licence holders get help by email or WhatsApp. Mention your company name and what you were doing when the problem happened. The first year of maintenance is included with the licence.",
+      "link": null
+    }
   },
   {
     "id": "publisher",
@@ -319,7 +335,11 @@
     },
     "live": true,
     "sample": true,
-    "order": 5
+    "order": 5,
+    "support": {
+      "note": "Licence holders get help by email or WhatsApp. Mention your company name and what you were doing when the problem happened. The first year of maintenance is included with the licence.",
+      "link": null
+    }
   },
   {
     "id": "softcard",
@@ -385,7 +405,14 @@
     "order": 6,
     "live": true,
     "sample": true,
-    "groupId": "platforms"
+    "groupId": "platforms",
+    "support": {
+      "note": "Sign in at softcard.online to manage your profile and plan. For account or billing questions, email support with the address you signed up with.",
+      "link": {
+        "label": "Open softcard.online",
+        "href": "https://softcard.online"
+      }
+    }
   },
   {
     "id": "kebuntrade",
@@ -450,6 +477,13 @@
     "order": 7,
     "live": true,
     "sample": true,
-    "groupId": "platforms"
+    "groupId": "platforms",
+    "support": {
+      "note": "Suppliers and traders manage listings and enquiries in their KebunTrade account. For account or listing problems, email support with your business name.",
+      "link": {
+        "label": "Open kebuntrade.com",
+        "href": "https://kebuntrade.com"
+      }
+    }
   }
 ]

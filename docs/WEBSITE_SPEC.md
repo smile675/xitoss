@@ -132,10 +132,10 @@ A card for each live research item: image, topic, abstract (trimmed on cards), d
 - Head office address from branches, and social links.
 
 ### 4.8 Support `/support`
-"How to get help": support email, WhatsApp, expected channels per product, a link to the product site (e.g. softcard.online) where relevant, and the top 5 general FAQs. This URL is the **Customer support URL** for Google and other platforms.
+"How to get help": the support channels from `contacts.json` (each with what it is best for), what to include in a request, help per product from `products.json` `support` (products with the same help text share one card; a link to the product site such as softcard.online where set), and the top 5 FAQs (`support`, then `general`). This URL is the **Customer support URL** for Google and other platforms.
 
 ### 4.9 FAQ `/faq`
-Live FAQs grouped by `category` (General, Products, Billing & Payments, Support). Uses accessible accordions.
+Live FAQs grouped by `category` (General, Products, Billing & Payments, Support), with product questions under the product's name. Accessible accordions, a category nav, a search box (works without JS too: the box only appears with JS), and `FAQPage` JSON-LD.
 
 ### 4.10 Legal pages
 Markdown files in `src/content/legal/`, each with frontmatter `title` and `lastUpdated`. They are rendered with the shared prose layout. **The owner must review all legal text, ideally with a lawyer. A developer or AI must not invent legal commitments.** Placeholders are written as `[TO CONFIRM: …]`.

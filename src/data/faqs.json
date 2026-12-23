@@ -103,5 +103,55 @@
     "order": 11,
     "live": true,
     "sample": true
+  },
+  {
+    "id": "report-a-problem",
+    "question": "How do I report a problem?",
+    "answer": "Email support or message us on WhatsApp. Tell us which product you use, what you were doing, what you expected and what happened instead. A screenshot helps a lot.",
+    "category": "support",
+    "productId": null,
+    "order": 12,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "remote-support",
+    "question": "Do you offer remote help and training?",
+    "answer": "Yes. Most help is remote: a screen-share call to fix a problem or train new staff. On-site training can be arranged for licence customers.",
+    "category": "support",
+    "productId": null,
+    "order": 13,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "customise-ready-products",
+    "question": "Can we change the look of a ready-to-use product?",
+    "answer": "Yes. Every ready-to-use product has a setup screen for your logo, colours and content, and we can make larger changes as a paid customisation.",
+    "category": "products",
+    "productId": null,
+    "order": 14,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "cashlepro-offline",
+    "question": "Does CashlePro work without internet?",
+    "answer": "Yes. Sales are saved on the device and sync to the accounting records when the connection comes back.",
+    "category": "products",
+    "productId": "cashlepro",
+    "order": 15,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "one-time-licence",
+    "question": "What does a one-time lifetime licence mean?",
+    "answer": "You pay once and can use that version of the product for as long as you like. Hosting, updates after the first year and new features can be added with an optional maintenance plan.",
+    "category": "billing",
+    "productId": null,
+    "order": 16,
+    "live": true,
+    "sample": true
   }
 ]
