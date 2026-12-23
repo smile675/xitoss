@@ -38,6 +38,7 @@ const isPlaceholder = (v: string) => v.trim() === '' || v.includes('[TO CONFIRM'
 const addressLines = (b: (typeof branches)[number]) =>
   [
     b.address.line1,
+    b.address.line2 ?? '',
     [b.address.city, b.address.district, b.address.postalCode]
       .filter((v) => v && !isPlaceholder(v))
       .join(', '),
@@ -174,7 +175,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <div class="mt-8 flex flex-wrap gap-3">
           {company.proprietor.profile && (
             <Button href={company.proprietor.profile.url} external>
-              <Icon name="id-card" size={20} />
+              {company.proprietor.profile.icon ? (
+                <img
+                  src={company.proprietor.profile.icon}
+                  alt=""
+                  width="20"
+                  height="20"
+                  class="size-5 shrink-0"
+                />
+              ) : (
+                <Icon name="id-card" size={20} />
+              )}
               {company.proprietor.profile.label}
             </Button>
           )}
@@ -186,25 +197,32 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </Section>
 
-  <!-- 4. Where we operate -->
-  {branches.length > 0 && (
-    <Section
-      tone="white"
-      eyebrow="Where we operate"
-      title={branches.length === 1 ? 'Our office' : 'Our offices'}
-    >
-      <ul class:list={['grid gap-5', branches.length > 1 && 'md:grid-cols-2']}>
+  <!-- 4. Where we operate, with the company's details beside the office -->
+  <Section
+    tone="white"
+    eyebrow="Where we operate"
+    title={branches.length > 1 ? 'Our offices' : 'Our office'}
+  >
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      <ul class="grid gap-5">
         {branches.map((b) => {
           const branchContacts = contacts.filter((c) => c.branchId === b.id);
           return (
-            <li class="grid overflow-hidden rounded-feature border border-line bg-surface md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-              <Img
-                src={b.image}
-                alt={`${b.name} building`}
-                width={1200}
-                height={675}
-                class="h-full min-h-56 w-full"
-              />
+            <li
+              class:list={[
+                'grid overflow-hidden rounded-feature border border-line bg-surface',
+                b.image && 'md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]',
+              ]}
+            >
+              {b.image && (
+                <Img
+                  src={b.image}
+                  alt={`${b.name} building`}
+                  width={1200}
+                  height={675}
+                  class="h-full min-h-56 w-full"
+                />
+              )}
               <div class="p-6 md:p-8">
                 <span class="inline-flex rounded-pill bg-accent-pale/40 px-3 py-1 text-small font-semibold text-accent-deep">
                   {b.type}
@@ -248,95 +266,96 @@ const pad = (n: number) => String(n).padStart(2, '0');
           );
         })}
       </ul>
+      <div class="self-start">
+        <h3 class="mb-3 text-eyebrow text-text-muted">Company information</h3>
+        <dl class="overflow-hidden rounded-feature border border-line bg-surface">
+          {[
+            ['Legal name', company.legalName],
+            ['Entity type', company.entityType],
+            ['Proprietor', company.proprietor.name],
+            ['Founded', String(company.foundedYear)],
+            ...(headOffice ? [['Registered in', headOffice.country]] : []),
+          ].map(([k, v]) => (
+            <div class="flex justify-between gap-6 border-b border-line px-6 py-4 last:border-b-0">
+              <dt class="text-text-muted">{k}</dt>
+              <dd class="text-right font-semibold text-text">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 5. Licences, shown only when at least one is live -->
+  {licenses.length > 0 && (
+    <Section eyebrow="Company information" title="Registration and licences">
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {licenses.map((l) => {
+          const valid = l.expiryDate
+            ? new Date(`${l.expiryDate}T23:59:59Z`).getTime() >= Date.now()
+            : true;
+          return (
+            <li class="flex flex-col overflow-hidden rounded-feature border border-line bg-surface">
+              {l.showDocument && l.document && (
+                <a
+                  href={l.document}
+                  target="_blank"
+                  rel="noopener"
+                  class="block border-b border-line bg-frame p-4"
+                >
+                  <Img
+                    src={l.document}
+                    alt={`${l.name} document`}
+                    width={1200}
+                    height={850}
+                    class="rounded-btn"
+                  />
+                </a>
+              )}
+              <div class="flex flex-1 flex-col p-5">
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-display text-[18px] font-semibold text-text">{l.name}</h3>
+                  <span
+                    class:list={[
+                      'shrink-0 rounded-pill px-2.5 py-1 text-[12px] font-semibold',
+                      valid
+                        ? 'bg-status-live-bg text-status-live-text'
+                        : 'bg-status-soon-bg text-status-soon-text',
+                    ]}
+                  >
+                    {valid ? 'Valid' : 'Renewal due'}
+                  </span>
+                </div>
+                <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-small">
+                  <dt class="text-text-muted">Number</dt>
+                  <dd class="font-mono font-semibold text-text">{l.number}</dd>
+                  <dt class="text-text-muted">Issued by</dt>
+                  <dd class="text-text">{l.issuedBy}</dd>
+                  {l.issueDate && (
+                    <>
+                      <dt class="text-text-muted">Issued</dt>
+                      <dd class="text-text">{formatDate(l.issueDate)}</dd>
+                    </>
+                  )}
+                  <dt class="text-text-muted">Expires</dt>
+                  <dd class="text-text">
+                    {l.expiryDate ? formatDate(l.expiryDate) : 'Does not expire'}
+                  </dd>
+                </dl>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <p class="mt-6 text-small text-text-muted">
+        Need a verified copy of a document?{' '}
+        <a href="/contact" class="font-semibold text-accent-strong hover:underline">
+          Contact us
+        </a>
+        .
+      </p>
     </Section>
   )}
-
-  <!-- 5. Company information -->
-  <Section eyebrow="Company information" title="Registration and licences">
-    <div class="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      <dl class="self-start overflow-hidden rounded-feature border border-line bg-surface">
-        {[
-          ['Legal name', company.legalName],
-          ['Entity type', company.entityType],
-          ['Proprietor', company.proprietor.name],
-          ['Founded', String(company.foundedYear)],
-          ...(headOffice ? [['Registered in', headOffice.country]] : []),
-        ].map(([k, v]) => (
-          <div class="flex justify-between gap-6 border-b border-line px-6 py-4 last:border-b-0">
-            <dt class="text-text-muted">{k}</dt>
-            <dd class="text-right font-semibold text-text">{v}</dd>
-          </div>
-        ))}
-      </dl>
-      {licenses.length > 0 && (
-        <ul class="grid gap-5 sm:grid-cols-2">
-          {licenses.map((l) => {
-            const valid = l.expiryDate
-              ? new Date(`${l.expiryDate}T23:59:59Z`).getTime() >= Date.now()
-              : true;
-            return (
-              <li class="flex flex-col overflow-hidden rounded-feature border border-line bg-surface">
-                {l.showDocument && l.document && (
-                  <a
-                    href={l.document}
-                    target="_blank"
-                    rel="noopener"
-                    class="block border-b border-line bg-frame p-4"
-                  >
-                    <Img
-                      src={l.document}
-                      alt={`${l.name} document`}
-                      width={1200}
-                      height={850}
-                      class="rounded-btn"
-                    />
-                  </a>
-                )}
-                <div class="flex flex-1 flex-col p-5">
-                  <div class="flex items-start justify-between gap-3">
-                    <h3 class="font-display text-[18px] font-semibold text-text">{l.name}</h3>
-                    <span
-                      class:list={[
-                        'shrink-0 rounded-pill px-2.5 py-1 text-[12px] font-semibold',
-                        valid
-                          ? 'bg-status-live-bg text-status-live-text'
-                          : 'bg-status-soon-bg text-status-soon-text',
-                      ]}
-                    >
-                      {valid ? 'Valid' : 'Renewal due'}
-                    </span>
-                  </div>
-                  <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-small">
-                    <dt class="text-text-muted">Number</dt>
-                    <dd class="font-mono font-semibold text-text">{l.number}</dd>
-                    <dt class="text-text-muted">Issued by</dt>
-                    <dd class="text-text">{l.issuedBy}</dd>
-                    {l.issueDate && (
-                      <>
-                        <dt class="text-text-muted">Issued</dt>
-                        <dd class="text-text">{formatDate(l.issueDate)}</dd>
-                      </>
-                    )}
-                    <dt class="text-text-muted">Expires</dt>
-                    <dd class="text-text">
-                      {l.expiryDate ? formatDate(l.expiryDate) : 'Does not expire'}
-                    </dd>
-                  </dl>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </div>
-    <p class="mt-6 text-small text-text-muted">
-      Need a verified copy of a document?{' '}
-      <a href="/contact" class="font-semibold text-accent-strong hover:underline">
-        Contact us
-      </a>
-      .
-    </p>
-  </Section>
 
   <CTABand />
 </BaseLayout>

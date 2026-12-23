@@ -10,7 +10,7 @@
     "document": "/images/licenses/bd-trade-license.jpg",
     "showDocument": true,
     "order": 1,
-    "live": true,
+    "live": false,
     "sample": true
   },
   {
@@ -24,7 +24,7 @@
     "document": "/images/licenses/bd-etin.jpg",
     "showDocument": false,
     "order": 2,
-    "live": true,
+    "live": false,
     "sample": true
   }
 ]

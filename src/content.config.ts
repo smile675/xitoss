@@ -122,7 +122,9 @@ const company = defineCollection({
       title: z.string().min(1),
       photo: imagePath.nullable(),
       bio: z.string().min(1),
-      profile: z.strictObject({ label: z.string().min(1), url }).nullable(),
+      profile: z
+        .strictObject({ label: z.string().min(1), url, icon: imagePath.nullable() })
+        .nullable(),
     }),
   }),
 });
@@ -201,6 +203,7 @@ const branches = defineCollection({
     legalEntity: z.string().min(1),
     address: z.strictObject({
       line1: z.string(),
+      line2: z.string().optional(),
       city: z.string(),
       district: z.string(),
       postalCode: z.string(),

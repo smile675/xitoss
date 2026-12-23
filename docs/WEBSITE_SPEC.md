@@ -199,7 +199,11 @@ Markdown files in `src/content/legal/`, each with frontmatter `title` and `lastU
     "title": "Proprietor",
     "photo": "/images/brand/proprietor.jpg",
     "bio": "…",
-    "profile": { "label": "Profile on Softcard", "url": "https://softcard.online/p/ismail-hossain" }
+    "profile": {
+      "label": "Profile on Softcard",
+      "url": "https://softcard.online/p/ismail-hossain",
+      "icon": "/images/products/softcard-icon.png"
+    }
   }
 }
 ```

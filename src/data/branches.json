@@ -7,17 +7,17 @@
     "countryCode": "BD",
     "legalEntity": "Xitoss (Sole Proprietorship)",
     "address": {
-      "line1": "House 12, College Road",
+      "line1": "Boro Gobindapur, Amisha Para",
+      "line2": "Ward No. 3, Union No. 10",
       "city": "Sonaimuri",
       "district": "Noakhali",
       "postalCode": "3860",
       "country": "Bangladesh"
     },
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sonaimuri+Noakhali+Bangladesh",
-    "image": "/images/branches/bd-head-office.jpg",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Amisha+Para+Sonaimuri+Noakhali+Bangladesh",
+    "image": null,
     "order": 1,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "my-kuala-lumpur",
@@ -28,6 +28,7 @@
     "legalEntity": "Xitoss Malaysia Sdn Bhd",
     "address": {
       "line1": "",
+      "line2": "",
       "city": "",
       "district": "",
       "postalCode": "",
