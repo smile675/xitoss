@@ -9,7 +9,7 @@
     "authors": ["Ismail Hossain"],
     "tags": ["agriculture", "marketplaces", "data"],
     "order": 1,
-    "live": true,
+    "live": false,
     "sample": true
   },
   {
@@ -22,7 +22,7 @@
     "authors": ["Ismail Hossain"],
     "tags": ["QR codes", "UX"],
     "order": 2,
-    "live": true,
+    "live": false,
     "sample": true
   },
   {
@@ -35,7 +35,7 @@
     "authors": ["Ismail Hossain"],
     "tags": ["SMEs", "distribution"],
     "order": 3,
-    "live": true,
+    "live": false,
     "sample": true
   }
 ]

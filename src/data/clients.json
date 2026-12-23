@@ -25,7 +25,7 @@
       "photo": "/images/clients/greenfield-agro-person.jpg"
     },
     "order": 1,
-    "live": true,
+    "live": false,
     "sample": true
   },
   {
@@ -54,7 +54,7 @@
       "photo": "/images/clients/delta-distribution-person.jpg"
     },
     "order": 2,
-    "live": true,
+    "live": false,
     "sample": true
   },
   {
@@ -83,7 +83,7 @@
       "photo": "/images/clients/meridian-consulting-person.jpg"
     },
     "order": 3,
-    "live": true,
+    "live": false,
     "sample": true
   },
   {
@@ -107,7 +107,7 @@
     ],
     "testimonial": null,
     "order": 4,
-    "live": true,
+    "live": false,
     "sample": true
   },
   {
@@ -131,7 +131,7 @@
     ],
     "testimonial": null,
     "order": 5,
-    "live": true,
+    "live": false,
     "sample": true
   },
   {
@@ -155,7 +155,7 @@
     ],
     "testimonial": null,
     "order": 6,
-    "live": true,
+    "live": false,
     "sample": true
   }
 ]

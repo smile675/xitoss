@@ -67,7 +67,7 @@ const mottoSecond = mottoRest.join(' ');
 
 <BaseLayout jsonLd={[organization]}>
   <!-- 1. Hero -->
-  <section class="overflow-hidden bg-ink" aria-labelledby="hero-title">
+  <section class="overflow-hidden bg-dark-deco" aria-labelledby="hero-title">
     <div class="container-site pt-12 pb-14 md:pt-16 md:pb-20">
       <div class="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
         <div>
@@ -132,7 +132,7 @@ const mottoSecond = mottoRest.join(' ');
 
   <!-- 3. Products, in their groups: graphic and name only; details live on /products -->
   {productGroups.length > 0 && (
-    <Section id="products" eyebrow="Our products" title="Software you can use today">
+    <Section id="products" tone="tint" eyebrow="Our products" title="Software you can use today">
       <div class="space-y-10">
         {productGroups.map(({ group, items }) => (
           <div>
@@ -180,7 +180,7 @@ const mottoSecond = mottoRest.join(' ');
     <section class="section-y bg-surface" aria-labelledby="why-title">
       <div class="container-site grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-14">
         <div>
-          <p class="text-eyebrow text-accent-strong">Why {company.name}</p>
+          <p class="text-eyebrow eyebrow-line text-accent-strong">Why {company.name}</p>
           <h2 id="why-title" class="mt-3 text-h2">
             Built to work, and to keep working
           </h2>
@@ -194,8 +194,10 @@ const mottoSecond = mottoRest.join(' ');
         </div>
         <ul class="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 xl:grid-cols-3">
           {reasons.map((reason) => (
-            <li class="bg-surface p-6">
-              <Icon name={reason.icon} size={24} class="text-accent-strong" />
+            <li class="group bg-surface p-6 transition-colors hover:bg-tint">
+              <span class="inline-flex size-11 items-center justify-center rounded-btn bg-accent-pale/40 text-accent-strong transition-colors group-hover:bg-accent-strong group-hover:text-white">
+                <Icon name={reason.icon} size={24} />
+              </span>
               <h3 class="mt-4 font-display text-[18px] leading-snug font-semibold">
                 {reason.title}
               </h3>
@@ -241,13 +243,14 @@ const mottoSecond = mottoRest.join(' ');
   {industries.length > 0 && (
     <Section
       id="industries"
+      tone="tint"
       eyebrow="Industries we serve"
       title="Software for real businesses"
       intro="Our products and services are shaped by the businesses that use them."
     >
       <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {industries.map((industry) => (
-          <li class="flex gap-4 rounded-card border border-line bg-surface p-5">
+          <li class="card-lift flex gap-4 rounded-card border border-line bg-surface p-5">
             <span class="flex size-11 shrink-0 items-center justify-center rounded-btn bg-frame text-accent-strong">
               <Icon name={industry.icon} size={24} />
             </span>
@@ -298,7 +301,7 @@ const mottoSecond = mottoRest.join(' ');
     <section class="section-y bg-surface" aria-labelledby="faq-title">
       <div class="container-site grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-14">
         <div>
-          <p class="text-eyebrow text-accent-strong">FAQ</p>
+          <p class="text-eyebrow eyebrow-line text-accent-strong">FAQ</p>
           <h2 id="faq-title" class="mt-3 text-h2">
             Common questions
           </h2>

@@ -1,9 +1,10 @@
 ---
 // A page section with optional eyebrow, title and intro (DESIGN §5, §6).
-// tone: "light" (page bg), "white" (surface) or "dark" (ink).
+// tone: "light" (page bg), "white" (surface), "tint" (soft blue wash) or "dark" (ink with
+// the hero's dot grid and glow).
 interface Props {
   id?: string;
-  tone?: 'light' | 'white' | 'dark';
+  tone?: 'light' | 'white' | 'tint' | 'dark';
   eyebrow?: string;
   title?: string;
   intro?: string;
@@ -22,7 +23,12 @@ const headingId = id && title ? `${id}-title` : undefined;
   aria-labelledby={headingId}
   class:list={[
     'section-y',
-    { 'bg-bg': tone === 'light', 'bg-surface': tone === 'white', 'bg-ink': dark },
+    {
+      'bg-bg': tone === 'light',
+      'bg-surface': tone === 'white',
+      'bg-tint': tone === 'tint',
+      'bg-dark-deco': dark,
+    },
     className,
   ]}
 >
@@ -30,7 +36,12 @@ const headingId = id && title ? `${id}-title` : undefined;
     {(eyebrow || title || intro) && (
       <div class:list={['mb-8 md:mb-10', { 'mx-auto text-center': center }]}>
         {eyebrow && (
-          <p class:list={['text-eyebrow', dark ? 'text-accent-soft' : 'text-accent-strong']}>
+          <p
+            class:list={[
+              'text-eyebrow eyebrow-line',
+              dark ? 'text-accent-soft' : 'text-accent-strong',
+            ]}
+          >
             {eyebrow}
           </p>
         )}

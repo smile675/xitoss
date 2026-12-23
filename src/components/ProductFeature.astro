@@ -14,7 +14,7 @@ interface Props {
 const { product } = Astro.props;
 ---
 
-<article class="flex h-full flex-col rounded-feature border border-line bg-surface p-3 transition-[border-color,box-shadow] hover:border-accent hover:shadow-[0_6px_24px_-12px_rgb(11_18_32/0.18)]">
+<article class="flex h-full flex-col rounded-feature border border-line bg-surface p-3 card-lift">
   <a href={`/products#${product.id}`} tabindex="-1" aria-hidden="true" class="block">
     <ProductVisual product={product} class="h-[240px] w-full md:h-[280px]" />
   </a>

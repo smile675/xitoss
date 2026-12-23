@@ -19,9 +19,15 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
 
 <a
   href={`/services/${service.id}`}
-  class="group flex h-full flex-col rounded-card border border-line bg-surface p-6 transition-[border-color,box-shadow] md:p-8 hover:border-accent hover:shadow-[0_6px_24px_-12px_rgb(11_18_32/0.18)]"
+  class="group card-lift relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface p-6 md:p-8"
 >
-  <Icon name={service.icon} size={40} class="text-accent-strong" />
+  <span
+    class="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-accent-strong via-accent to-accent-soft opacity-0 transition-opacity group-hover:opacity-100"
+    aria-hidden="true"
+  ></span>
+  <span class="inline-flex size-16 items-center justify-center rounded-feature bg-linear-to-br from-accent-pale/60 to-accent-pale/20 text-accent-strong">
+    <Icon name={service.icon} size={40} />
+  </span>
   <Heading class="mt-6 text-h3">{service.name}</Heading>
   <p class:list={['mt-3 text-body text-text-muted', { 'flex-1': offeringList.length === 0 }]}>
     {service.summary}
