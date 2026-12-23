@@ -138,7 +138,7 @@ A card for each live research item: image, topic, abstract (trimmed on cards), d
 Live FAQs grouped by `category` (General, Products, Billing & Payments, Support), with product questions under the product's name. Accessible accordions, a category nav, a search box (works without JS too: the box only appears with JS), and `FAQPage` JSON-LD.
 
 ### 4.10 Legal pages
-Markdown files in `src/content/legal/`, each with frontmatter `title` and `lastUpdated`. They are rendered with the shared prose layout. **The owner must review all legal text, ideally with a lawyer. A developer or AI must not invent legal commitments.** Placeholders are written as `[TO CONFIRM: …]`.
+Markdown files in `src/content/legal/`, each with frontmatter `title`, `description`, `lastUpdated` and `order`. The file name is the URL (`terms.md` → `/terms`). They are rendered by `src/pages/[legal].astro` with the shared prose layout: dark header with the last-updated date, an "On this page" list built from the H2 headings, and links to the other policies. `[TO CONFIRM: …]` placeholders are highlighted, a draft notice counts them, and the **production build fails** while any are left. **The owner must review all legal text, ideally with a lawyer. A developer or AI must not invent legal commitments.** Placeholders are written as `[TO CONFIRM: …]`.
 
 ### 4.11 Global elements
 - **Header:** logo, then the nav (About, Services, Products, Clients\*, Research\*, then a Contact button). \*Shown only if live items exist. On mobile it becomes a hamburger menu.
@@ -381,7 +381,9 @@ Required: `id, topic, abstract, link, image, live`. Publishing research means ad
 ```yaml
 ---
 title: Privacy Policy
-lastUpdated: 2026-12-21
+description: How Xitoss collects, uses and protects personal information.
+lastUpdated: 2026-12-24
+order: 1
 ---
 ```
 
