@@ -104,7 +104,7 @@ A **floating WhatsApp button** (primary WhatsApp contact) shows on every page.
 
 ### 4.3 Services `/services` and `/services/[id]`
 - **Overview:** an intro line plus a card for each live service.
-- **Detail:** name, summary, long description, "What we offer" (`offerings[]`), "What you get" (`deliverables[]`), engagement model text, related products (resolved from `relatedProductIds`), and a call to action to contact.
+- **Detail:** name, summary, long description, "What we offer" (`offerings[]`), "What you get" (`deliverables[]`), engagement model text, the technology we would choose (the matching `tech-choices.json` entries from `techChoiceIds`), related products (resolved from `relatedProductIds`), the other services, and a call to action to contact.
 
 ### 4.4 Products `/products` and `/products/[id]`
 - **Overview:** products grouped by `product-groups.json` (numbered group header with title, description and highlights). A sticky pill bar jumps to each product and highlights the one in view. Each product is a two-column block: on the left, kept in view while scrolling (sticky on desktop), the logo, name, badge, tagline, problem, audience, pricing and buttons (CTA + "Product details"); on the right, scrolling past, a large demo UI (screenshot or drawn mockup), the feature cards and the screenshots. Blocks fade in as they scroll into view (not with reduced motion or without JS). On mobile everything stacks.
@@ -222,6 +222,7 @@ Markdown files in `src/content/legal/`, each with frontmatter `title` and `lastU
     "engagementModel": "…",
     "image": "/images/services/software-development.jpg",
     "relatedProductIds": ["xitoss-distributor"],
+    "techChoiceIds": ["business-systems", "web-experiences"],
     "order": 1,
     "live": true
   }

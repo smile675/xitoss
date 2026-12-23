@@ -1,18 +1,19 @@
 ---
 // Compact product tile for the Home page: just the drawn graphic and the name.
-// Links to the product's section on /products.
+// Links to the product's section on /products, or to `href` when given.
 import ProductVisual from './ProductVisual.astro';
 import type { Item } from '../lib/data';
 
 interface Props {
   product: Item<'products'>;
+  href?: string;
 }
 
-const { product } = Astro.props;
+const { product, href = `/products#${product.id}` } = Astro.props;
 ---
 
 <a
-  href={`/products#${product.id}`}
+  {href}
   class="group flex h-full flex-col rounded-feature border border-line bg-surface p-3 card-lift"
 >
   <ProductVisual

@@ -85,6 +85,7 @@ Run `npm run check:release`. It lists every `"sample": true` entry and every `[T
 | `engagementModel` ✱ | string | How the work is priced and run |
 | `image` ✱ | image path \| null | |
 | `relatedProductIds` ✱ | id[] | Ids from `products.json` (build fails on an unknown id) |
+| `techChoiceIds` ✱ | id[] | Ids from `tech-choices.json`: the "Tools we would use" tabs on the service page; `[]` hides them |
 
 ## `products.json` (list)
 

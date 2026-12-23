@@ -14,13 +14,29 @@
       "DevOps, cloud hosting and deployment"
     ],
     "deliverables": [
-      "Source-controlled code",
-      "Deployment",
-      "1 year maintenance (licensed products)"
+      "Source code in your own repository",
+      "Deployed and running on your domain",
+      "Admin panel, user guide and handover training",
+      "Automated tests, backups and monitoring",
+      "1 year of maintenance for licensed products"
     ],
     "engagementModel": "Fixed price per agreed scope, paid in milestones. Larger products can also be built in monthly phases. Every project starts with a short discovery call and a written proposal.",
     "image": null,
-    "relatedProductIds": ["softcard", "kebuntrade", "xitoss-distributor"],
+    "relatedProductIds": [
+      "softcard",
+      "kebuntrade",
+      "xitoss-distributor",
+      "cashlepro",
+      "shopfront",
+      "hotelfront"
+    ],
+    "techChoiceIds": [
+      "business-systems",
+      "web-experiences",
+      "high-traffic",
+      "mobile",
+      "quick-tools"
+    ],
     "order": 1,
     "live": true,
     "sample": true
@@ -39,12 +55,20 @@
     ],
     "deliverables": [
       "Clean, documented datasets",
-      "Dashboards or reports",
-      "A written summary of findings"
+      "Dashboards or reports your team can use",
+      "Automated data pipelines",
+      "A written summary of findings",
+      "Handover session with your team"
     ],
     "engagementModel": "A short paid discovery to look at your data, then a fixed price for the dashboards, pipelines or analysis we agree on.",
     "image": null,
-    "relatedProductIds": ["kebuntrade"],
+    "relatedProductIds": [
+      "kebuntrade"
+    ],
+    "techChoiceIds": [
+      "data-ai",
+      "business-systems"
+    ],
     "order": 2,
     "live": true,
     "sample": true
@@ -61,10 +85,22 @@
       "Prototypes and proofs of concept",
       "Research publications"
     ],
-    "deliverables": ["Research report", "Working prototype", "Recommendations for the next step"],
+    "deliverables": [
+      "Research report with sources",
+      "Working prototype",
+      "Measured results from real users",
+      "Recommendations for the next step"
+    ],
     "engagementModel": "Scoped as a fixed-price study with a clear question, method and timeline, followed by an optional prototype phase.",
     "image": null,
-    "relatedProductIds": [],
+    "relatedProductIds": [
+      "softcard",
+      "kebuntrade"
+    ],
+    "techChoiceIds": [
+      "data-ai",
+      "quick-tools"
+    ],
     "order": 3,
     "live": true,
     "sample": true
