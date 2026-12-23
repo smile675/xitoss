@@ -151,6 +151,8 @@ const products = defineCollection({
     ...item,
     name: z.string().min(1),
     tagline: z.string().min(1),
+    /** group from product-groups.json (e.g. ready-to-use licences vs platforms we run) */
+    groupId: id,
     /** a badge; separate from `live`, which controls visibility */
     status: z.enum(['live', 'beta', 'coming-soon']),
     featured: z.boolean(),
@@ -164,6 +166,17 @@ const products = defineCollection({
     screenshots: z.array(z.strictObject({ src: imagePath, alt: z.string().min(1) })),
     pricingModel: z.string().min(1),
     cta: z.strictObject({ label: z.string().min(1), href, external: z.boolean() }),
+  }),
+});
+
+const productGroups = defineCollection({
+  loader: jsonArray('product-groups.json'),
+  schema: z.strictObject({
+    ...item,
+    title: z.string().min(1),
+    description: z.string().min(1),
+    /** short selling points shown with the group, e.g. "One-time payment" */
+    highlights: z.array(z.strictObject({ icon, label: z.string().min(1) })),
   }),
 });
 
@@ -336,7 +349,32 @@ const technologies = defineCollection({
     /** Simple Icons slug, e.g. "postgresql" (https://simpleicons.org) */
     icon: z.string().regex(/^[a-z0-9]+$/, 'icon must be a Simple Icons slug, e.g. "postgresql"'),
     name: z.string().min(1),
-    category: z.enum(['language', 'backend', 'frontend', 'data', 'infrastructure', 'payments']),
+    category: z.enum([
+      'language',
+      'backend',
+      'frontend',
+      'mobile',
+      'data',
+      'infrastructure',
+      'payments',
+    ]),
+  }),
+});
+
+const techChoices = defineCollection({
+  loader: jsonArray('tech-choices.json'),
+  schema: z.strictObject({
+    ...item,
+    /** Lucide icon for the kind of project */
+    icon,
+    /** the kind of system the client needs, e.g. "Business systems where every record must be right" */
+    need: z.string().min(1),
+    /** typical projects of this kind */
+    examples: z.array(z.string().min(1)).min(1),
+    /** recommended technologies, ids from technologies.json; the first is the main choice */
+    technologyIds: z.array(id).min(1),
+    /** why this stack fits, one sentence each */
+    reasons: z.array(z.string().min(1)).min(1),
   }),
 });
 
@@ -345,6 +383,7 @@ export const collections = {
   company,
   services,
   products,
+  'product-groups': productGroups,
   process: processSteps,
   branches,
   contacts,
@@ -357,4 +396,5 @@ export const collections = {
   reasons,
   industries,
   technologies,
+  'tech-choices': techChoices,
 };

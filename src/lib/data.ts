@@ -22,6 +22,7 @@ import { isProductionBuild } from './env';
 export type ItemCollection =
   | 'services'
   | 'products'
+  | 'product-groups'
   | 'process'
   | 'branches'
   | 'contacts'
@@ -33,11 +34,13 @@ export type ItemCollection =
   | 'stats'
   | 'reasons'
   | 'industries'
-  | 'technologies';
+  | 'technologies'
+  | 'tech-choices';
 
 const ALL_ITEM_COLLECTIONS: ItemCollection[] = [
   'services',
   'products',
+  'product-groups',
   'process',
   'branches',
   'contacts',
@@ -50,6 +53,7 @@ const ALL_ITEM_COLLECTIONS: ItemCollection[] = [
   'reasons',
   'industries',
   'technologies',
+  'tech-choices',
 ];
 
 export type Item<C extends ItemCollection> = CollectionEntry<C>['data'];
@@ -143,7 +147,14 @@ async function validateReferences(): Promise<void> {
     }
   };
 
+  const groupIds = await idsOf('product-groups');
+  for (const { data } of await getCollection('product-groups')) {
+    data.highlights.forEach((highlight, i) => {
+      checkIcon(highlight.icon, `product-groups.json "${data.id}" highlights[${i}]`);
+    });
+  }
   for (const { data } of await getCollection('products')) {
+    check(groupIds, data.groupId, `products.json "${data.id}" groupId`, 'product-groups');
     data.features.forEach((feature, i) => {
       checkIcon(feature.icon, `products.json "${data.id}" features[${i}]`);
     });
@@ -158,6 +169,13 @@ async function validateReferences(): Promise<void> {
       errors.push(
         `technologies.json "${data.id}" icon "${data.icon}" is not a Simple Icons slug (see https://simpleicons.org)`,
       );
+    }
+  }
+  const technologyIds = await idsOf('technologies');
+  for (const { data } of await getCollection('tech-choices')) {
+    checkIcon(data.icon, `tech-choices.json "${data.id}"`);
+    for (const ref of data.technologyIds) {
+      check(technologyIds, ref, `tech-choices.json "${data.id}" technologyIds`, 'technologies');
     }
   }
   for (const { data } of await getCollection('services')) {

@@ -1,5 +1,6 @@
 ---
-// Xitoss lockup: the official mark (PNG, DESIGN §2) plus "xitoss" as live text.
+// Xitoss lockup: the official mark (PNG, DESIGN §2) is the X, followed by "itoss" as live
+// text, so it reads "Xitoss" (never "X xitoss").
 import { getCompany } from '../lib/data';
 
 interface Props {
@@ -19,12 +20,15 @@ const Tag = href ? 'a' : 'span';
 <Tag
   href={href ?? undefined}
   class:list={[
-    'inline-flex min-h-11 items-center gap-2.5 font-display text-[26px] leading-none font-bold tracking-tight',
+    'inline-flex min-h-11 items-center gap-0.5 font-display text-[26px] leading-none font-bold tracking-tight',
     onDark ? 'text-white' : 'text-text',
     className,
   ]}
   aria-label={href ? `${company.name} home` : undefined}
 >
   <img src={src} alt="" width="36" height="36" class="size-9 shrink-0" decoding="async" />
-  <span aria-hidden={href ? 'true' : undefined}>{company.name.toLowerCase()}</span>
+  <span aria-hidden={href ? 'true' : undefined}>
+    <span class="sr-only">{company.name.charAt(0)}</span>
+    {company.name.slice(1).toLowerCase()}
+  </span>
 </Tag>

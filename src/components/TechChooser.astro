@@ -1,0 +1,168 @@
+---
+// "How we choose technology" (tech-choices.json + technologies.json). Each tab is a kind of
+// system a client may need; its panel shows typical projects, the stack we would suggest
+// and why. Desktop with JS: tabs + one panel. Mobile or no JS: every panel, stacked.
+import Icon from './Icon.astro';
+import TechLogo from './TechLogo.astro';
+import type { Item } from '../lib/data';
+
+interface Props {
+  choices: Item<'tech-choices'>[];
+  technologies: Item<'technologies'>[];
+}
+
+const { choices, technologies } = Astro.props;
+const byId = new Map(technologies.map((t) => [t.id, t]));
+const stackOf = (choice: Item<'tech-choices'>) =>
+  choice.technologyIds.map((id) => byId.get(id)).filter((t) => t !== undefined);
+const foundation = technologies.filter((t) => t.category === 'infrastructure');
+---
+
+<div class="group" data-tech-tabs>
+  <div class="lg:group-data-ready:grid lg:group-data-ready:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:group-data-ready:gap-8">
+    <div
+      role="tablist"
+      aria-label="Kinds of system"
+      aria-orientation="vertical"
+      class="hidden flex-col gap-2 lg:group-data-ready:flex"
+    >
+      {choices.map((choice, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tech-tab-${choice.id}`}
+          aria-controls={`tech-panel-${choice.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          class="group/tab flex items-start gap-4 rounded-card border border-line bg-surface p-4 text-left transition-colors hover:border-accent aria-selected:border-accent-strong aria-selected:bg-accent-strong aria-selected:text-white"
+        >
+          <span class="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-btn bg-accent-pale/40 text-accent-strong group-aria-selected/tab:bg-white/15 group-aria-selected/tab:text-white">
+            <Icon name={choice.icon} size={20} />
+          </span>
+          <span>
+            <span class="block font-display text-[17px] leading-snug font-semibold">
+              {choice.need}
+            </span>
+            <span class="mt-1 block text-small opacity-75">{choice.examples.join(' · ')}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2 lg:group-data-ready:block">
+      {choices.map((choice, i) => (
+        <section
+          role="tabpanel"
+          id={`tech-panel-${choice.id}`}
+          aria-labelledby={`tech-tab-${choice.id}`}
+          data-inactive={i === 0 ? undefined : ''}
+          class="h-full rounded-feature border border-line bg-surface p-6 md:p-8 lg:group-data-ready:data-inactive:hidden"
+        >
+          <div class="flex items-start gap-4">
+            <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-btn bg-accent-pale/40 text-accent-strong">
+              <Icon name={choice.icon} size={24} />
+            </span>
+            <h3 class="text-h3">{choice.need}</h3>
+          </div>
+
+          <p class="mt-6 text-small font-semibold tracking-wide text-text-muted uppercase">
+            Typical projects
+          </p>
+          <ul class="mt-2 flex flex-wrap gap-2">
+            {choice.examples.map((example) => (
+              <li class="rounded-pill border border-line bg-bg px-3 py-1 text-small text-text">
+                {example}
+              </li>
+            ))}
+          </ul>
+
+          <p class="mt-6 text-small font-semibold tracking-wide text-text-muted uppercase">
+            What we would suggest
+          </p>
+          <ul class="mt-3 flex flex-wrap gap-3">
+            {stackOf(choice).map((tech, t) => (
+              <li
+                class:list={[
+                  'flex items-center gap-2.5 rounded-card border px-3.5 py-2.5',
+                  t === 0 ? 'border-accent-strong bg-accent-pale/25' : 'border-line bg-surface',
+                ]}
+              >
+                <TechLogo slug={tech.icon} size={22} class="text-text" />
+                <span class="text-small font-semibold text-text">{tech.name}</span>
+                {t === 0 && (
+                  <span class="rounded-pill bg-accent-strong px-2 py-0.5 text-[11px] font-semibold text-white">
+                    Main choice
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+
+          <p class="mt-6 text-small font-semibold tracking-wide text-text-muted uppercase">Why</p>
+          <ul class="mt-3 space-y-3">
+            {choice.reasons.map((reason) => (
+              <li class="flex gap-3 text-body text-text">
+                <Icon name="circle-check" size={20} class="mt-0.5 shrink-0 text-accent-strong" />
+                <span>{reason}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  {foundation.length > 0 && (
+    <div class="mt-8 flex flex-col gap-4 rounded-feature border border-line bg-bg p-5 md:flex-row md:items-center md:justify-between md:px-7">
+      <p class="text-body text-text">
+        <span class="font-semibold">The same foundation under every project:</span>{' '}
+        <span class="text-text-muted">
+          containers, HTTPS, a global CDN and version control with automated checks.
+        </span>
+      </p>
+      <ul class="flex flex-wrap items-center gap-5 text-text-muted">
+        {foundation.map((tech) => (
+          <li class="flex items-center gap-2" title={tech.name}>
+            <TechLogo slug={tech.icon} size={22} />
+            <span class="text-small font-semibold">{tech.name}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</div>
+
+<script>
+  // Tabs for wide screens: click or arrow keys switch the panel (WAI-ARIA tabs pattern).
+  for (const root of document.querySelectorAll<HTMLElement>('[data-tech-tabs]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = root.querySelector(`#${t.getAttribute('aria-controls')}`);
+        if (on) panel?.removeAttribute('data-inactive');
+        else panel?.setAttribute('data-inactive', '');
+      }
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        const next = {
+          ArrowDown: i + 1,
+          ArrowRight: i + 1,
+          ArrowUp: i - 1,
+          ArrowLeft: i - 1,
+          Home: 0,
+          End: tabs.length - 1,
+        }[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        select(tabs[(next + tabs.length) % tabs.length], true);
+      });
+    });
+    root.dataset.ready = '';
+  }
+</script>

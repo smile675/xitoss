@@ -1,0 +1,31 @@
+---
+// Compact product tile for the Home page: just the drawn graphic and the name.
+// Links to the product's section on /products.
+import ProductVisual from './ProductVisual.astro';
+import type { Item } from '../lib/data';
+
+interface Props {
+  product: Item<'products'>;
+}
+
+const { product } = Astro.props;
+---
+
+<a
+  href={`/products#${product.id}`}
+  class="group flex h-full flex-col rounded-feature border border-line bg-surface p-3 card-lift"
+>
+  <ProductVisual
+    product={product}
+    class="h-[150px] w-full transition-transform group-hover:scale-[1.02]"
+  />
+  <span class="flex items-center justify-between gap-2 px-2 pt-3 pb-1">
+    <span class="font-display text-[19px] font-semibold text-text">{product.name}</span>
+    <span
+      class="text-accent-strong transition-transform group-hover:translate-x-0.5"
+      aria-hidden="true"
+    >
+      →
+    </span>
+  </span>
+</a>

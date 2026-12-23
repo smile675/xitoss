@@ -92,16 +92,27 @@ Run `npm run check:release`. It lists every `"sample": true` entry and every `[T
 |---|---|---|
 | `name` ✱ | string | |
 | `tagline` ✱ | string | One line |
+| `groupId` ✱ | id | From `product-groups.json` (build fails on an unknown id) |
 | `status` ✱ | `"live"` \| `"beta"` \| `"coming-soon"` | The badge. Not the same as `live` (visibility) |
 | `featured` ✱ | boolean | Shown on Home |
 | `logo` ✱ | image path \| null | Square, ≥ 256 px |
-| `heroImage` ✱ | image path \| null | Main screenshot, 1600×1000. When `null` or the file is missing, Home shows a drawn mockup (Softcard, KebunTrade, Xitoss Distributor) |
+| `heroImage` ✱ | image path \| null | Main screenshot, 1600×1000. When `null` or the file is missing, a drawn mockup is shown (every current product has one; a new product id needs one added in `ProductVisual.astro`, else a placeholder shows) |
 | `problem` ✱ | string | "The problem it solves" |
 | `audience` ✱ | string[] | "Who it's for" |
-| `features` ✱ | `{ icon, title, description }[]` | `icon` Lucide icon ✱, `title` ✱, `description` ✱; the first 3 titles show on Home |
+| `features` ✱ | `{ icon, title, description }[]` | `icon` Lucide icon ✱, `title` ✱, `description` ✱; shown on `/products` and the product page |
 | `screenshots` ✱ | `{ src, alt }[]` | `src` image path ✱, `alt` ✱ text describing the picture |
 | `pricingModel` ✱ | string | Text only; "Pricing on request" is fine |
 | `cta` ✱ | object | `label` ✱ string, `href` ✱ href, `external` ✱ boolean (opens in a new tab) |
+
+## `product-groups.json` (list): product groups
+
+Groups products on Home and `/products`, in `order`. A group with no live product is not shown.
+
+| Field | Type | Notes |
+|---|---|---|
+| `title` ✱ | string | `"Ready for your business"` |
+| `description` ✱ | string | One or two sentences under the group title on `/products` |
+| `highlights` ✱ | `{ icon, label }[]` | Short selling points: `icon` Lucide icon ✱, `label` ✱ string (`"Lifetime licence"`) |
 
 ## `process.json` (list): "How we work"
 
@@ -137,15 +148,27 @@ Each stat needs **either** `value` **or** `countFrom`, not both. Up to 4 look be
 | `name` ✱ | string | |
 | `description` ✱ | string | One sentence |
 
-## `technologies.json` (list): technology stack
+## `technologies.json` (list): technologies we use
 
 | Field | Type | Notes |
 |---|---|---|
 | `icon` ✱ | string | Simple Icons slug from https://simpleicons.org (lowercase, no dashes: `"postgresql"`, `"tailwindcss"`) |
 | `name` ✱ | string | |
-| `category` ✱ | `"language"` \| `"backend"` \| `"frontend"` \| `"data"` \| `"infrastructure"` \| `"payments"` | |
+| `category` ✱ | `"language"` \| `"backend"` \| `"frontend"` \| `"mobile"` \| `"data"` \| `"infrastructure"` \| `"payments"` | `"infrastructure"` tools are shown in the "same foundation under every project" strip |
 
-List only tools actually used in production. 8 or 16 fill the grid evenly.
+Logos come from here; they are shown where `tech-choices.json` names them, and in the foundation strip.
+
+## `tech-choices.json` (list): "Our tech selection"
+
+One entry per kind of system a client may need. On wide screens each is a tab; on phones they stack.
+
+| Field | Type | Notes |
+|---|---|---|
+| `icon` ✱ | Lucide icon | |
+| `need` ✱ | string | The kind of system, in the client's words: `"Business systems where every record must be right"` |
+| `examples` ✱ | string[] | Typical projects: `["ERP and accounting", "Bookings and billing"]` |
+| `technologyIds` ✱ | id[] | From `technologies.json` (build fails on an unknown id). The first is shown as the **main choice** |
+| `reasons` ✱ | string[] | Why this stack fits, one sentence each |
 
 ## `branches.json` (list): offices
 
@@ -240,7 +263,7 @@ Each **project**: `title` ✱ string, `summary` ✱ string, `year` ✱ number, `
 | Folder | Used by | Size |
 |---|---|---|
 | `public/images/brand/` | logo marks, proprietor photo, favicon, share image | marks 128 px PNG; photo ~600 px square |
-| `public/images/products/` | product logos, hero images, screenshots | logo 256 px; screenshots ≤ 1600 px wide, ≤ 300 KB |
+| `public/images/products/` | product logos, hero images, screenshots | logo 256 px; hero and screenshots 1600×1000 (16:10), WebP or PNG, ≤ 300 KB |
 | `public/images/clients/` | logos, project images, testimonial photos | logo ≤ 40 px tall when shown; project 1200×675 |
 | `public/images/research/` | research covers | 1600×900 |
 | `public/images/branches/` | office photos | 1200×675 |
@@ -248,4 +271,4 @@ Each **project**: `title` ✱ string, `summary` ✱ string, `year` ✱ number, `
 
 Name files after the item's `id`: `softcard-logo.png`, `softcard-01.png`, `greenfield-agro-logo.png`. A missing image never breaks the page: a grey box with a label is shown instead.
 
-The sample images in these folders were generated for development; replace them along with their `"sample": true` entries.
+The sample images in these folders were generated for development; replace them along with their `"sample": true` entries. The sample product pictures (`<id>-hero.webp`, `<id>-01.webp` … `<id>-03.webp`) are realistic UI screens with invented data, made by `tools/ui-mockups/` (see its README): save a real 1600×1000 screenshot over the same file name to replace one.

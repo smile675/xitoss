@@ -1,0 +1,549 @@
+---
+// Home hero visual: a live system-design diagram of a complete software package.
+// A build pipeline loops at the top; data packets flow from the apps through the API
+// gateway and services to the data layer, into analytics, and back to the apps as insight.
+// Hovering a component highlights what it talks to and explains its role; the panel tilts
+// slightly with the mouse. With reduced motion the diagram is still. Decorative for
+// screen readers (the caption is the text alternative).
+import Icon from './Icon.astro';
+
+type Node = {
+  id: string;
+  label: string;
+  sub: string;
+  icon: string;
+  x: number;
+  y: number;
+  tone?: 'accent' | 'data' | 'ai';
+  desc: string;
+};
+
+const W = 128;
+const H = 50;
+const nodes: Node[] = [
+  {
+    id: 'web',
+    label: 'Web app',
+    sub: 'React · Next.js',
+    icon: 'globe',
+    x: 8,
+    y: 112,
+    desc: 'Web app: the store, portal or dashboard your customers and staff open in a browser.',
+  },
+  {
+    id: 'mobile',
+    label: 'Mobile app',
+    sub: 'Flutter',
+    icon: 'smartphone',
+    x: 8,
+    y: 200,
+    desc: 'Mobile app: works offline in the field and syncs when the connection returns.',
+  },
+  {
+    id: 'pos',
+    label: 'POS / desk',
+    sub: 'Tablet · PC',
+    icon: 'monitor',
+    x: 8,
+    y: 288,
+    desc: 'Point of sale and front desk: the screens your outlet and reception use every day.',
+  },
+  {
+    id: 'gateway',
+    label: 'API gateway',
+    sub: 'Auth · routing',
+    icon: 'shield-check',
+    x: 172,
+    y: 200,
+    tone: 'accent',
+    desc: 'API gateway: one secure door into the system. It checks who is asking and routes each request.',
+  },
+  {
+    id: 'auth',
+    label: 'Users & roles',
+    sub: 'Permissions',
+    icon: 'key-round',
+    x: 336,
+    y: 80,
+    desc: 'Users and roles: sign-in, permissions and an audit trail of who did what.',
+  },
+  {
+    id: 'orders',
+    label: 'Orders',
+    sub: 'Sales service',
+    icon: 'shopping-cart',
+    x: 336,
+    y: 158,
+    desc: 'Orders: quotes, orders, invoices and returns, recorded in one transaction each.',
+  },
+  {
+    id: 'stock',
+    label: 'Inventory',
+    sub: 'Stock service',
+    icon: 'package',
+    x: 336,
+    y: 236,
+    desc: 'Inventory: stock levels for every outlet and warehouse, updated with every sale.',
+  },
+  {
+    id: 'pay',
+    label: 'Payments',
+    sub: 'Billing',
+    icon: 'credit-card',
+    x: 336,
+    y: 314,
+    desc: 'Payments: cards, mobile wallets and cash, matched to orders and accounts.',
+  },
+  {
+    id: 'db',
+    label: 'PostgreSQL',
+    sub: 'Source of truth',
+    icon: 'database',
+    x: 504,
+    y: 112,
+    tone: 'data',
+    desc: 'Database: the single source of truth, with transactions that keep every record right.',
+  },
+  {
+    id: 'cache',
+    label: 'Cache',
+    sub: 'Redis',
+    icon: 'zap',
+    x: 504,
+    y: 200,
+    tone: 'data',
+    desc: 'Cache: keeps busy pages and prices in memory so the system stays fast under load.',
+  },
+  {
+    id: 'queue',
+    label: 'Job queue',
+    sub: 'Async jobs',
+    icon: 'layers',
+    x: 504,
+    y: 288,
+    tone: 'data',
+    desc: 'Job queue: sends emails and SMS, builds reports and syncs data without making anyone wait.',
+  },
+  {
+    id: 'ml',
+    label: 'Analytics, ML',
+    sub: 'Forecasts',
+    icon: 'brain',
+    x: 504,
+    y: 420,
+    tone: 'ai',
+    desc: 'Analytics and machine learning: forecasts demand, spots trends and flags what needs attention.',
+  },
+  {
+    id: 'insight',
+    label: 'Insights',
+    sub: 'Dashboards',
+    icon: 'chart-line',
+    x: 172,
+    y: 420,
+    tone: 'ai',
+    desc: 'Insights: dashboards and alerts that bring what the data says back to the people using the apps.',
+  },
+];
+const at = Object.fromEntries(nodes.map((n) => [n.id, n]));
+
+// edges: [from, to, optional custom path]
+const right = (n: Node) => [n.x + W, n.y + H / 2] as const;
+const left = (n: Node) => [n.x, n.y + H / 2] as const;
+const curve = (a: string, b: string) => {
+  const [x1, y1] = right(at[a]);
+  const [x2, y2] = left(at[b]);
+  const dx = (x2 - x1) / 2;
+  return `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`;
+};
+const edges: { from: string; to: string; d: string }[] = [
+  ...['web', 'mobile', 'pos'].map((c) => ({ from: c, to: 'gateway', d: curve(c, 'gateway') })),
+  ...['auth', 'orders', 'stock', 'pay'].map((s) => ({
+    from: 'gateway',
+    to: s,
+    d: curve('gateway', s),
+  })),
+  { from: 'orders', to: 'db', d: curve('orders', 'db') },
+  { from: 'stock', to: 'db', d: curve('stock', 'db') },
+  { from: 'auth', to: 'cache', d: curve('auth', 'cache') },
+  { from: 'stock', to: 'cache', d: curve('stock', 'cache') },
+  { from: 'orders', to: 'queue', d: curve('orders', 'queue') },
+  { from: 'pay', to: 'queue', d: curve('pay', 'queue') },
+  { from: 'queue', to: 'ml', d: `M${504 + W / 2},${288 + H} L${504 + W / 2},420` },
+  {
+    from: 'db',
+    to: 'ml',
+    d: `M${504 + W},${112 + H / 2} C${648},${137} ${648},${445} ${504 + W},${445}`,
+  },
+  { from: 'ml', to: 'insight', d: `M504,445 L${172 + W},445` },
+  { from: 'insight', to: 'pos', d: `M172,445 C${72},445 ${72},${400} ${72},${288 + H}` },
+];
+const steps = [
+  { label: 'Commit', icon: 'git-commit-horizontal' },
+  { label: 'Test', icon: 'flask-conical' },
+  { label: 'Build', icon: 'package' },
+  { label: 'Deploy', icon: 'rocket' },
+];
+const stroke = {
+  accent: 'var(--color-accent)',
+  data: 'var(--color-accent-soft)',
+  ai: 'var(--color-highlight)',
+};
+---
+
+<figure class="relative mx-auto w-full max-w-[600px]" data-system>
+  <div class="sys-tilt rounded-feature border border-line-dark bg-ink-2 p-3 md:p-4">
+    <svg
+      viewBox="0 0 640 486"
+      class="h-auto w-full overflow-visible"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <pattern id="sys-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="1" fill="var(--color-line-dark)" />
+        </pattern>
+      </defs>
+      <rect x="0" y="66" width="640" height="420" rx="12" fill="url(#sys-dots)" opacity="0.7" />
+
+      <!-- build pipeline -->
+      <g class="sys-pipe">
+        <rect
+          x="0"
+          y="0"
+          width="640"
+          height="52"
+          rx="12"
+          fill="var(--color-ink)"
+          stroke="var(--color-line-dark)"
+        />
+        <text x="16" y="22" class="sys-mono" fill="var(--color-text-muted-dark)" font-size="10">
+          main · v2.4.1
+        </text>
+        <text x="16" y="38" class="sys-mono" fill="var(--color-accent-soft)" font-size="10">
+          CI/CD pipeline
+        </text>
+        {steps.map((s, i) => (
+          <g transform={`translate(${130 + i * 128} 10)`} class="sys-step" style={`--i:${i}`}>
+            <rect
+              width="112"
+              height="32"
+              rx="8"
+              fill="var(--color-ink-2)"
+              stroke="var(--color-line-dark)"
+              class="sys-step-box"
+            />
+            <g transform="translate(10 8) scale(0.8)" class="sys-step-icon">
+              <Icon name={s.icon} size={20} />
+            </g>
+            <text x="34" y="20.5" font-size="12" font-weight="600" fill="var(--color-text-on-dark)">
+              {s.label}
+            </text>
+            <circle cx="98" cy="16" r="4" class="sys-step-dot" />
+          </g>
+        ))}
+        <rect x="130" y="46" width="496" height="2" rx="1" fill="var(--color-line-dark)" />
+        <rect
+          x="130"
+          y="46"
+          width="496"
+          height="2"
+          rx="1"
+          fill="var(--color-accent-soft)"
+          class="sys-progress"
+        />
+      </g>
+
+      <!-- layer labels -->
+      {[
+        [8, 'APPS'],
+        [172, 'GATEWAY'],
+        [336, 'SERVICES'],
+        [504, 'DATA'],
+      ].map(([x, t]) => (
+        <text
+          x={x}
+          y="74"
+          class="sys-mono"
+          font-size="9"
+          letter-spacing="1.5"
+          fill="var(--color-text-muted-dark)"
+        >
+          {t}
+        </text>
+      ))}
+
+      <!-- connections and packets -->
+      {edges.map((e, i) => (
+        <g class="sys-edge" data-from={e.from} data-to={e.to}>
+          <path
+            d={e.d}
+            fill="none"
+            stroke="var(--color-line-dark)"
+            stroke-width="1.5"
+            class="sys-line"
+          />
+          <path
+            d={e.d}
+            fill="none"
+            stroke="var(--color-accent)"
+            stroke-width="1.5"
+            class="sys-glow"
+          />
+          <circle
+            r="3"
+            class="sys-packet"
+            fill={i % 5 === 3 ? 'var(--color-highlight)' : 'var(--color-accent-soft)'}
+          >
+            <animateMotion
+              dur={`${2.6 + (i % 4) * 0.45}s`}
+              begin={`${-(i * 0.37) % 3}s`}
+              repeatCount="indefinite"
+              path={e.d}
+            />
+          </circle>
+        </g>
+      ))}
+
+      <!-- components -->
+      {nodes.map((n) => (
+        <g
+          class="sys-node"
+          data-id={n.id}
+          data-desc={n.desc}
+          transform={`translate(${n.x} ${n.y})`}
+        >
+          <rect
+            width={W}
+            height={H}
+            rx="10"
+            fill="var(--color-ink)"
+            stroke={n.tone ? stroke[n.tone] : 'var(--color-line-dark)'}
+            stroke-opacity={n.tone ? 0.7 : 1}
+            class="sys-box"
+          />
+          <rect
+            x="8"
+            y="9"
+            width="32"
+            height="32"
+            rx="8"
+            fill={n.tone === 'ai' ? 'rgb(245 158 11 / 0.15)' : 'rgb(30 133 166 / 0.18)'}
+          />
+          <g
+            transform="translate(16 17) scale(0.8)"
+            style={`color:${n.tone === 'ai' ? 'var(--color-highlight)' : 'var(--color-accent-soft)'}`}
+          >
+            <Icon name={n.icon} size={20} />
+          </g>
+          <text x="48" y="22" font-size="12.5" font-weight="600" fill="var(--color-white)">
+            {n.label}
+          </text>
+          <text x="48" y="37" font-size="10" fill="var(--color-text-muted-dark)">
+            {n.sub}
+          </text>
+        </g>
+      ))}
+    </svg>
+  </div>
+  <figcaption
+    class="mt-3 flex min-h-12 items-start gap-2.5 px-1 text-small text-text-muted-dark"
+    aria-live="polite"
+  >
+    <span
+      class="mt-1.5 size-2 shrink-0 rounded-full bg-accent-soft sys-pulse"
+      aria-hidden="true"
+    ></span>
+    <span
+      data-caption
+      data-default="One complete package: apps, a secure gateway, services, data and analytics. Point at a component to see its role."
+    >
+      One complete package: apps, a secure gateway, services, data and analytics. Point at a
+      component to see its role.
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  [data-system] svg text {
+    font-family: var(--font-sans);
+  }
+  [data-system] .sys-mono {
+    font-family: ui-monospace, Consolas, monospace;
+  }
+  .sys-tilt {
+    transition: transform 0.4s ease;
+    transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+  .sys-node {
+    cursor: default;
+    transition: opacity 0.25s ease;
+  }
+  .sys-box {
+    transition:
+      stroke 0.25s ease,
+      fill 0.25s ease;
+  }
+  .sys-edge,
+  .sys-node {
+    transition: opacity 0.25s ease;
+  }
+  .sys-glow {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  /* hover: light up the component and everything connected to it */
+  [data-system][data-active] .sys-node:not(.is-lit),
+  [data-system][data-active] .sys-edge:not(.is-lit) {
+    opacity: 0.25;
+  }
+  .sys-edge.is-lit .sys-glow {
+    opacity: 1;
+  }
+  .sys-node.is-lit .sys-box {
+    stroke: var(--color-accent-soft);
+    stroke-opacity: 1;
+    fill: #0f2a38;
+  }
+  .sys-node.is-hover .sys-box {
+    stroke-width: 2;
+  }
+
+  /* pipeline: steps go green one after another, then the bar runs */
+  .sys-step-dot {
+    fill: var(--color-line-dark);
+    animation: sys-dot 6s infinite;
+    animation-delay: calc(var(--i) * 0.9s);
+  }
+  .sys-step-icon {
+    color: var(--color-text-muted-dark);
+    animation: sys-icon 6s infinite;
+    animation-delay: calc(var(--i) * 0.9s);
+  }
+  .sys-progress {
+    transform-origin: 130px 47px;
+    animation: sys-bar 6s linear infinite;
+  }
+  .sys-pulse {
+    animation: sys-pulse 2s ease-in-out infinite;
+  }
+  @keyframes sys-dot {
+    0%,
+    4% {
+      fill: var(--color-line-dark);
+    }
+    10%,
+    78% {
+      fill: #22c55e;
+    }
+    90%,
+    100% {
+      fill: var(--color-line-dark);
+    }
+  }
+  @keyframes sys-icon {
+    0%,
+    4% {
+      color: var(--color-text-muted-dark);
+    }
+    10%,
+    78% {
+      color: var(--color-accent-soft);
+    }
+    90%,
+    100% {
+      color: var(--color-text-muted-dark);
+    }
+  }
+  @keyframes sys-bar {
+    0% {
+      transform: scaleX(0);
+    }
+    62%,
+    80% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    92%,
+    100% {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+  }
+  @keyframes sys-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sys-packet {
+      display: none;
+    }
+    .sys-step-dot {
+      animation: none;
+      fill: #22c55e;
+    }
+    .sys-step-icon {
+      animation: none;
+      color: var(--color-accent-soft);
+    }
+    .sys-progress,
+    .sys-pulse {
+      animation: none;
+    }
+    .sys-tilt {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-system]')) {
+    const svg = root.querySelector('svg')!;
+    const caption = root.querySelector<HTMLElement>('[data-caption]')!;
+    const nodes = [...root.querySelectorAll<SVGGElement>('.sys-node')];
+    const edges = [...root.querySelectorAll<SVGGElement>('.sys-edge')];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) svg.pauseAnimations();
+
+    const clear = () => {
+      delete root.dataset.active;
+      for (const el of [...nodes, ...edges]) el.classList.remove('is-lit', 'is-hover');
+      caption.textContent = caption.dataset.default ?? '';
+    };
+    for (const node of nodes) {
+      node.addEventListener('mouseenter', () => {
+        const id = node.dataset.id!;
+        root.dataset.active = id;
+        node.classList.add('is-lit', 'is-hover');
+        for (const edge of edges) {
+          const { from, to } = edge.dataset;
+          if (from === id || to === id) {
+            edge.classList.add('is-lit');
+            root
+              .querySelector(`.sys-node[data-id="${from === id ? to : from}"]`)
+              ?.classList.add('is-lit');
+          }
+        }
+        caption.textContent = node.dataset.desc ?? '';
+      });
+      node.addEventListener('mouseleave', clear);
+    }
+
+    // a gentle tilt towards the mouse
+    if (!still) {
+      const tilt = root.querySelector<HTMLElement>('.sys-tilt')!;
+      root.addEventListener('mousemove', (e) => {
+        const r = root.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        tilt.style.setProperty('--ry', `${(x * 6).toFixed(2)}deg`);
+        tilt.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`);
+      });
+      root.addEventListener('mouseleave', () => {
+        tilt.style.setProperty('--ry', '0deg');
+        tilt.style.setProperty('--rx', '0deg');
+      });
+    }
+  }
+</script>

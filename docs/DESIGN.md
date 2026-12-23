@@ -23,7 +23,8 @@
 ## 2. Logo
 
 - **Official mark (decided 2026-12-21):** the circuit-line "X" in `docs/ref_images/`, supplied as 1000×1000 PNGs with transparent backgrounds: `03-blue-logo.png` (full colour), `02-dark-logo.png` (greyscale), `01-white-logo.png` (all white). No SVG version exists.
-- **Lockup:** the mark plus the word `xitoss` set as live text in Space Grotesk Bold (lowercase), in a `Logo` component. There is no separate wordmark image.
+- **Lockup:** the mark **is the X**, followed directly by `itoss` set as live text in Space Grotesk Bold (lowercase), so it reads "Xitoss" (owner decision, 2026-12-23: never "X xitoss"). In a `Logo` component. There is no separate wordmark image.
+- **Animated mark:** `LogoPulse` redraws the mark as SVG; light pulses run along the circuit lines inside the X (they stand for data moving through). Used in the CTA band; still with reduced motion.
 - Files in `public/images/brand/` (resized copies; keep the originals in `docs/ref_images/`):
   - `logo-mark.png`: full-colour mark, used **on light** backgrounds
   - `logo-mark-white.png`: white mark, used **on dark** (ink) backgrounds
@@ -105,9 +106,12 @@
 
 ## 6. Section rhythm
 
-Pages alternate **dark (ink)** and **light (bg)** sections to create rhythm:
+Pages alternate **dark**, **white** and **tint** sections to create rhythm (final Home pass, 2026-12-23):
 
-- Home: dark hero → light services → light products → dark "How we work" → light clients/research → deep-blue CTA band → dark footer.
+- **Dark** (`bg-dark-deco`): ink with a faint 18 px dot grid and soft accent glows, as in the hero. Used for the hero, "How we work", inner page headers and the footer.
+- **White** (`bg-surface`) and **tint** (`bg-tint`: `#f1f7fa` with soft accent-pale glows in two corners). Tint marks the showcase sections; never two tints in a row.
+- Home: dark hero → white services → tint products → white why → dark "How we work" → white tech selection → tint industries → white FAQ → deep-blue CTA band (animated mark) → dark footer.
+- Section eyebrows start with a short 24 px accent line (`eyebrow-line`). Icons sit on tinted tiles. Cards lift 3 px with an accent border on hover (`card-lift`; no lift with reduced motion).
 - Inner pages: a **compact dark page header** (eyebrow, H1, one-line intro, about 280 px tall), then light content sections and the CTA band before the footer.
 
 ---
@@ -120,7 +124,7 @@ Pages alternate **dark (ink)** and **light (bg)** sections to create rhythm:
 | **Button: primary** | `--color-accent-strong` background, white text, 600 weight, padding 15×26, radius 8, min height 44 px. Hover `--color-accent-deep`. |
 | **Button: secondary** | Transparent with a 1 px border (`--color-line-dark` on dark, `--color-line` on light), text colour by context. |
 | **Text link** | `--color-accent-strong`, underline on hover; arrow "→" for "Learn more" style links. |
-| **Service card** | White surface, border, radius 14, padding 32; Lucide icon 40 px in accent-strong; H3; muted body. The whole card is clickable (link wraps the card). |
+| **Service card** | White surface, border, radius 14, padding 32; Lucide icon 40 px in accent-strong on a 64 px tinted tile; a 4 px accent gradient bar appears on top on hover; H3; muted body. The whole card is clickable (link wraps the card). |
 | **Product card / row** | Two columns (text and screenshot) that stack on mobile; name with status badge; tagline; CTA link. |
 | **Badge** | 13 px, 600, padding 5×10, pill; colours from §3. |
 | **Step (process)** | Top border 2 px accent (the last step uses highlight), step number in Space Grotesk, H3, text. |

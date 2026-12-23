@@ -1,0 +1,237 @@
+---
+// The Xitoss mark redrawn as SVG, with light pulses running along the circuit lines inside
+// the X (the lines stand for data moving through). Pointing at it speeds the flow up and
+// it leans towards the mouse. Still with reduced motion. Decorative.
+
+// The left stroke of the X: a chevron, apex at (395, 500).
+const apex = { x: 395, y: 500 };
+const up = 280 / 375; // x change per unit of y, top half
+const down = 305 / 420; // bottom half
+const xTop = (d: number, y: number) => apex.x + d - up * (apex.y - y);
+const xBot = (d: number, y: number) => apex.x + d - down * (y - apex.y);
+
+// circuit traces, parallel to the stroke at offset d, with how each end finishes
+type End = { turn: number; to: 'pin' | 'line' | 'left' | 'right'; len?: number };
+const traces: {
+  d: number;
+  top: End;
+  bottom: End;
+  dur: number;
+  delay: number;
+  reverse?: boolean;
+}[] = [
+  { d: 48, top: { turn: 190, to: 'pin' }, bottom: { turn: 790, to: 'pin' }, dur: 3.4, delay: 0 },
+  {
+    d: 88,
+    top: { turn: 225, to: 'line' },
+    bottom: { turn: 815, to: 'line' },
+    dur: 4.1,
+    delay: 1.2,
+    reverse: true,
+  },
+  { d: 128, top: { turn: 235, to: 'pin' }, bottom: { turn: 835, to: 'pin' }, dur: 3.7, delay: 0.6 },
+  {
+    d: 168,
+    top: { turn: 262, to: 'left', len: 70 },
+    bottom: { turn: 790, to: 'left', len: 60 },
+    dur: 4.6,
+    delay: 2.1,
+    reverse: true,
+  },
+  {
+    d: 208,
+    top: { turn: 300, to: 'right', len: 70 },
+    bottom: { turn: 700, to: 'left', len: 80 },
+    dur: 3.9,
+    delay: 1.6,
+  },
+];
+const pins: [number, number][] = [];
+const tracePath = (t: (typeof traces)[number]) => {
+  const pts: [number, number][] = [];
+  const top: [number, number] = [xTop(t.d, t.top.turn), t.top.turn];
+  const bot: [number, number] = [xBot(t.d, t.bottom.turn), t.bottom.turn];
+  const startOf = (p: [number, number], e: End, dir: -1 | 1): [number, number] =>
+    e.to === 'pin' || e.to === 'line'
+      ? [p[0], dir < 0 ? 128 : 912]
+      : [p[0] + (e.to === 'left' ? -1 : 1) * (e.len ?? 60), p[1]];
+  const s = startOf(top, t.top, -1);
+  const e = startOf(bot, t.bottom, 1);
+  if (t.top.to === 'pin') pins.push(s);
+  if (t.bottom.to === 'pin' || t.bottom.to === 'left') pins.push(e);
+  pts.push(s, top, [apex.x + t.d, apex.y], bot, e);
+  return 'M' + pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' L');
+};
+const paths = traces.map((t) => ({ ...t, path: tracePath(t) }));
+---
+
+<div
+  class="logo-pulse relative mx-auto aspect-square w-full max-w-[300px]"
+  data-logo-pulse
+  aria-hidden="true"
+>
+  <div class="absolute inset-[12%] rounded-full bg-accent/30 blur-3xl"></div>
+  <svg
+    viewBox="0 0 1000 1000"
+    class="lp-tilt relative size-full overflow-visible"
+    focusable="false"
+  >
+    <defs>
+      <linearGradient id="lp-arm" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="var(--color-accent-soft)" />
+        <stop offset="1" stop-color="var(--color-accent)" />
+      </linearGradient>
+      <linearGradient id="lp-stroke" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="var(--color-accent-pale)" />
+        <stop offset="0.5" stop-color="var(--color-accent-soft)" />
+        <stop offset="1" stop-color="var(--color-accent)" />
+      </linearGradient>
+      <linearGradient id="lp-shine" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0.35" stop-color="#fff" stop-opacity="0" />
+        <stop offset="0.5" stop-color="#fff" stop-opacity="0.35" />
+        <stop offset="0.65" stop-color="#fff" stop-opacity="0" />
+      </linearGradient>
+      <clipPath id="lp-arms">
+        <path d="M695,115 H890 Q918,115 902,140 L668,458 L640,500 L520,332 Z" />
+        <path d="M640,528 L668,566 L932,880 Q948,915 912,915 H718 Q700,915 690,900 L528,682 Z" />
+      </clipPath>
+    </defs>
+
+    <!-- right arms of the X, with a shine sweeping across -->
+    <g clip-path="url(#lp-arms)">
+      <rect width="1000" height="1000" fill="url(#lp-arm)" />
+      <path
+        d="M548,294 L520,332 L640,500 L668,458 Z"
+        fill="var(--color-accent-deep)"
+        opacity="0.55"
+      />
+      <path
+        d="M640,528 L528,682 L556,720 L668,566 Z"
+        fill="var(--color-accent-deep)"
+        opacity="0.55"
+      />
+      <rect x="-1000" y="0" width="1000" height="1000" fill="url(#lp-shine)" class="lp-shine" />
+    </g>
+
+    <!-- main left stroke -->
+    <path
+      d={`M118,128 L${apex.x},${apex.y} L92,914`}
+      fill="none"
+      stroke="url(#lp-stroke)"
+      stroke-width="34"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- circuit traces: a faint base line and a moving pulse -->
+    {paths.map((t) => (
+      <g>
+        <path d={t.path} class="lp-trace" />
+        <path
+          d={t.path}
+          pathLength="100"
+          class:list={['lp-pulse', { 'lp-reverse': t.reverse }]}
+          style={`--dur:${t.dur}s;--delay:-${t.delay}s`}
+        />
+      </g>
+    ))}
+    {pins.map(([x, y], i) => (
+      <circle cx={x} cy={y} r="24" class="lp-pin" style={`--delay:-${(i * 0.7).toFixed(1)}s`} />
+    ))}
+  </svg>
+</div>
+
+<style>
+  .lp-tilt {
+    transition: transform 0.5s ease;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+  .lp-trace {
+    fill: none;
+    stroke: var(--color-accent-pale);
+    stroke-opacity: 0.6;
+    stroke-width: 14;
+    stroke-linejoin: round;
+  }
+  .lp-pulse {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 14;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 14 86;
+    filter: drop-shadow(0 0 10px rgb(255 255 255 / 0.9));
+    animation: lp-flow var(--dur) linear infinite;
+    animation-delay: var(--delay);
+  }
+  .lp-reverse {
+    animation-direction: reverse;
+  }
+  [data-logo-pulse]:hover .lp-pulse {
+    animation-duration: calc(var(--dur) / 2.5);
+  }
+  .lp-pin {
+    fill: var(--color-accent-pale);
+    animation: lp-pin 2.4s ease-in-out infinite;
+    animation-delay: var(--delay);
+  }
+  .lp-shine {
+    animation: lp-shine 5s ease-in-out infinite;
+  }
+  @keyframes lp-flow {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes lp-pin {
+    50% {
+      fill: #fff;
+      filter: drop-shadow(0 0 12px #fff);
+    }
+  }
+  @keyframes lp-shine {
+    0%,
+    40% {
+      transform: translateX(0);
+    }
+    80%,
+    100% {
+      transform: translateX(2000px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lp-pulse,
+    .lp-shine {
+      display: none;
+    }
+    .lp-pin {
+      animation: none;
+    }
+    .lp-tilt {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const root of document.querySelectorAll<HTMLElement>('[data-logo-pulse]')) {
+      const svg = root.querySelector<SVGElement>('.lp-tilt')!;
+      const area = root.closest('section') ?? root;
+      area.addEventListener('mousemove', (e) => {
+        const r = root.getBoundingClientRect();
+        const x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / r.width));
+        const y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / r.height));
+        svg.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`);
+        svg.style.setProperty('--rx', `${(-y * 10).toFixed(2)}deg`);
+      });
+      area.addEventListener('mouseleave', () => {
+        svg.style.setProperty('--ry', '0deg');
+        svg.style.setProperty('--rx', '0deg');
+      });
+    }
+  }
+</script>

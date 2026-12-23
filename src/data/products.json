@@ -1,12 +1,334 @@
 [
   {
+    "id": "cashlepro",
+    "name": "CashlePro",
+    "groupId": "ready-to-use",
+    "tagline": "Mobile POS for small retail vendors, with basic accounting built in.",
+    "status": "live",
+    "featured": true,
+    "logo": "/images/products/cashlepro-logo.png",
+    "heroImage": "/images/products/cashlepro-hero.webp",
+    "problem": "Small shops and vendors often sell from a notebook and count cash at night. CashlePro turns a phone into a point of sale: record every sale in seconds, keep stock up to date and see the day's cash, expenses and profit without separate accounting software.",
+    "audience": [
+      "Small shops and retail vendors",
+      "Market stalls and kiosks",
+      "Owners who sell and do the books themselves"
+    ],
+    "features": [
+      {
+        "icon": "smartphone",
+        "title": "POS on your phone",
+        "description": "Sell from an Android phone: scan or pick products, take payment and share a receipt."
+      },
+      {
+        "icon": "package",
+        "title": "Stock tracking",
+        "description": "Stock goes down with every sale, with alerts when an item runs low."
+      },
+      {
+        "icon": "book-open-text",
+        "title": "Basic accounting",
+        "description": "Cash book, expenses and supplier dues, recorded as you go."
+      },
+      {
+        "icon": "chart-column",
+        "title": "Daily reports",
+        "description": "Sales, profit and best sellers for any day, week or month."
+      },
+      {
+        "icon": "users",
+        "title": "Customers and credit",
+        "description": "Keep customer details and track what is owed."
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "/images/products/cashlepro-01.webp",
+        "alt": "Selling on the phone: product grid, cart and total"
+      },
+      {
+        "src": "/images/products/cashlepro-02.webp",
+        "alt": "Daily report with sales, profit, expenses and best sellers"
+      },
+      {
+        "src": "/images/products/cashlepro-03.webp",
+        "alt": "Cash book with money in and money out"
+      }
+    ],
+    "pricingModel": "One-time payment with a lifetime licence. Includes an easy customisation setup for your interface and brand, initial setup and deployment by our team, and 1 year of free maintenance. Pricing on request.",
+    "cta": {
+      "label": "Request a demo",
+      "href": "/contact",
+      "external": false
+    },
+    "live": true,
+    "sample": true,
+    "order": 1
+  },
+  {
+    "id": "xitoss-distributor",
+    "name": "Xitoss Distributor",
+    "tagline": "Promote your products on a public website and run sales operations from a staff panel.",
+    "status": "live",
+    "featured": true,
+    "logo": "/images/products/xitoss-distributor-logo.png",
+    "heroImage": "/images/products/xitoss-distributor-hero.webp",
+    "problem": "Small and medium distributors that supply the retail market often run products, orders, customers and staff on separate spreadsheets and phone calls. Xitoss Distributor gives them a public product website that buyers can browse and request from, and a staff panel where the whole sales operation runs in one place.",
+    "audience": ["Small and medium distributors supplying the retail market"],
+    "features": [
+      {
+        "icon": "package",
+        "title": "Product showcase",
+        "description": "Show your products and company profile, and receive product requests from potential buyers."
+      },
+      {
+        "icon": "receipt-text",
+        "title": "Orders and sales documents",
+        "description": "Manage orders and create sales documents."
+      },
+      {
+        "icon": "users",
+        "title": "Customer relationships",
+        "description": "Keep customer details and history in one place."
+      },
+      {
+        "icon": "chart-column",
+        "title": "Real-time reports",
+        "description": "Detailed reporting on product and sales performance."
+      },
+      {
+        "icon": "list-checks",
+        "title": "Team tasks",
+        "description": "Oversee internal activities and track employee tasks."
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "/images/products/xitoss-distributor-01.webp",
+        "alt": "Public product website with category filter and product grid"
+      },
+      {
+        "src": "/images/products/xitoss-distributor-02.webp",
+        "alt": "Staff panel dashboard with sales, orders, returns and charts"
+      },
+      {
+        "src": "/images/products/xitoss-distributor-03.webp",
+        "alt": "Sales operations: orders by status and delivery tracking"
+      }
+    ],
+    "pricingModel": "One-time payment with a lifetime licence. Includes an easy customisation setup for your interface and brand, initial setup and deployment by our team, and 1 year of free maintenance. Pricing on request.",
+    "cta": {
+      "label": "Request a demo",
+      "href": "/contact",
+      "external": false
+    },
+    "order": 2,
+    "live": true,
+    "sample": true,
+    "groupId": "ready-to-use"
+  },
+  {
+    "id": "hotelfront",
+    "name": "HotelFront",
+    "groupId": "ready-to-use",
+    "tagline": "Hotel booking system for online and front-desk bookings, with accounting.",
+    "status": "live",
+    "featured": true,
+    "logo": "/images/products/hotelfront-logo.png",
+    "heroImage": "/images/products/hotelfront-hero.webp",
+    "problem": "Hotels and guest houses take bookings from their website, by phone and at the desk, and keep them in different places. HotelFront puts every booking on one room calendar, takes online bookings through your own booking page, and keeps invoices, payments and accounts together.",
+    "audience": ["Hotels and resorts", "Guest houses and homestays", "Serviced apartments"],
+    "features": [
+      {
+        "icon": "calendar-days",
+        "title": "Room calendar",
+        "description": "See every room and booking on one calendar, and avoid double bookings."
+      },
+      {
+        "icon": "globe",
+        "title": "Online booking page",
+        "description": "Guests check availability and book on your own branded page."
+      },
+      {
+        "icon": "concierge-bell",
+        "title": "Front-desk bookings",
+        "description": "Record walk-in and phone bookings, check-ins and check-outs."
+      },
+      {
+        "icon": "receipt-text",
+        "title": "Invoices and payments",
+        "description": "Bills, deposits and payments for every stay."
+      },
+      {
+        "icon": "calculator",
+        "title": "Accounting",
+        "description": "Income, expenses and daily reports for the whole property."
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "/images/products/hotelfront-01.webp",
+        "alt": "Hotel booking page with dates, guests and available rooms"
+      },
+      {
+        "src": "/images/products/hotelfront-02.webp",
+        "alt": "Front-desk room calendar showing bookings by source"
+      },
+      {
+        "src": "/images/products/hotelfront-03.webp",
+        "alt": "Guest invoice with revenue and payment summaries"
+      }
+    ],
+    "pricingModel": "One-time payment with a lifetime licence. Includes an easy customisation setup for your interface and brand, initial setup and deployment by our team, and 1 year of free maintenance. Pricing on request.",
+    "cta": {
+      "label": "Request a demo",
+      "href": "/contact",
+      "external": false
+    },
+    "live": true,
+    "sample": true,
+    "order": 3
+  },
+  {
+    "id": "shopfront",
+    "name": "ShopFront",
+    "groupId": "ready-to-use",
+    "tagline": "Online store for shops and brands, with a POS for the outlet.",
+    "status": "live",
+    "featured": true,
+    "logo": "/images/products/shopfront-logo.png",
+    "heroImage": "/images/products/shopfront-hero.webp",
+    "problem": "Shops and growing brands need to sell online and in the outlet without keeping two sets of stock and sales. ShopFront gives them a branded online store and a point of sale for the outlet that share the same products, stock and customers.",
+    "audience": [
+      "Shops with one or more outlets",
+      "Established and growing brands",
+      "Retailers starting to sell online"
+    ],
+    "features": [
+      {
+        "icon": "store",
+        "title": "Branded online store",
+        "description": "Your own B2C store with your brand, products and categories."
+      },
+      {
+        "icon": "monitor-smartphone",
+        "title": "Outlet POS",
+        "description": "Sell in the shop with the same products, prices and stock."
+      },
+      {
+        "icon": "boxes",
+        "title": "Shared stock",
+        "description": "Online and in-store sales update one stock count."
+      },
+      {
+        "icon": "truck",
+        "title": "Orders and delivery",
+        "description": "Manage online orders from payment to delivery."
+      },
+      {
+        "icon": "tag",
+        "title": "Promotions",
+        "description": "Discounts, coupons and featured products."
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "/images/products/shopfront-01.webp",
+        "alt": "Online store home page with collection banner and best sellers"
+      },
+      {
+        "src": "/images/products/shopfront-02.webp",
+        "alt": "Product page with sizes, price and add to cart"
+      },
+      {
+        "src": "/images/products/shopfront-03.webp",
+        "alt": "Outlet POS with product grid, loyalty customer and payment"
+      }
+    ],
+    "pricingModel": "One-time payment with a lifetime licence. Includes an easy customisation setup for your interface and brand, initial setup and deployment by our team, and 1 year of free maintenance. Pricing on request.",
+    "cta": {
+      "label": "Request a demo",
+      "href": "/contact",
+      "external": false
+    },
+    "live": true,
+    "sample": true,
+    "order": 4
+  },
+  {
+    "id": "publisher",
+    "name": "Publisher",
+    "groupId": "ready-to-use",
+    "tagline": "Publishing platform for news, blogs, books and magazines.",
+    "status": "live",
+    "featured": true,
+    "logo": "/images/products/publisher-logo.png",
+    "heroImage": "/images/products/publisher-hero.webp",
+    "problem": "Publishers need a fast, attractive site that brings readers back, plus a simple way for their team to write, edit and publish. Publisher handles articles, books and magazines in one place, with an editorial workflow and tools to grow a loyal readership.",
+    "audience": [
+      "News portals and online magazines",
+      "Book and magazine publishers",
+      "Blogs and content teams"
+    ],
+    "features": [
+      {
+        "icon": "newspaper",
+        "title": "Articles and categories",
+        "description": "Publish news and blog posts with categories, tags and featured stories."
+      },
+      {
+        "icon": "book-open",
+        "title": "Books and magazines",
+        "description": "Showcase books and issues, with previews and details."
+      },
+      {
+        "icon": "pen-line",
+        "title": "Editorial workflow",
+        "description": "Writers, editors and publishers, each with their own role."
+      },
+      {
+        "icon": "heart",
+        "title": "Loyal readers",
+        "description": "Reader accounts, newsletters and saved articles bring readers back."
+      },
+      {
+        "icon": "search",
+        "title": "Built for search",
+        "description": "Fast pages and clean SEO so stories get found."
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "/images/products/publisher-01.webp",
+        "alt": "News home page with lead story, latest stories and most read"
+      },
+      {
+        "src": "/images/products/publisher-02.webp",
+        "alt": "Long-read article page with bookshop and magazine panels"
+      },
+      {
+        "src": "/images/products/publisher-03.webp",
+        "alt": "Editorial dashboard with readers, article statuses and queue"
+      }
+    ],
+    "pricingModel": "One-time payment with a lifetime licence. Includes an easy customisation setup for your interface and brand, initial setup and deployment by our team, and 1 year of free maintenance. Pricing on request.",
+    "cta": {
+      "label": "Request a demo",
+      "href": "/contact",
+      "external": false
+    },
+    "live": true,
+    "sample": true,
+    "order": 5
+  },
+  {
     "id": "softcard",
     "name": "Softcard",
     "tagline": "Professional profiles and contact cards behind a printable QR code.",
     "status": "live",
     "featured": true,
     "logo": "/images/products/softcard-logo.png",
-    "heroImage": null,
+    "heroImage": "/images/products/softcard-hero.webp",
     "problem": "Printed visiting cards go out of date, and a phone number on paper still has to be typed in by hand. Softcard puts a QR code on the card, flyer or email signature instead. A scan opens a professional profile with a Save contact button, and the owner can change the details at any time without reprinting.",
     "audience": [
       "Professionals and employees who use visiting cards",
@@ -42,16 +364,16 @@
     ],
     "screenshots": [
       {
-        "src": "/images/products/softcard-01.png",
-        "alt": "Softcard sample screenshot 1"
+        "src": "/images/products/softcard-01.webp",
+        "alt": "Profile in the dark Terminal theme with contact actions"
       },
       {
-        "src": "/images/products/softcard-02.png",
-        "alt": "Softcard sample screenshot 2"
+        "src": "/images/products/softcard-02.webp",
+        "alt": "Profile in a light theme for a doctor"
       },
       {
-        "src": "/images/products/softcard-03.png",
-        "alt": "Softcard sample screenshot 3"
+        "src": "/images/products/softcard-03.webp",
+        "alt": "Sharing a profile by QR code, with view statistics"
       }
     ],
     "pricingModel": "Free Basic plan with up to 3 profiles. Premium is a paid subscription with more profiles, full portfolio sections, designs and statistics. Current prices are on softcard.online.",
@@ -60,18 +382,19 @@
       "href": "https://softcard.online",
       "external": true
     },
-    "order": 1,
+    "order": 6,
     "live": true,
-    "sample": true
+    "sample": true,
+    "groupId": "platforms"
   },
   {
     "id": "kebuntrade",
     "name": "KebunTrade",
     "tagline": "A B2B marketplace for agricultural and poultry trade in Malaysia.",
-    "status": "coming-soon",
+    "status": "live",
     "featured": true,
     "logo": "/images/products/kebuntrade-logo.png",
-    "heroImage": null,
+    "heroImage": "/images/products/kebuntrade-hero.webp",
     "problem": "Farms and small producers find buyers mostly through personal contacts, and traders spend time calling around for supply and prices. KebunTrade gives suppliers a public profile and product listings, lets traders send enquiries and receive quotations, and publishes aggregated data on supply, demand and prices.",
     "audience": [
       "Suppliers: farms, cooperatives and small processors",
@@ -106,87 +429,27 @@
     ],
     "screenshots": [
       {
-        "src": "/images/products/kebuntrade-01.png",
-        "alt": "KebunTrade sample screenshot 1"
+        "src": "/images/products/kebuntrade-01.webp",
+        "alt": "Marketplace listings of poultry and produce with filters"
       },
       {
-        "src": "/images/products/kebuntrade-02.png",
-        "alt": "KebunTrade sample screenshot 2"
+        "src": "/images/products/kebuntrade-02.webp",
+        "alt": "Listing page for live broiler chicken with supplier details"
       },
       {
-        "src": "/images/products/kebuntrade-03.png",
-        "alt": "KebunTrade sample screenshot 3"
+        "src": "/images/products/kebuntrade-03.webp",
+        "alt": "Supplier dashboard with enquiries and guide price chart"
       }
     ],
     "pricingModel": "Free for suppliers and traders to join and list products. Paid supporter slots give businesses extra visibility on the marketplace.",
     "cta": {
-      "label": "Ask about KebunTrade",
-      "href": "/contact",
-      "external": false
+      "label": "Visit kebuntrade.com",
+      "href": "https://kebuntrade.com",
+      "external": true
     },
-    "order": 2,
+    "order": 7,
     "live": true,
-    "sample": true
-  },
-  {
-    "id": "xitoss-distributor",
-    "name": "Xitoss Distributor",
-    "tagline": "An all-in-one management system for distribution businesses.",
-    "status": "live",
-    "featured": true,
-    "logo": "/images/products/xitoss-distributor-logo.png",
-    "heroImage": null,
-    "problem": "Small and medium distributors that supply the retail market often run products, orders, customers and staff on separate spreadsheets and phone calls. Xitoss Distributor brings them into one system, from showing products to buyers to reporting on sales.",
-    "audience": ["Small and medium distributors supplying the retail market"],
-    "features": [
-      {
-        "icon": "package",
-        "title": "Product showcase",
-        "description": "Show your products and company profile, and receive product requests from potential buyers."
-      },
-      {
-        "icon": "receipt-text",
-        "title": "Orders and sales documents",
-        "description": "Manage orders and create sales documents."
-      },
-      {
-        "icon": "users",
-        "title": "Customer relationships",
-        "description": "Keep customer details and history in one place."
-      },
-      {
-        "icon": "chart-column",
-        "title": "Real-time reports",
-        "description": "Detailed reporting on product and sales performance."
-      },
-      {
-        "icon": "list-checks",
-        "title": "Team tasks",
-        "description": "Oversee internal activities and track employee tasks."
-      }
-    ],
-    "screenshots": [
-      {
-        "src": "/images/products/xitoss-distributor-01.png",
-        "alt": "Xitoss Distributor sample screenshot 1"
-      },
-      {
-        "src": "/images/products/xitoss-distributor-02.png",
-        "alt": "Xitoss Distributor sample screenshot 2"
-      },
-      {
-        "src": "/images/products/xitoss-distributor-03.png",
-        "alt": "Xitoss Distributor sample screenshot 3"
-      }
-    ],
-    "pricingModel": "One-time payment with 1 year of free maintenance. We handle the initial setup and deployment. Pricing on request.",
-    "cta": {
-      "label": "Ask for pricing",
-      "href": "/contact",
-      "external": false
-    },
-    "order": 3,
-    "live": true,
-    "sample": true
+    "sample": true,
+    "groupId": "platforms"
   }
 ]

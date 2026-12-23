@@ -7,6 +7,10 @@ import Img from './Img.astro';
 import SoftcardMockup from './mockups/SoftcardMockup.astro';
 import KebunTradeMockup from './mockups/KebunTradeMockup.astro';
 import DistributorMockup from './mockups/DistributorMockup.astro';
+import CashleProMockup from './mockups/CashleProMockup.astro';
+import HotelFrontMockup from './mockups/HotelFrontMockup.astro';
+import ShopFrontMockup from './mockups/ShopFrontMockup.astro';
+import PublisherMockup from './mockups/PublisherMockup.astro';
 import type { Item } from '../lib/data';
 
 interface Props {
@@ -24,6 +28,10 @@ const mockups = {
   softcard: SoftcardMockup,
   kebuntrade: KebunTradeMockup,
   'xitoss-distributor': DistributorMockup,
+  cashlepro: CashleProMockup,
+  hotelfront: HotelFrontMockup,
+  shopfront: ShopFrontMockup,
+  publisher: PublisherMockup,
 } as const;
 const Mockup = mockups[product.id as keyof typeof mockups];
 const label = `${product.name} screenshot`;

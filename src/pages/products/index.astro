@@ -1,0 +1,226 @@
+---
+// Products (WEBSITE_SPEC §4.4). Grouped: ready-to-use licences, then platforms we run.
+// Each product is a two-column block: the left column (name, story, audience, pricing,
+// buttons) stays in view while the demo UI and features scroll past on the right.
+// A sticky pill bar jumps between products and highlights the one in view.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Badge from '../../components/Badge.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import Img from '../../components/Img.astro';
+import ProductVisual from '../../components/ProductVisual.astro';
+import TextLink from '../../components/TextLink.astro';
+import CTABand from '../../components/CTABand.astro';
+import { getLive } from '../../lib/data';
+
+const [groups, products] = await Promise.all([getLive('product-groups'), getLive('products')]);
+const sections = groups
+  .map((group) => ({ group, items: products.filter((p) => p.groupId === group.id) }))
+  .filter(({ items }) => items.length > 0);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<BaseLayout
+  title="Products"
+  description="Ready-to-use business software with a one-time payment and lifetime licence, and online platforms we run ourselves."
+>
+  <PageHeader
+    eyebrow="Our products"
+    title="Software built to run real businesses"
+    intro="Buy a ready-made application once and make it yours, or sign up to a platform we run for you."
+  >
+    <ul class="mt-8 flex flex-wrap gap-3">
+      {sections.map(({ group, items }) => (
+        <li>
+          <a
+            href={`#group-${group.id}`}
+            class="inline-flex items-center gap-2 rounded-pill border border-line-dark px-4 py-2 text-small font-semibold text-text-on-dark hover:border-accent-soft"
+          >
+            {group.title}
+            <span class="text-accent-soft">{items.length}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </PageHeader>
+
+  <!-- product jump bar -->
+  <nav
+    aria-label="Products"
+    class="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur"
+    data-product-nav
+  >
+    <ul class="container-site relative flex gap-2 overflow-x-auto py-3 [scrollbar-width:none]">
+      {sections
+        .flatMap(({ items }) => items)
+        .map((product) => (
+          <li class="shrink-0">
+            <a
+              href={`#${product.id}`}
+              data-spy={product.id}
+              class="block rounded-pill px-4 py-1.5 text-small font-semibold text-text-muted transition-colors hover:text-text aria-[current=true]:bg-accent-strong aria-[current=true]:text-white"
+            >
+              {product.name}
+            </a>
+          </li>
+        ))}
+    </ul>
+  </nav>
+
+  {sections.map(({ group, items }, g) => (
+    <section
+      id={`group-${group.id}`}
+      aria-labelledby={`group-${group.id}-title`}
+      class:list={['scroll-mt-16', g % 2 ? 'bg-surface' : 'bg-bg']}
+    >
+      <div class="container-site pt-14 md:pt-20">
+        <div
+          class="grid gap-6 border-b border-line pb-10 lg:grid-cols-[auto_1fr_auto] lg:items-end lg:gap-10"
+          data-reveal
+        >
+          <span class="font-display text-[56px] leading-none font-bold text-accent md:text-[72px]">
+            {pad(g + 1)}
+          </span>
+          <div>
+            <h2 id={`group-${group.id}-title`} class="text-h2">
+              {group.title}
+            </h2>
+            <p class="mt-3 max-w-intro text-body-lg text-text-muted">{group.description}</p>
+          </div>
+          <ul class="flex flex-wrap gap-2 lg:max-w-[340px] lg:justify-end">
+            {group.highlights.map((h) => (
+              <li class="inline-flex items-center gap-2 rounded-pill bg-accent-pale/40 px-3 py-1.5 text-small font-semibold text-accent-deep">
+                <Icon name={h.icon} size={20} />
+                {h.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {items.map((product, i) => (
+          <article
+            id={product.id}
+            aria-labelledby={`${product.id}-name`}
+            class="grid scroll-mt-20 gap-8 border-b border-line py-14 last:border-b-0 md:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14"
+            data-spy-target={product.id}
+          >
+            <!-- left: stays in view -->
+            <div class="lg:sticky lg:top-24 lg:self-start" data-reveal>
+              <p class="text-eyebrow text-accent-strong">
+                {pad(g + 1)}.{pad(i + 1)}
+              </p>
+              <div class="mt-3 flex items-center gap-4">
+                <Img
+                  src={product.logo}
+                  alt=""
+                  width={56}
+                  height={56}
+                  class="size-14 shrink-0 rounded-card"
+                />
+                <div>
+                  <h3 id={`${product.id}-name`} class="text-h2">
+                    {product.name}
+                  </h3>
+                  <Badge status={product.status} class="mt-1.5" />
+                </div>
+              </div>
+              <p class="mt-5 text-body-lg font-semibold text-text">{product.tagline}</p>
+              <p class="mt-3 text-body text-text-muted">{product.problem}</p>
+              {product.audience.length > 0 && (
+                <div class="mt-6">
+                  <p class="text-small font-semibold tracking-wide text-text uppercase">Made for</p>
+                  <ul class="mt-2 flex flex-wrap gap-2">
+                    {product.audience.map((a) => (
+                      <li class="rounded-pill border border-line bg-surface px-3 py-1 text-small text-text">
+                        {a}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <div class="mt-6 rounded-card border border-line bg-surface p-4">
+                <p class="flex items-center gap-2 text-small font-semibold text-text">
+                  <Icon name="receipt-text" size={20} class="text-accent-strong" /> Pricing
+                </p>
+                <p class="mt-1.5 text-small text-text-muted">{product.pricingModel}</p>
+              </div>
+              <div class="mt-6 flex flex-wrap items-center gap-4">
+                <Button href={product.cta.href} external={product.cta.external}>
+                  {product.cta.label}
+                </Button>
+                <TextLink href={`/products/${product.id}`}>Product details</TextLink>
+              </div>
+            </div>
+
+            <!-- right: scrolls -->
+            <div class="space-y-6">
+              <div data-reveal>
+                <ProductVisual
+                  product={product}
+                  class="w-full shadow-[0_24px_48px_-28px_rgb(11_18_32/0.35)]"
+                />
+              </div>
+              <ul class="grid gap-4 sm:grid-cols-2">
+                {product.features.map((f) => (
+                  <li class="rounded-card border border-line bg-surface p-5" data-reveal>
+                    <span class="inline-flex size-10 items-center justify-center rounded-btn bg-accent-pale/40 text-accent-strong">
+                      <Icon name={f.icon} size={24} />
+                    </span>
+                    <h4 class="mt-3 font-display text-[18px] font-semibold text-text">{f.title}</h4>
+                    <p class="mt-1.5 text-small text-text-muted">{f.description}</p>
+                  </li>
+                ))}
+              </ul>
+              {product.screenshots.length > 0 && (
+                <ul class="grid grid-cols-3 gap-3" data-reveal>
+                  {product.screenshots.map((s) => (
+                    <li>
+                      <a
+                        href={s.src}
+                        target="_blank"
+                        rel="noopener"
+                        class="block transition-opacity hover:opacity-90"
+                      >
+                        <Img src={s.src} alt={s.alt} width={1600} height={1000} framed />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <CTABand
+    title="Not sure which product fits?"
+    text="Tell us how your business works and we will suggest the right product, or build one for you."
+  />
+</BaseLayout>
+
+<script>
+  // Highlight the product in view in the jump bar.
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('[data-spy]')].map((a) => [a.dataset.spy, a]),
+  );
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const id = (entry.target as HTMLElement).dataset.spyTarget;
+        for (const [key, link] of links) {
+          if (key === id) {
+            link.setAttribute('aria-current', 'true');
+            const bar = link.closest('ul');
+            bar?.scrollTo({ left: link.offsetLeft - bar.clientWidth / 2 + link.offsetWidth / 2 });
+          } else link.removeAttribute('aria-current');
+        }
+      }
+    },
+    { rootMargin: '-40% 0px -55% 0px' },
+  );
+  document.querySelectorAll('[data-spy-target]').forEach((el) => observer.observe(el));
+</script>

@@ -4,7 +4,7 @@
     "platform": "linkedin",
     "url": "https://www.linkedin.com/company/xitoss",
     "order": 1,
-    "live": true,
+    "live": false,
     "sample": true
   },
   {
@@ -12,7 +12,7 @@
     "platform": "facebook",
     "url": "https://www.facebook.com/xitoss",
     "order": 2,
-    "live": true,
+    "live": false,
     "sample": true
   },
   {
@@ -20,7 +20,7 @@
     "platform": "x",
     "url": "https://x.com/xitoss",
     "order": 3,
-    "live": true,
+    "live": false,
     "sample": true
   },
   {
@@ -28,7 +28,7 @@
     "platform": "youtube",
     "url": "https://www.youtube.com/@xitoss",
     "order": 4,
-    "live": true,
+    "live": false,
     "sample": true
   },
   {
@@ -36,7 +36,7 @@
     "platform": "github",
     "url": "https://github.com/xitoss",
     "order": 5,
-    "live": true,
+    "live": false,
     "sample": true
   }
 ]
