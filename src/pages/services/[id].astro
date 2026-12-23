@@ -1,0 +1,195 @@
+---
+// Service detail (WEBSITE_SPEC §4.3): hero with what you get, the description and how
+// it is priced, what we offer, how we work, the technology we would choose, related
+// products, the other services, contact band. One page per live service.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import Section from '../../components/Section.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Step from '../../components/Step.astro';
+import TechChooser from '../../components/TechChooser.astro';
+import ProductThumb from '../../components/ProductThumb.astro';
+import CTABand from '../../components/CTABand.astro';
+import { getCompany, getLive, getLiveByIds, type Item } from '../../lib/data';
+import { absoluteUrl } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const services = await getLive('services');
+  return services.map((service) => ({ params: { id: service.id }, props: { service } }));
+}
+
+interface Props {
+  service: Item<'services'>;
+}
+
+const { service } = Astro.props;
+const [company, services, steps, products, choices, technologies, pageUrl] = await Promise.all([
+  getCompany(),
+  getLive('services'),
+  getLive('process'),
+  getLiveByIds('products', service.relatedProductIds),
+  getLiveByIds('tech-choices', service.techChoiceIds),
+  getLive('technologies'),
+  absoluteUrl(`/services/${service.id}`),
+]);
+const others = services.filter((s) => s.id !== service.id);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.name,
+  description: service.summary,
+  serviceType: service.name,
+  url: pageUrl,
+  provider: { '@type': 'Organization', name: company.name },
+};
+---
+
+<BaseLayout title={service.name} description={service.summary} jsonLd={[jsonLd]}>
+  <!-- hero -->
+  <section class="bg-dark-deco pt-12 pb-16 md:pt-16 md:pb-20">
+    <div class="container-site grid items-start gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
+      <div>
+        <nav aria-label="Breadcrumb" class="text-small text-text-muted-dark">
+          <a href="/services" class="hover:text-white">
+            Services
+          </a>
+          <span aria-hidden="true"> / </span>
+          <span class="text-text-on-dark">{service.name}</span>
+        </nav>
+        <span class="mt-6 inline-flex size-16 items-center justify-center rounded-feature bg-accent-strong/20 text-accent-soft ring-1 ring-accent-soft/30">
+          <Icon name={service.icon} size={40} />
+        </span>
+        <h1 class="mt-5 text-h2 text-white">{service.name}</h1>
+        <p class="mt-4 text-body-lg text-text-on-dark">{service.summary}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href="/contact" variant="white">
+            Discuss your project
+          </Button>
+          <Button href="#offer" variant="outline-white">
+            What we offer
+          </Button>
+        </div>
+      </div>
+      {service.deliverables.length > 0 && (
+        <aside class="rounded-feature border border-line-dark bg-white/[0.04] p-6 backdrop-blur-sm md:p-8">
+          <h2 class="text-eyebrow text-accent-soft">What you get</h2>
+          <ul class="mt-5 space-y-4">
+            {service.deliverables.map((d, i) => (
+              <li class="flex gap-4">
+                <span
+                  class="inline-flex size-8 shrink-0 items-center justify-center rounded-pill bg-accent-strong font-display text-[14px] font-semibold text-white"
+                  aria-hidden="true"
+                >
+                  {i + 1}
+                </span>
+                <span class="pt-1 text-body text-white">{d}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+    </div>
+  </section>
+
+  <!-- description + engagement -->
+  <Section tone="white" eyebrow="Overview" title={`${service.name} at Xitoss`}>
+    <div
+      id="engagement"
+      class="grid scroll-mt-24 gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14"
+    >
+      <p class="text-body-lg text-text-muted">{service.description}</p>
+      <div class="rounded-card border border-line bg-bg p-6">
+        <h3 class="flex items-center gap-2.5 text-h3">
+          <Icon name="handshake" size={24} class="text-accent-strong" />
+          How it is priced and run
+        </h3>
+        <p class="mt-3 text-body text-text-muted">{service.engagementModel}</p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- what we offer -->
+  {service.offerings.length > 0 && (
+    <Section id="offer" eyebrow="What we offer" title="What we can build for you">
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {service.offerings.map((o, i) => (
+          <li
+            class="card-lift flex gap-4 rounded-card border border-line bg-surface p-6"
+            data-reveal
+          >
+            <span
+              class="font-display text-[22px] leading-none font-semibold text-accent"
+              aria-hidden="true"
+            >
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <span class="font-display text-[18px] leading-snug font-semibold text-text">{o}</span>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+
+  <!-- how we work -->
+  {steps.length > 0 && (
+    <Section
+      tone="dark"
+      eyebrow="How we work"
+      title="Research first, then build"
+      intro="The same steps we follow for our own products."
+    >
+      <ol class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((step, i) => (
+          <Step step={step} last={i === steps.length - 1} />
+        ))}
+      </ol>
+    </Section>
+  )}
+
+  <!-- technology we would choose -->
+  {choices.length > 0 && (
+    <Section
+      tone="white"
+      eyebrow="Our tech selection"
+      title="The tools we would choose"
+      intro="We pick the stack from what your system needs: reliability, speed, scale or a quick start."
+    >
+      <TechChooser choices={choices} technologies={technologies} />
+    </Section>
+  )}
+
+  <!-- related products -->
+  {products.length > 0 && (
+    <Section
+      tone="tint"
+      eyebrow="Built this way"
+      title="Products we built with this service"
+      intro="Our own products, built and run with the same team and methods."
+    >
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {products.map((product) => (
+          <li>
+            <ProductThumb product={product} href={`/products/${product.id}`} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+
+  <!-- other services -->
+  {others.length > 0 && (
+    <Section tone="white" eyebrow="Other services" title="Combine it with">
+      <ul class="grid gap-6 md:grid-cols-2">
+        {others.map((s) => (
+          <li>
+            <ServiceCard service={s} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+
+  <CTABand title={`Talk to us about ${service.name.toLowerCase()}`} />
+</BaseLayout>

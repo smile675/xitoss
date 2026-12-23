@@ -1,0 +1,103 @@
+---
+// Services overview (WEBSITE_SPEC §4.3): intro, a card per live service, how an
+// engagement runs, ways to work with us, contact band.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Section from '../../components/Section.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Step from '../../components/Step.astro';
+import Icon from '../../components/Icon.astro';
+import CTABand from '../../components/CTABand.astro';
+import { getLive } from '../../lib/data';
+
+const [services, steps] = await Promise.all([getLive('services'), getLive('process')]);
+---
+
+<BaseLayout
+  title="Services"
+  description="Software development, data science and research services from Xitoss, built on the same process as our own products."
+>
+  <PageHeader
+    eyebrow="Services"
+    title="Software, data and research for your business"
+    intro="We take on the same kind of work we do for our own products: we research the problem, build the system and stay with it after launch."
+  >
+    {services.length > 0 && (
+      <ul class="mt-8 flex flex-wrap gap-2">
+        {services.map((s) => (
+          <li>
+            <a
+              href={`/services/${s.id}`}
+              class="inline-flex items-center gap-2 rounded-pill border border-line-dark px-3.5 py-2 text-small font-semibold text-text-on-dark transition-colors hover:border-accent-soft hover:text-white"
+            >
+              <Icon name={s.icon} size={20} class="text-accent-soft" />
+              {s.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </PageHeader>
+
+  <!-- 1. The services -->
+  <Section
+    tone="white"
+    eyebrow="What we do"
+    title="Three services, one way of working"
+    intro="Pick one, or combine them: many projects start with research, move to a build and end with a dashboard."
+  >
+    <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => (
+        <li data-reveal>
+          <ServiceCard service={service} headingLevel={2} offerings={6} />
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <!-- 2. How an engagement runs -->
+  {steps.length > 0 && (
+    <Section
+      tone="dark"
+      eyebrow="How we work"
+      title="From first call to long-term support"
+      intro="Every engagement follows the same steps, so you always know what comes next."
+    >
+      <ol class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((step, i) => (
+          <Step step={step} last={i === steps.length - 1} />
+        ))}
+      </ol>
+    </Section>
+  )}
+
+  <!-- 3. Ways to work with us -->
+  <Section
+    tone="tint"
+    eyebrow="Engagement"
+    title="How each service is priced and run"
+    intro="Every project starts with a short call and a written proposal. No work starts until you have agreed the scope and the price."
+  >
+    <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {services.map((s) => (
+        <li class="flex flex-col rounded-card border border-line bg-surface p-6" data-reveal>
+          <div class="flex items-center gap-3">
+            <span class="inline-flex size-10 items-center justify-center rounded-btn bg-accent-pale/40 text-accent-strong">
+              <Icon name={s.icon} size={20} />
+            </span>
+            <h3 class="font-display text-[19px] font-semibold text-text">{s.name}</h3>
+          </div>
+          <p class="mt-4 flex-1 text-body text-text-muted">{s.engagementModel}</p>
+          <a
+            href={`/services/${s.id}#engagement`}
+            class="mt-5 font-semibold text-accent-strong hover:underline"
+          >
+            Details <span aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <CTABand title="Have a project in mind?" />
+</BaseLayout>

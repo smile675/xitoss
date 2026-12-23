@@ -9,7 +9,7 @@
  * Never filter by `live` by hand. Clients also need `consentToPublish: true` to count as live.
  *
  * The first call also checks things the schemas can't: every reference between files
- * (relatedProductIds, branchId, productId, serviceIds) must point to an existing id, and
+ * (relatedProductIds, techChoiceIds, branchId, productId, serviceIds) must point to an existing id, and
  * every icon must be a Lucide icon name (or a Simple Icons slug for technologies).
  * A broken reference throws, which fails `npm run build`.
  */
@@ -172,6 +172,7 @@ async function validateReferences(): Promise<void> {
     }
   }
   const technologyIds = await idsOf('technologies');
+  const techChoiceIds = await idsOf('tech-choices');
   for (const { data } of await getCollection('tech-choices')) {
     checkIcon(data.icon, `tech-choices.json "${data.id}"`);
     for (const ref of data.technologyIds) {
@@ -182,6 +183,9 @@ async function validateReferences(): Promise<void> {
     checkIcon(data.icon, `services.json "${data.id}"`);
     for (const ref of data.relatedProductIds) {
       check(productIds, ref, `services.json "${data.id}" relatedProductIds`, 'products');
+    }
+    for (const ref of data.techChoiceIds) {
+      check(techChoiceIds, ref, `services.json "${data.id}" techChoiceIds`, 'tech-choices');
     }
   }
   for (const name of ['contacts', 'licenses'] as const) {

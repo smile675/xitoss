@@ -144,6 +144,7 @@ const services = defineCollection({
     engagementModel: z.string().min(1),
     image: imagePath.nullable(),
     relatedProductIds: z.array(id),
+    techChoiceIds: z.array(id),
   }),
 });
 
