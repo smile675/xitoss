@@ -1,6 +1,6 @@
 ---
 // Contact (WEBSITE_SPEC §4.7): direct contact options grouped by branch, the enquiry
-// form (posts to site.contactFormEndpoint; hidden in production when that is empty),
+// form (posts to site.contactFormEndpoint, else sends through the visitor's email app),
 // the head office address and social links.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
@@ -10,7 +10,6 @@ import Icon from '../components/Icon.astro';
 import SocialIcon from '../components/SocialIcon.astro';
 import TextLink from '../components/TextLink.astro';
 import { getLive, getSite } from '../lib/data';
-import { isProductionBuild } from '../lib/env';
 
 const [site, branches, contacts, services, products, social] = await Promise.all([
   getSite(),
@@ -22,7 +21,12 @@ const [site, branches, contacts, services, products, social] = await Promise.all
 ]);
 
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || site.contactFormEndpoint;
-const showForm = endpoint !== '' || !isProductionBuild();
+// With no form service the form sends through the visitor's email app instead.
+const mailTo =
+  contacts.find((c) => c.type === 'email' && c.primary)?.value ??
+  contacts.find((c) => c.type === 'email')?.value ??
+  '';
+const showForm = endpoint !== '' || mailTo !== '';
 
 const contactIcon = {
   email: 'mail',
@@ -92,6 +96,7 @@ const isExternal = (href: string) => href.startsWith('http');
       {showForm && (
         <ContactForm
           endpoint={endpoint}
+          mailTo={mailTo}
           accessKey={site.contactFormAccessKey}
           services={services}
           products={products}

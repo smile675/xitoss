@@ -1,20 +1,22 @@
 ---
 // Enquiry form (WEBSITE_SPEC §4.7, DESIGN §7): visible labels, 48 px inputs, inline
 // errors, success and failure states, required consent. It posts JSON to the form
-// service (Web3Forms or Formspree). With no endpoint, development builds still show it
-// in a "not connected" preview that sends nothing; production never renders it.
+// service (Web3Forms or Formspree). With no endpoint it writes the message into an email
+// to `mailTo` and opens the visitor's email app, so the form always works.
 import Icon from './Icon.astro';
 import type { Item } from '../lib/data';
 
 interface Props {
   endpoint: string;
   accessKey: string;
+  /** address for the email fallback when there is no endpoint */
+  mailTo: string;
   services: Item<'services'>[];
   products: Item<'products'>[];
 }
 
-const { endpoint, accessKey, services, products } = Astro.props;
-const preview = endpoint === '';
+const { endpoint, accessKey, mailTo, services, products } = Astro.props;
+const byEmail = endpoint === '';
 
 const field =
   'block h-12 w-full rounded-btn border border-line bg-surface px-4 text-body text-text placeholder:text-text-muted/70 transition-colors hover:border-accent/60 focus:border-accent-strong aria-invalid:border-status-soon-text';
@@ -27,17 +29,8 @@ const error = 'mt-1.5 hidden text-small font-semibold text-status-soon-text';
   novalidate
   data-contact-form
   data-endpoint={endpoint}
+  data-mail-to={mailTo}
 >
-  {preview && (
-    <p class="mb-6 flex gap-2.5 rounded-btn border border-status-soon-text/30 bg-status-soon-bg px-4 py-3 text-small text-status-soon-text">
-      <Icon name="info" size={20} class="shrink-0" />
-      <span>
-        <strong>Preview, not connected.</strong> Set <code>contactFormEndpoint</code> in{' '}
-        <code>site.json</code> to send messages. Production hides this form until then.
-      </span>
-    </p>
-  )}
-
   <h2 class="text-h3">Send us a message</h2>
   <p class="mt-1.5 text-body text-text-muted">
     Fields marked <span aria-hidden="true">*</span>
@@ -198,9 +191,13 @@ const error = 'mt-1.5 hidden text-small font-semibold text-status-soon-text';
       data-submit
     >
       <Icon name="send" size={20} />
-      <span data-submit-label>Send message</span>
+      <span data-submit-label>{byEmail ? 'Send by email' : 'Send message'}</span>
     </button>
-    <p class="text-small text-text-muted">We only use your details to reply.</p>
+    <p class="text-small text-text-muted">
+      {byEmail
+        ? `Opens your email app with the message ready to send to ${mailTo}.`
+        : 'We only use your details to reply.'}
+    </p>
   </div>
 
   <div role="status" aria-live="polite" class="mt-5 empty:hidden" data-status></div>
@@ -210,6 +207,7 @@ const error = 'mt-1.5 hidden text-small font-semibold text-status-soon-text';
   const forms = document.querySelectorAll<HTMLFormElement>('[data-contact-form]');
   for (const form of forms) {
     const endpoint = form.dataset.endpoint ?? '';
+    const mailTo = form.dataset.mailTo ?? '';
     const status = form.querySelector<HTMLElement>('[data-status]')!;
     const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
     const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
@@ -241,11 +239,11 @@ const error = 'mt-1.5 hidden text-small font-semibold text-status-soon-text';
       el.addEventListener('change', () => el.hasAttribute('aria-invalid') && validate(el));
     }
 
-    const show = (kind: 'ok' | 'fail' | 'preview', text?: string) => {
+    const show = (kind: 'ok' | 'fail' | 'info', text?: string) => {
       const styles = {
         ok: 'border-status-live-text/25 bg-status-live-bg text-status-live-text',
         fail: 'border-status-soon-text/30 bg-status-soon-bg text-status-soon-text',
-        preview: 'border-accent/30 bg-accent-pale/30 text-accent-deep',
+        info: 'border-accent/30 bg-accent-pale/30 text-accent-deep',
       };
       status.innerHTML = '';
       const box = document.createElement('p');
@@ -266,7 +264,22 @@ const error = 'mt-1.5 hidden text-small font-semibold text-status-soon-text';
       if (data._gotcha || data.botcheck) return; // a bot filled the trap
 
       if (!endpoint) {
-        show('preview', 'Preview only: the form is not connected, so nothing was sent.');
+        // No form service: hand the message to the visitor's email app.
+        const text = (v: FormDataEntryValue | undefined) => String(v ?? '').trim();
+        const body = [
+          `Name: ${text(data.name)}`,
+          `Email: ${text(data.email)}`,
+          ...(text(data.company) ? [`Company: ${text(data.company)}`] : []),
+          `Topic: ${text(data.topic)}`,
+          '',
+          text(data.message),
+        ].join('\n');
+        const subject = `Enquiry: ${text(data.topic)} (${text(data.name)})`;
+        location.href = `mailto:${mailTo}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        show(
+          'info',
+          `Your email app should now open with the message ready. Press send there to reach us. Nothing opened? Email us at ${mailTo}.`,
+        );
         return;
       }
       submit.disabled = true;
