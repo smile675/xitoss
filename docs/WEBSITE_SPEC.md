@@ -98,7 +98,7 @@ A **floating WhatsApp button** (primary WhatsApp contact) shows on every page.
 ### 4.2 About `/about`
 1. Intro: `company.story` (2–3 paragraphs).
 2. Mission, vision, values (`company.mission`, `company.vision`, `company.values[]`).
-3. **Meet the Proprietor:** photo, name, title, bio, LinkedIn (`company.proprietor`).
+3. **Meet the Proprietor:** photo, name, title, bio, and a profile link such as a Softcard profile (`company.proprietor.profile`).
 4. **Where we operate:** cards for live branches (today, only the Bangladesh head office).
 5. **Company information:** legal name, entity type, proprietor, and the list of live licences (name, number, issuing authority, validity). A document image appears only if the licence has `showDocument: true`.
 
@@ -199,7 +199,11 @@ Markdown files in `src/content/legal/`, each with frontmatter `title` and `lastU
     "title": "Proprietor",
     "photo": "/images/brand/proprietor.jpg",
     "bio": "…",
-    "linkedin": null
+    "profile": {
+      "label": "Profile on Softcard",
+      "url": "https://softcard.online/p/ismail-hossain",
+      "icon": "/images/products/softcard-icon.png"
+    }
   }
 }
 ```

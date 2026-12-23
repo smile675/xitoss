@@ -7,7 +7,7 @@
   "story": [
     "Xitoss is a software company based in Sonaimuri, Noakhali, Bangladesh. We build our own products and take on software, data and research work for other businesses.",
     "Every product starts with research: who it is for, what slows them down today, and which data would help them decide better. We then build it as a working product, not a prototype, and keep improving it from how it is actually used.",
-    "Our products today are Softcard, a professional profile behind a printable QR code; KebunTrade, a B2B marketplace for agricultural and poultry trade; and Xitoss Distributor, a management system for distribution businesses."
+    "Today we offer ready-to-use business applications that companies buy once and shape to their brand (CashlePro, Xitoss Distributor, HotelFront, ShopFront and Publisher), and we run our own platforms: Softcard, professional profiles behind a printable QR code, and KebunTrade, a B2B marketplace for agricultural and poultry trade."
   ],
   "mission": "To build reliable, research-led software that helps growing businesses work faster and decide with data.",
   "vision": "To be known for products that are grounded in real research and stay useful for years.",
@@ -25,7 +25,7 @@
       "description": "We choose simple, proven technology and maintain what we ship."
     }
   ],
-  "foundedYear": 2021,
+  "foundedYear": 2024,
   "logo": {
     "mark": "/images/brand/logo-mark.png",
     "markOnDark": "/images/brand/logo-mark-white.png",
@@ -35,8 +35,12 @@
     "name": "Ismail Hossain",
     "title": "Proprietor",
     "photo": "/images/brand/proprietor.jpg",
-    "bio": "Ismail Hossain is the founder and proprietor of Xitoss. He has been building software since 2021, from business systems for distributors to Softcard and KebunTrade. He leads research, product design and engineering, and works directly with every client, from the first conversation to launch and maintenance.",
-    "linkedin": "https://www.linkedin.com/in/sample-profile"
+    "bio": "Ismail Hossain has been building software since 2021 and founded Xitoss in 2024. The work runs from business systems for distributors to Softcard and KebunTrade. Ismail leads research, product design and engineering, and works directly with every client, from the first conversation to launch and maintenance.",
+    "profile": {
+      "label": "Profile on Softcard",
+      "url": "https://softcard.online/p/ismail-hossain",
+      "icon": "/images/products/softcard-icon.png"
+    }
   },
   "sample": true
 }

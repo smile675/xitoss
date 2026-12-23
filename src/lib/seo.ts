@@ -33,7 +33,9 @@ export async function getOrganizationJsonLd(): Promise<Record<string, unknown>> 
     Object.fromEntries(
       Object.entries({
         '@type': 'PostalAddress',
-        streetAddress: head.address.line1,
+        streetAddress: [head.address.line1, head.address.line2]
+          .filter((v) => v && !isPlaceholder(v))
+          .join(', '),
         addressLocality: head.address.city,
         addressRegion: head.address.district,
         postalCode: head.address.postalCode,
