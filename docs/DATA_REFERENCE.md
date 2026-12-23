@@ -148,15 +148,27 @@ Each stat needs **either** `value` **or** `countFrom`, not both. Up to 4 look be
 | `name` ✱ | string | |
 | `description` ✱ | string | One sentence |
 
-## `technologies.json` (list): technology stack
+## `technologies.json` (list): technologies we use
 
 | Field | Type | Notes |
 |---|---|---|
 | `icon` ✱ | string | Simple Icons slug from https://simpleicons.org (lowercase, no dashes: `"postgresql"`, `"tailwindcss"`) |
 | `name` ✱ | string | |
-| `category` ✱ | `"language"` \| `"backend"` \| `"frontend"` \| `"data"` \| `"infrastructure"` \| `"payments"` | |
+| `category` ✱ | `"language"` \| `"backend"` \| `"frontend"` \| `"mobile"` \| `"data"` \| `"infrastructure"` \| `"payments"` | `"infrastructure"` tools are shown in the "same foundation under every project" strip |
 
-List only tools actually used in production. 8 or 16 fill the grid evenly.
+Logos come from here; they are shown where `tech-choices.json` names them, and in the foundation strip.
+
+## `tech-choices.json` (list): "Our tech selection"
+
+One entry per kind of system a client may need. On wide screens each is a tab; on phones they stack.
+
+| Field | Type | Notes |
+|---|---|---|
+| `icon` ✱ | Lucide icon | |
+| `need` ✱ | string | The kind of system, in the client's words: `"Business systems where every record must be right"` |
+| `examples` ✱ | string[] | Typical projects: `["ERP and accounting", "Bookings and billing"]` |
+| `technologyIds` ✱ | id[] | From `technologies.json` (build fails on an unknown id). The first is shown as the **main choice** |
+| `reasons` ✱ | string[] | Why this stack fits, one sentence each |
 
 ## `branches.json` (list): offices
 

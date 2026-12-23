@@ -1,7 +1,7 @@
 ---
 // Home (WEBSITE_SPEC §4.1, compact v2). Dense, information-rich, with drawn product graphics.
-// Rhythm: dark hero + stats → services → products → why choose us → dark "How we work" +
-// technology stack → industries → clients / research (when live) → FAQ preview → CTA band.
+// Rhythm: dark hero + stats → services → products → why choose us → dark "How we work" →
+// how we choose technology → industries → clients / research (when live) → FAQ preview → CTA band.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import Button from '../components/Button.astro';
@@ -13,7 +13,7 @@ import ServiceCard from '../components/ServiceCard.astro';
 import ProductThumb from '../components/ProductThumb.astro';
 import ProductFeature from '../components/ProductFeature.astro';
 import Step from '../components/Step.astro';
-import TechLogo from '../components/TechLogo.astro';
+import TechChooser from '../components/TechChooser.astro';
 import ResearchCard from '../components/ResearchCard.astro';
 import ClientLogos from '../components/ClientLogos.astro';
 import FAQAccordion from '../components/FAQAccordion.astro';
@@ -34,6 +34,7 @@ const [
   research,
   faqs,
   groups,
+  techChoices,
   organization,
 ] = await Promise.all([
   getCompany(),
@@ -48,6 +49,7 @@ const [
   getLive('research'),
   getLive('faqs'),
   getLive('product-groups'),
+  getLive('tech-choices'),
   getOrganizationJsonLd(),
 ]);
 
@@ -205,8 +207,8 @@ const mottoSecond = mottoRest.join(' ');
     </section>
   )}
 
-  <!-- 5. How we work + technology stack -->
-  {(steps.length > 0 || technologies.length > 0) && (
+  <!-- 5. How we work -->
+  {steps.length > 0 && (
     <Section
       id="how-we-work"
       tone="dark"
@@ -214,33 +216,28 @@ const mottoSecond = mottoRest.join(' ');
       title="Research first, then build"
       intro="Every project follows the same steps, whether it is our own product or yours."
     >
-      {steps.length > 0 && (
-        <ol class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, i) => (
-            <Step step={step} last={i === steps.length - 1} />
-          ))}
-        </ol>
-      )}
-      {technologies.length > 0 && (
-        <div class="mt-16 border-t border-line-dark pt-12">
-          <h3 class="text-h3 text-white">Our technology stack</h3>
-          <p class="mt-2 text-body text-text-muted-dark">
-            Proven, open tools that we use in production every day.
-          </p>
-          <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-            {technologies.map((tech) => (
-              <li class="flex flex-col items-center gap-3 rounded-card border border-line-dark bg-ink-2 px-3 py-5 text-center text-text-muted-dark transition-colors hover:border-accent hover:text-white">
-                <TechLogo slug={tech.icon} />
-                <span class="text-small">{tech.name}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <ol class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((step, i) => (
+          <Step step={step} last={i === steps.length - 1} />
+        ))}
+      </ol>
     </Section>
   )}
 
-  <!-- 6. Industries -->
+  <!-- 6. How we choose technology -->
+  {techChoices.length > 0 && (
+    <Section
+      id="technology"
+      tone="white"
+      eyebrow="Our tech selection"
+      title="The right tool for each job"
+      intro="We do not start from a favourite language. We start from what your system has to do, then choose the stack that does it best. Pick the kind of system you need:"
+    >
+      <TechChooser choices={techChoices} technologies={technologies} />
+    </Section>
+  )}
+
+  <!-- 7. Industries -->
   {industries.length > 0 && (
     <Section
       id="industries"
@@ -268,7 +265,7 @@ const mottoSecond = mottoRest.join(' ');
     </Section>
   )}
 
-  <!-- 7. Clients (only when a client is live and consented) -->
+  <!-- 8. Clients (only when a client is live and consented) -->
   {clients.length > 0 && (
     <Section id="clients" tone="white" eyebrow="Clients" title="Who we work with" center>
       <ClientLogos clients={clients} />
@@ -278,7 +275,7 @@ const mottoSecond = mottoRest.join(' ');
     </Section>
   )}
 
-  <!-- 8. Latest research (only when research is live) -->
+  <!-- 9. Latest research (only when research is live) -->
   {latestResearch.length > 0 && (
     <Section id="research" eyebrow="Research" title="Latest research">
       <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -296,7 +293,7 @@ const mottoSecond = mottoRest.join(' ');
     </Section>
   )}
 
-  <!-- 9. FAQ preview -->
+  <!-- 10. FAQ preview -->
   {topFaqs.length > 0 && (
     <section class="section-y bg-surface" aria-labelledby="faq-title">
       <div class="container-site grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-14">
@@ -316,6 +313,6 @@ const mottoSecond = mottoRest.join(' ');
     </section>
   )}
 
-  <!-- 10. Call to action -->
+  <!-- 11. Call to action -->
   <CTABand />
 </BaseLayout>

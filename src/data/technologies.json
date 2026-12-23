@@ -126,5 +126,122 @@
     "category": "payments",
     "order": 16,
     "live": true
+  },
+  {
+    "id": "springboot",
+    "icon": "springboot",
+    "name": "Spring Boot",
+    "category": "backend",
+    "order": 17,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "react",
+    "icon": "react",
+    "name": "React",
+    "category": "frontend",
+    "order": 18,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "nextdotjs",
+    "icon": "nextdotjs",
+    "name": "Next.js",
+    "category": "frontend",
+    "order": 19,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "go",
+    "icon": "go",
+    "name": "Go",
+    "category": "language",
+    "order": 20,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "nodedotjs",
+    "icon": "nodedotjs",
+    "name": "Node.js",
+    "category": "backend",
+    "order": 21,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "rabbitmq",
+    "icon": "rabbitmq",
+    "name": "RabbitMQ",
+    "category": "backend",
+    "order": 22,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "flutter",
+    "icon": "flutter",
+    "name": "Flutter",
+    "category": "mobile",
+    "order": 23,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "kotlin",
+    "icon": "kotlin",
+    "name": "Kotlin",
+    "category": "mobile",
+    "order": 24,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "pandas",
+    "icon": "pandas",
+    "name": "pandas",
+    "category": "data",
+    "order": 25,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "scikitlearn",
+    "icon": "scikitlearn",
+    "name": "scikit-learn",
+    "category": "data",
+    "order": 26,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "jupyter",
+    "icon": "jupyter",
+    "name": "Jupyter",
+    "category": "data",
+    "order": 27,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "fastapi",
+    "icon": "fastapi",
+    "name": "FastAPI",
+    "category": "backend",
+    "order": 28,
+    "live": true,
+    "sample": true
+  },
+  {
+    "id": "nginx",
+    "icon": "nginx",
+    "name": "NGINX",
+    "category": "infrastructure",
+    "order": 29,
+    "live": true,
+    "sample": true
   }
 ]

@@ -34,7 +34,8 @@ export type ItemCollection =
   | 'stats'
   | 'reasons'
   | 'industries'
-  | 'technologies';
+  | 'technologies'
+  | 'tech-choices';
 
 const ALL_ITEM_COLLECTIONS: ItemCollection[] = [
   'services',
@@ -52,6 +53,7 @@ const ALL_ITEM_COLLECTIONS: ItemCollection[] = [
   'reasons',
   'industries',
   'technologies',
+  'tech-choices',
 ];
 
 export type Item<C extends ItemCollection> = CollectionEntry<C>['data'];
@@ -167,6 +169,13 @@ async function validateReferences(): Promise<void> {
       errors.push(
         `technologies.json "${data.id}" icon "${data.icon}" is not a Simple Icons slug (see https://simpleicons.org)`,
       );
+    }
+  }
+  const technologyIds = await idsOf('technologies');
+  for (const { data } of await getCollection('tech-choices')) {
+    checkIcon(data.icon, `tech-choices.json "${data.id}"`);
+    for (const ref of data.technologyIds) {
+      check(technologyIds, ref, `tech-choices.json "${data.id}" technologyIds`, 'technologies');
     }
   }
   for (const { data } of await getCollection('services')) {

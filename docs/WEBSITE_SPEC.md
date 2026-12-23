@@ -85,12 +85,13 @@ Compact and information-rich (owner decision, 2026-12-22). Every section after t
 2. **What we do:** a card for each live service (icon, name, summary, first 4 `offerings`) linking to its detail page.
 3. **Featured products:** live products where `featured: true`, split by group (`product-groups.json`: group title and its highlights), as tiles with only the picture and name, linking to that product on `/products`. A group with three or fewer products uses larger cards instead (picture, name, status badge, tagline, first three features, external link and "Learn more"), so the row is never half empty. One "Explore all products" button. The picture is the product's `heroImage` when the file exists, otherwise a drawn mockup (every current product has one), otherwise a placeholder.
 4. **Why choose us:** tiles from `reasons.json` (icon, title, description), next to a short intro and an About link.
-5. **How we work:** steps from `process.json`, then the **technology stack** from `technologies.json` (Simple Icons logos, monochrome).
-6. **Industries we serve:** tiles from `industries.json`.
-7. **Clients strip:** logos of live clients.
-8. **Latest research:** up to 3 live research items.
-9. **FAQ preview:** up to 4 live FAQs that are not product-specific, with links to `/faq` and `/contact`.
-10. **Call to action band:** "Let's build something that lasts", plus email and WhatsApp from `contacts.json` (primary entries).
+5. **How we work:** steps from `process.json`.
+6. **Our tech selection:** "the right tool for each job". Tabs from `tech-choices.json`, one per kind of system (need, typical projects); the panel shows the suggested stack (logos from `technologies.json`, first one marked "Main choice") and why. On phones or without JS all panels are shown stacked. Below: the infrastructure tools shared by every project.
+7. **Industries we serve:** tiles from `industries.json`.
+8. **Clients strip:** logos of live clients.
+9. **Latest research:** up to 3 live research items.
+10. **FAQ preview:** up to 4 live FAQs that are not product-specific, with links to `/faq` and `/contact`.
+11. **Call to action band:** "Let's build something that lasts", plus email and WhatsApp from `contacts.json` (primary entries).
 
 A **floating WhatsApp button** (primary WhatsApp contact) shows on every page.
 
@@ -399,6 +400,22 @@ lastUpdated: 2026-12-21
 ```json
 [{ "id": "postgresql", "icon": "postgresql", "name": "PostgreSQL", "category": "data", "order": 9, "live": true }]
 ```
+
+#### `tech-choices.json`: our tech selection
+```json
+[
+  {
+    "id": "business-systems",
+    "icon": "database",
+    "need": "Business systems where every record must be right",
+    "examples": ["ERP and accounting", "Inventory and distribution"],
+    "technologyIds": ["django", "springboot", "postgresql"],
+    "reasons": ["Database transactions keep stock, money and bookings consistent."],
+    "order": 1,
+    "live": true
+  }
+]
+```
 `icon` is a [Simple Icons](https://simpleicons.org) slug (the build fails on an unknown slug). `category` is one of `language | backend | frontend | data | infrastructure | payments`. List only tools actually used in production.
 
 `icon` in `services.json`, `products.json` features, `reasons.json` and `industries.json` is a [Lucide](https://lucide.dev/icons) name; the build fails on an unknown name.
@@ -429,7 +446,7 @@ xitoss-website/
 │  │  ├─ site.json  company.json  services.json  products.json  product-groups.json  process.json
 │  │  ├─ branches.json  contacts.json  social.json  licenses.json
 │  │  ├─ clients.json  research.json  faqs.json
-│  │  └─ stats.json  reasons.json  industries.json  technologies.json
+│  │  └─ stats.json  reasons.json  industries.json  technologies.json  tech-choices.json
 │  ├─ content/legal/             # privacy-policy.md, terms.md, refund-policy.md
 │  ├─ content.config.ts          # Zod schemas + collection definitions
 │  ├─ lib/data.ts                # getLive(), hasLive(), getById(), reference checks

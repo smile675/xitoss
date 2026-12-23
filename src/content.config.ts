@@ -349,7 +349,32 @@ const technologies = defineCollection({
     /** Simple Icons slug, e.g. "postgresql" (https://simpleicons.org) */
     icon: z.string().regex(/^[a-z0-9]+$/, 'icon must be a Simple Icons slug, e.g. "postgresql"'),
     name: z.string().min(1),
-    category: z.enum(['language', 'backend', 'frontend', 'data', 'infrastructure', 'payments']),
+    category: z.enum([
+      'language',
+      'backend',
+      'frontend',
+      'mobile',
+      'data',
+      'infrastructure',
+      'payments',
+    ]),
+  }),
+});
+
+const techChoices = defineCollection({
+  loader: jsonArray('tech-choices.json'),
+  schema: z.strictObject({
+    ...item,
+    /** Lucide icon for the kind of project */
+    icon,
+    /** the kind of system the client needs, e.g. "Business systems where every record must be right" */
+    need: z.string().min(1),
+    /** typical projects of this kind */
+    examples: z.array(z.string().min(1)).min(1),
+    /** recommended technologies, ids from technologies.json; the first is the main choice */
+    technologyIds: z.array(id).min(1),
+    /** why this stack fits, one sentence each */
+    reasons: z.array(z.string().min(1)).min(1),
   }),
 });
 
@@ -371,4 +396,5 @@ export const collections = {
   reasons,
   industries,
   technologies,
+  'tech-choices': techChoices,
 };
