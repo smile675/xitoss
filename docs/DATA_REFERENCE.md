@@ -261,6 +261,19 @@ Each **project**: `title` ✱ string, `summary` ✱ string, `year` ✱ number, `
 
 ---
 
+## Legal pages: `src/content/legal/*.md`
+
+Not JSON: one Markdown file per policy, and the file name is the URL (`privacy-policy.md` → `/privacy-policy`). Use `##` for sections (they make the "On this page" list) and `###` for sub-sections.
+
+| Frontmatter | Type | Notes |
+|---|---|---|
+| `title` ✱ | string | Page title and H1 |
+| `description` ✱ | string | Meta description for search results |
+| `lastUpdated` ✱ | date `YYYY-MM-DD` | Shown under the title; change it whenever the text changes |
+| `order` ✱ | integer | Order in the "Other policies" list |
+
+Write open decisions as `[TO CONFIRM: …]`. They are highlighted on the page, and the production build fails until none are left.
+
 ## Images
 
 | Folder | Used by | Size |

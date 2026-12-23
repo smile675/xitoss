@@ -290,3 +290,84 @@
     transform: none;
   }
 }
+
+/* ---------- prose: legal pages (DESIGN §4: Inter 16/1.75, H2 24, H3 19) ---------- */
+.prose {
+  max-width: var(--container-prose);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--color-text-muted);
+
+  & > :first-child {
+    margin-top: 0;
+  }
+  & p,
+  & ul,
+  & ol {
+    margin-top: 1.1em;
+  }
+  & h2 {
+    margin-top: 2.4em;
+    padding-top: 1.6em;
+    border-top: 1px solid var(--color-line);
+    font-size: 24px;
+    line-height: 1.3;
+    font-weight: 600;
+    scroll-margin-top: 6rem;
+  }
+  & h3 {
+    margin-top: 1.8em;
+    font-size: 19px;
+    line-height: 1.4;
+    font-weight: 600;
+    scroll-margin-top: 6rem;
+  }
+  & h2 + p,
+  & h3 + p,
+  & h2 + ul,
+  & h3 + ul {
+    margin-top: 0.75em;
+  }
+  & ul,
+  & ol {
+    padding-left: 1.4em;
+  }
+  & ul {
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & li {
+    margin-top: 0.45em;
+    padding-left: 0.2em;
+  }
+  & li::marker {
+    color: var(--color-accent-strong);
+  }
+  & strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+  & a {
+    color: var(--color-accent-strong);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  & a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* "[TO CONFIRM: …]" placeholders in legal drafts (src/pages/[legal].astro) */
+mark.to-confirm {
+  background: color-mix(in srgb, var(--color-highlight) 18%, transparent);
+  color: var(--color-text);
+  border-bottom: 1px dashed var(--color-highlight);
+  border-radius: 3px;
+  padding: 0 0.2em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}

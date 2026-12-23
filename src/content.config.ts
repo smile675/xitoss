@@ -6,7 +6,7 @@
  * Duplicate ids and broken references between files are checked in src/lib/data.ts.
  */
 import { defineCollection } from 'astro:content';
-import { file } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // ---------- shared field types ----------
@@ -388,7 +388,24 @@ const techChoices = defineCollection({
   }),
 });
 
+// ---------- legal pages: src/content/legal/*.md (WEBSITE_SPEC §4.10) ----------
+
+/** Privacy, terms and refund policy. The file name is the URL: privacy-policy.md -> /privacy-policy */
+const legal = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/legal' }),
+  schema: z.strictObject({
+    title: z.string().min(1),
+    /** meta description for search results */
+    description: z.string().min(1),
+    /** YYYY-MM-DD (YAML reads it as a date) */
+    lastUpdated: z.coerce.date(),
+    /** order in the "Other policies" list */
+    order: z.number().int(),
+  }),
+});
+
 export const collections = {
+  legal,
   site,
   company,
   services,
