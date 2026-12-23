@@ -23,7 +23,8 @@
 ## 2. Logo
 
 - **Official mark (decided 2026-12-21):** the circuit-line "X" in `docs/ref_images/`, supplied as 1000×1000 PNGs with transparent backgrounds: `03-blue-logo.png` (full colour), `02-dark-logo.png` (greyscale), `01-white-logo.png` (all white). No SVG version exists.
-- **Lockup:** the mark plus the word `xitoss` set as live text in Space Grotesk Bold (lowercase), in a `Logo` component. There is no separate wordmark image.
+- **Lockup:** the mark **is the X**, followed directly by `itoss` set as live text in Space Grotesk Bold (lowercase), so it reads "Xitoss" (owner decision, 2026-12-23: never "X xitoss"). In a `Logo` component. There is no separate wordmark image.
+- **Animated mark:** `LogoPulse` redraws the mark as SVG; light pulses run along the circuit lines inside the X (they stand for data moving through). Used in the CTA band; still with reduced motion.
 - Files in `public/images/brand/` (resized copies; keep the originals in `docs/ref_images/`):
   - `logo-mark.png`: full-colour mark, used **on light** backgrounds
   - `logo-mark-white.png`: white mark, used **on dark** (ink) backgrounds

@@ -1,8 +1,10 @@
 ---
 // DESIGN §7 CTA band: deep-blue background, white text, H2 plus a line, and the primary
-// email (white button) and WhatsApp (outline button) from contacts.json.
+// email (white button) and WhatsApp (outline button) from contacts.json. On the right, the
+// animated mark (LogoPulse): data pulses running through the X.
 import Button from './Button.astro';
 import Icon from './Icon.astro';
+import LogoPulse from './LogoPulse.astro';
 import { getLive } from '../lib/data';
 
 interface Props {
@@ -21,31 +23,38 @@ const whatsapp = contacts.find((c) => c.type === 'whatsapp' && c.primary);
 
 <section class="bg-bg py-16 md:py-20" aria-labelledby="cta-title">
   <div class="container-site">
-    <div class="on-accent-deep flex flex-col gap-8 rounded-band bg-accent-deep px-6 py-12 md:flex-row md:items-center md:justify-between md:px-14 md:py-14">
-      <div class="max-w-xl">
+    <div class="on-accent-deep relative grid items-center gap-10 overflow-hidden rounded-band bg-accent-deep px-6 py-12 md:grid-cols-[minmax(0,1fr)_260px] md:px-14 md:py-14 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div
+        class="absolute inset-0 bg-[radial-gradient(circle_at_85%_50%,rgb(96_179_212/0.22),transparent_55%)]"
+        aria-hidden="true"
+      ></div>
+      <div class="relative max-w-xl">
         <h2 id="cta-title" class="text-h2 text-white">
           {title}
         </h2>
         <p class="mt-3 text-body-lg text-white/85">{text}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          {email && (
+            <Button href={email.href} variant="white">
+              <Icon name="mail" size={20} />
+              {email.value}
+            </Button>
+          )}
+          {whatsapp && (
+            <Button href={whatsapp.href} variant="outline-white">
+              <Icon name="message-circle" size={20} />
+              WhatsApp
+            </Button>
+          )}
+          {!email && !whatsapp && (
+            <Button href="/contact" variant="white">
+              Contact us
+            </Button>
+          )}
+        </div>
       </div>
-      <div class="flex flex-col gap-3 sm:flex-row md:shrink-0">
-        {email && (
-          <Button href={email.href} variant="white">
-            <Icon name="mail" size={20} />
-            {email.value}
-          </Button>
-        )}
-        {whatsapp && (
-          <Button href={whatsapp.href} variant="outline-white">
-            <Icon name="message-circle" size={20} />
-            WhatsApp
-          </Button>
-        )}
-        {!email && !whatsapp && (
-          <Button href="/contact" variant="white">
-            Contact us
-          </Button>
-        )}
+      <div class="relative order-first w-40 justify-self-center md:order-none md:w-full">
+        <LogoPulse />
       </div>
     </div>
   </div>
