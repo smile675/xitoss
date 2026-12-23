@@ -14,7 +14,7 @@
 | Domain | https://www.xitoss.com |
 | Motto | **Built on Research. Driven by Data.** |
 | Services | Software Development · Data Science · Research & Development |
-| Products | Softcard (live at softcard.online) · KebunTrade · Xitoss Distributor |
+| Products | **Ready for your business** (one-time payment, lifetime licence, easy customisation): CashlePro · Xitoss Distributor · HotelFront · ShopFront · Publisher. **Platforms we run:** Softcard (live at softcard.online) · KebunTrade |
 | Language | **English only** |
 | Site type | Multi-page, static, data-driven website |
 
@@ -83,7 +83,7 @@
 Compact and information-rich (owner decision, 2026-12-22). Every section after the hero is hidden when its collection has no live items.
 1. **Hero:** eyebrow "Software · Data Science · R&D", the motto as the H1 (second sentence in the soft accent), `company.shortDescription`, buttons "Explore our products" → `/products` and "Start a project" → `/contact`, a chip for each live service, and a drawn illustration (dashboard + phone). Below it, the **stats row** from `stats.json` (only real, checkable numbers).
 2. **What we do:** a card for each live service (icon, name, summary, first 4 `offerings`) linking to its detail page.
-3. **Featured products:** live products where `featured: true`, as compact cards: picture, name, status badge, tagline, first 3 feature titles. The picture is the product's `heroImage` when the file exists, otherwise a drawn mockup (Softcard, KebunTrade, Xitoss Distributor), otherwise a placeholder.
+3. **Featured products:** live products where `featured: true`, split by group (`product-groups.json`: group title and its highlights), as tiles with only the picture and name, linking to that product on `/products`. One "Explore all products" button. The picture is the product's `heroImage` when the file exists, otherwise a drawn mockup (every current product has one), otherwise a placeholder.
 4. **Why choose us:** tiles from `reasons.json` (icon, title, description), next to a short intro and an About link.
 5. **How we work:** steps from `process.json`, then the **technology stack** from `technologies.json` (Simple Icons logos, monochrome).
 6. **Industries we serve:** tiles from `industries.json`.
@@ -106,16 +106,17 @@ A **floating WhatsApp button** (primary WhatsApp contact) shows on every page.
 - **Detail:** name, summary, long description, "What we offer" (`offerings[]`), "What you get" (`deliverables[]`), engagement model text, related products (resolved from `relatedProductIds`), and a call to action to contact.
 
 ### 4.4 Products `/products` and `/products/[id]`
-- **Overview:** a card for each live product with name, status badge, tagline, screenshot and "Learn more".
+- **Overview:** products grouped by `product-groups.json` (numbered group header with title, description and highlights). A sticky pill bar jumps to each product and highlights the one in view. Each product is a two-column block: on the left, kept in view while scrolling (sticky on desktop), the logo, name, badge, tagline, problem, audience, pricing and buttons (CTA + "Product details"); on the right, scrolling past, a large demo UI (screenshot or drawn mockup), the feature cards and the screenshots. Blocks fade in as they scroll into view (not with reduced motion or without JS). On mobile everything stacks.
 - **Detail:**
-  1. Hero: logo, name, tagline, status badge, primary CTA (`cta.label` / `cta.href`)
+  1. Hero: breadcrumb (Products / group), logo, name, tagline, status badge, group highlights, primary CTA (`cta.label` / `cta.href`), demo UI
   2. The problem it solves (`problem`)
   3. Who it's for (`audience[]`)
   4. Key features (`features[]`: icon, title, description)
   5. Screenshots gallery (`screenshots[]`)
   6. Pricing model (`pricingModel`, text only; "Pricing on request" is allowed)
   7. Product FAQs (`faqs.json` items where `productId` matches)
-  8. CTA band
+  8. Other products in the same group
+  9. CTA band
 
 ### 4.5 Clients & Work `/clients` *(auto-hidden)*
 For each live client: logo, name, industry, country, website, then its projects (title, summary, year, services used, image, link) and the testimonial (quote, author, role, photo). A client is shown only if `live: true` **and** `consentToPublish: true`.
@@ -425,7 +426,7 @@ xitoss-website/
 │     └─ licenses/
 ├─ src/
 │  ├─ data/                      # ONE JSON file per object type (section 5)
-│  │  ├─ site.json  company.json  services.json  products.json  process.json
+│  │  ├─ site.json  company.json  services.json  products.json  product-groups.json  process.json
 │  │  ├─ branches.json  contacts.json  social.json  licenses.json
 │  │  ├─ clients.json  research.json  faqs.json
 │  │  └─ stats.json  reasons.json  industries.json  technologies.json

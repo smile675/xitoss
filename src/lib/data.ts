@@ -22,6 +22,7 @@ import { isProductionBuild } from './env';
 export type ItemCollection =
   | 'services'
   | 'products'
+  | 'product-groups'
   | 'process'
   | 'branches'
   | 'contacts'
@@ -38,6 +39,7 @@ export type ItemCollection =
 const ALL_ITEM_COLLECTIONS: ItemCollection[] = [
   'services',
   'products',
+  'product-groups',
   'process',
   'branches',
   'contacts',
@@ -143,7 +145,14 @@ async function validateReferences(): Promise<void> {
     }
   };
 
+  const groupIds = await idsOf('product-groups');
+  for (const { data } of await getCollection('product-groups')) {
+    data.highlights.forEach((highlight, i) => {
+      checkIcon(highlight.icon, `product-groups.json "${data.id}" highlights[${i}]`);
+    });
+  }
   for (const { data } of await getCollection('products')) {
+    check(groupIds, data.groupId, `products.json "${data.id}" groupId`, 'product-groups');
     data.features.forEach((feature, i) => {
       checkIcon(feature.icon, `products.json "${data.id}" features[${i}]`);
     });

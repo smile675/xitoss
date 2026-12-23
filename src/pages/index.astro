@@ -10,7 +10,7 @@ import Icon from '../components/Icon.astro';
 import HeroVisual from '../components/HeroVisual.astro';
 import StatsRow from '../components/StatsRow.astro';
 import ServiceCard from '../components/ServiceCard.astro';
-import ProductTile from '../components/ProductTile.astro';
+import ProductThumb from '../components/ProductThumb.astro';
 import Step from '../components/Step.astro';
 import TechLogo from '../components/TechLogo.astro';
 import ResearchCard from '../components/ResearchCard.astro';
@@ -32,6 +32,7 @@ const [
   clients,
   research,
   faqs,
+  groups,
   organization,
 ] = await Promise.all([
   getCompany(),
@@ -45,10 +46,14 @@ const [
   getLive('clients'),
   getLive('research'),
   getLive('faqs'),
+  getLive('product-groups'),
   getOrganizationJsonLd(),
 ]);
 
 const featured = products.filter((product) => product.featured);
+const productGroups = groups
+  .map((group) => ({ group, items: featured.filter((product) => product.groupId === group.id) }))
+  .filter(({ items }) => items.length > 0);
 const latestResearch = research.slice(0, 3);
 const topFaqs = faqs.filter((faq) => faq.productId === null).slice(0, 4);
 
@@ -122,24 +127,33 @@ const mottoSecond = mottoRest.join(' ');
     </Section>
   )}
 
-  <!-- 3. Products -->
-  {featured.length > 0 && (
-    <Section id="products" eyebrow="Our products" title="Ready-to-use platforms">
-      <div class="-mt-4 mb-10 flex flex-col gap-4 md:-mt-6 md:flex-row md:items-end md:justify-between">
-        <p class="max-w-intro text-body-lg text-text-muted">
-          Products we design, build and run ourselves, ready for your business.
-        </p>
-        <TextLink href="/products" class="shrink-0">
-          All products
-        </TextLink>
-      </div>
-      <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {featured.map((product) => (
-          <li>
-            <ProductTile product={product} />
-          </li>
+  <!-- 3. Products, in their groups: graphic and name only; details live on /products -->
+  {productGroups.length > 0 && (
+    <Section id="products" eyebrow="Our products" title="Software you can use today">
+      <div class="space-y-10">
+        {productGroups.map(({ group, items }) => (
+          <div>
+            <div class="mb-5 flex flex-col gap-1 md:flex-row md:items-baseline md:gap-4">
+              <h3 class="text-h3">{group.title}</h3>
+              <p class="text-body text-text-muted">
+                {group.highlights.map((h) => h.label).join(' · ')}
+              </p>
+            </div>
+            <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+              {items.map((product) => (
+                <li>
+                  <ProductThumb product={product} />
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
+      <div class="mt-10 flex justify-center">
+        <Button href="/products" variant="secondary">
+          Explore all products →
+        </Button>
+      </div>
     </Section>
   )}
 

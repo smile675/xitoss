@@ -92,16 +92,27 @@ Run `npm run check:release`. It lists every `"sample": true` entry and every `[T
 |---|---|---|
 | `name` ✱ | string | |
 | `tagline` ✱ | string | One line |
+| `groupId` ✱ | id | From `product-groups.json` (build fails on an unknown id) |
 | `status` ✱ | `"live"` \| `"beta"` \| `"coming-soon"` | The badge. Not the same as `live` (visibility) |
 | `featured` ✱ | boolean | Shown on Home |
 | `logo` ✱ | image path \| null | Square, ≥ 256 px |
-| `heroImage` ✱ | image path \| null | Main screenshot, 1600×1000. When `null` or the file is missing, Home shows a drawn mockup (Softcard, KebunTrade, Xitoss Distributor) |
+| `heroImage` ✱ | image path \| null | Main screenshot, 1600×1000. When `null` or the file is missing, a drawn mockup is shown (every current product has one; a new product id needs one added in `ProductVisual.astro`, else a placeholder shows) |
 | `problem` ✱ | string | "The problem it solves" |
 | `audience` ✱ | string[] | "Who it's for" |
-| `features` ✱ | `{ icon, title, description }[]` | `icon` Lucide icon ✱, `title` ✱, `description` ✱; the first 3 titles show on Home |
+| `features` ✱ | `{ icon, title, description }[]` | `icon` Lucide icon ✱, `title` ✱, `description` ✱; shown on `/products` and the product page |
 | `screenshots` ✱ | `{ src, alt }[]` | `src` image path ✱, `alt` ✱ text describing the picture |
 | `pricingModel` ✱ | string | Text only; "Pricing on request" is fine |
 | `cta` ✱ | object | `label` ✱ string, `href` ✱ href, `external` ✱ boolean (opens in a new tab) |
+
+## `product-groups.json` (list): product groups
+
+Groups products on Home and `/products`, in `order`. A group with no live product is not shown.
+
+| Field | Type | Notes |
+|---|---|---|
+| `title` ✱ | string | `"Ready for your business"` |
+| `description` ✱ | string | One or two sentences under the group title on `/products` |
+| `highlights` ✱ | `{ icon, label }[]` | Short selling points: `icon` Lucide icon ✱, `label` ✱ string (`"Lifetime licence"`) |
 
 ## `process.json` (list): "How we work"
 

@@ -30,6 +30,11 @@ const company = await getCompany();
     <Font cssVariable="--font-space-grotesk" preload />
     <Font cssVariable="--font-inter" />
     <SEO {...props} />
+    <script is:inline>
+      // Scroll reveal is opt-in: without JS (or with reduced motion) content is simply shown.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        document.documentElement.classList.add('js-reveal');
+    </script>
   </head>
   <body class="flex min-h-dvh flex-col">
     <a
@@ -44,5 +49,23 @@ const company = await getCompany();
     </main>
     <Footer />
     <WhatsAppButton />
+    <script>
+      // Fade [data-reveal] elements in as they scroll into view (see global.css).
+      const targets = document.querySelectorAll('[data-reveal]');
+      if (document.documentElement.classList.contains('js-reveal') && targets.length > 0) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        targets.forEach((el) => io.observe(el));
+      }
+    </script>
   </body>
 </html>

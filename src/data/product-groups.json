@@ -1,0 +1,48 @@
+[
+  {
+    "id": "ready-to-use",
+    "title": "Ready for your business",
+    "description": "Complete applications your company can buy once and use for good. Each one comes with an easy customisation setup, so you can shape the interface to your brand and the way you work.",
+    "highlights": [
+      {
+        "icon": "badge-check",
+        "label": "One-time payment"
+      },
+      {
+        "icon": "infinity",
+        "label": "Lifetime licence"
+      },
+      {
+        "icon": "paintbrush",
+        "label": "Easy customisation"
+      },
+      {
+        "icon": "server-cog",
+        "label": "Setup and deployment by us"
+      }
+    ],
+    "order": 1,
+    "live": true
+  },
+  {
+    "id": "platforms",
+    "title": "Platforms we run",
+    "description": "Online services we build, host and operate ourselves. Sign up and use them, with no installation.",
+    "highlights": [
+      {
+        "icon": "cloud",
+        "label": "Hosted by us"
+      },
+      {
+        "icon": "refresh-cw",
+        "label": "Always up to date"
+      },
+      {
+        "icon": "user-plus",
+        "label": "Sign up online"
+      }
+    ],
+    "order": 2,
+    "live": true
+  }
+]

@@ -151,6 +151,8 @@ const products = defineCollection({
     ...item,
     name: z.string().min(1),
     tagline: z.string().min(1),
+    /** group from product-groups.json (e.g. ready-to-use licences vs platforms we run) */
+    groupId: id,
     /** a badge; separate from `live`, which controls visibility */
     status: z.enum(['live', 'beta', 'coming-soon']),
     featured: z.boolean(),
@@ -164,6 +166,17 @@ const products = defineCollection({
     screenshots: z.array(z.strictObject({ src: imagePath, alt: z.string().min(1) })),
     pricingModel: z.string().min(1),
     cta: z.strictObject({ label: z.string().min(1), href, external: z.boolean() }),
+  }),
+});
+
+const productGroups = defineCollection({
+  loader: jsonArray('product-groups.json'),
+  schema: z.strictObject({
+    ...item,
+    title: z.string().min(1),
+    description: z.string().min(1),
+    /** short selling points shown with the group, e.g. "One-time payment" */
+    highlights: z.array(z.strictObject({ icon, label: z.string().min(1) })),
   }),
 });
 
@@ -345,6 +358,7 @@ export const collections = {
   company,
   services,
   products,
+  'product-groups': productGroups,
   process: processSteps,
   branches,
   contacts,
