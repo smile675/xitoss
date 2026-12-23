@@ -97,6 +97,7 @@ const site = defineCollection({
     defaultDescription: z.string().min(1),
     defaultOgImage: imagePath,
     contactFormEndpoint: z.union([z.literal(''), url]),
+    contactFormAccessKey: z.string(),
     analyticsId: z.string(),
   }),
 });

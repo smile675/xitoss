@@ -40,7 +40,7 @@
 | Validation | **Zod schemas** in `src/content.config.ts` | A typo or missing field in a JSON file **fails the build** instead of breaking the live site. |
 | Styling | Tailwind CSS with design tokens from `DESIGN.md` | Consistent spacing/colour; tokens defined once. |
 | Icons | Lucide (SVG) | Clean stroke icons, referenced by name in JSON. |
-| Contact form | Third-party form endpoint (e.g. Web3Forms/Formspree) configured in `site.json` | No server needed. If the endpoint is empty, the form is hidden and only direct contact options show. |
+| Contact form | Third-party form endpoint (e.g. Web3Forms/Formspree) configured in `site.json` | No server needed. If the endpoint is empty, the form sends through the visitor's email app (mailto) instead. |
 | Hosting | **Cloudflare Workers (static assets), free plan**, connected to GitHub. Merging into `master` deploys production automatically; nothing is built for `development` (checked locally). | Free, CDN included, private repo OK. Full steps in `DEVELOPMENT_GUIDE.md` §12. |
 
 ---
@@ -127,7 +127,8 @@ A card for each live research item: image, topic, abstract (trimmed on cards), d
 
 ### 4.7 Contact `/contact`
 - Contact options from `contacts.json` (email, WhatsApp, phone), grouped by branch.
-- Enquiry form: name, email, company (optional), "What do you need?" (select: the live service names, plus a product enquiry option and "Other"), message, and a consent checkbox. It posts to `site.contactFormEndpoint`. Hidden if that value is empty.
+- Enquiry form: name, email, company (optional), "What do you need?" (select: the live service names, plus a product enquiry option and "Other"), message, and a consent checkbox. It posts JSON to `site.contactFormEndpoint` (or the `PUBLIC_FORM_ENDPOINT` environment variable), with `site.contactFormAccessKey` as `access_key` when set. If no endpoint is set, the form still shows: "Send by email" writes the message into an email to the primary `email` contact and opens the visitor's email app (owner decision, 2026-12-24). `/contact?topic=<service or product id>` preselects "What do you need?".
+- Below the form: "What happens next" (reply, short call, written proposal) and a link to Support.
 - Head office address from branches, and social links.
 
 ### 4.8 Support `/support`
@@ -172,6 +173,7 @@ Markdown files in `src/content/legal/`, each with frontmatter `title` and `lastU
   "defaultDescription": "Xitoss builds research-led software and data solutions for growing businesses.",
   "defaultOgImage": "/images/brand/og-default.png",
   "contactFormEndpoint": "",
+  "contactFormAccessKey": "",
   "analyticsId": ""
 }
 ```
