@@ -122,7 +122,7 @@ const company = defineCollection({
       title: z.string().min(1),
       photo: imagePath.nullable(),
       bio: z.string().min(1),
-      linkedin: url.nullable(),
+      profile: z.strictObject({ label: z.string().min(1), url }).nullable(),
     }),
   }),
 });

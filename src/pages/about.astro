@@ -8,7 +8,6 @@ import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import Img from '../components/Img.astro';
 import TextLink from '../components/TextLink.astro';
-import SocialIcon from '../components/SocialIcon.astro';
 import CTABand from '../components/CTABand.astro';
 import { getCompany, getLive } from '../lib/data';
 
@@ -173,10 +172,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </p>
         <p class="mt-5 max-w-prose text-body-lg text-text-muted">{company.proprietor.bio}</p>
         <div class="mt-8 flex flex-wrap gap-3">
-          {company.proprietor.linkedin && (
-            <Button href={company.proprietor.linkedin} external>
-              <SocialIcon platform="linkedin" size={20} />
-              Connect on LinkedIn
+          {company.proprietor.profile && (
+            <Button href={company.proprietor.profile.url} external>
+              <Icon name="id-card" size={20} />
+              {company.proprietor.profile.label}
             </Button>
           )}
           <Button href="/contact" variant="secondary">

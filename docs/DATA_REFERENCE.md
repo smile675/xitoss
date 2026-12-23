@@ -69,7 +69,7 @@ Run `npm run check:release`. It lists every `"sample": true` entry and every `[T
 | `values` ✱ | `{ title, description }[]` | Both strings |
 | `foundedYear` ✱ | number \| null | e.g. `2021` |
 | `logo` ✱ | object | `mark` (on light), `markOnDark` (white), `markMono` (grey): all image paths |
-| `proprietor` ✱ | object | `name` ✱ string, `title` ✱ string, `photo` image path \| null, `bio` ✱ string (60–100 words), `linkedin` URL \| null |
+| `proprietor` ✱ | object | `name` ✱ string, `title` ✱ string, `photo` image path \| null, `bio` ✱ string (60–100 words), `profile` `{ label, url }` \| null (the button under the bio, e.g. a Softcard profile) |
 | `sample` | boolean | |
 
 ## `services.json` (list)
