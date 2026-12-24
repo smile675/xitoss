@@ -212,7 +212,7 @@ One entry per kind of system a client may need. On wide screens each is a tab; o
 
 ## `footer-contacts.json` (list): the Contacts column in the footer
 
-Separate from `contacts.json` (which feeds the contact page, CTA band and WhatsApp button), so the footer can show a different set.
+Separate from `contacts.json` (which feeds the contact page, CTA band and WhatsApp button), so the footer can show a different set. Its `softcard` entry is also the floating Softcard button.
 
 | Field | Type | Notes |
 |---|---|---|

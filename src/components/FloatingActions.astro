@@ -1,0 +1,132 @@
+---
+// Floating action buttons, bottom right on every page (owner request): back to top, share
+// this page, WhatsApp (primary entry in contacts.json) and the Softcard profile
+// (footer-contacts.json). Square buttons in one stack. "Back to top" appears once the page
+// is scrolled; "Share" needs JavaScript (Web Share API, or copies the link).
+import Icon from './Icon.astro';
+import { getLive } from '../lib/data';
+import { contactHref } from '../lib/contact-link';
+
+const [contacts, footerContacts] = await Promise.all([
+  getLive('contacts'),
+  getLive('footer-contacts'),
+]);
+const whatsapp = contacts.find((c) => c.type === 'whatsapp' && c.primary);
+const softcard = footerContacts.find((c) => c.type === 'softcard');
+
+const btn =
+  'fab inline-flex size-11 items-center justify-center rounded-btn bg-accent-strong text-white shadow-[0_8px_20px_-8px_rgb(11_18_32/0.55)] transition-[background-color,opacity,translate] duration-200 hover:bg-accent-deep md:size-12';
+---
+
+<div
+  class="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-2 md:right-6 md:bottom-6"
+  data-fabs
+>
+  <button type="button" class:list={[btn, 'fab-hidden']} data-fab-top title="Back to top">
+    <Icon name="arrow-up" size={20} />
+    <span class="sr-only">Back to top</span>
+  </button>
+
+  <button type="button" class={btn} data-fab-share title="Share this page" hidden>
+    <Icon name="share-2" size={20} />
+    <span class="sr-only" data-fab-share-label>
+      Share this page
+    </span>
+  </button>
+
+  {whatsapp && (
+    <a href={whatsapp.href} target="_blank" rel="noopener" class={btn} title="Chat on WhatsApp">
+      <Icon name="message-circle" size={20} />
+      <span class="sr-only">Chat with us on WhatsApp (opens in new tab)</span>
+    </a>
+  )}
+
+  {softcard && (
+    <a
+      href={contactHref(softcard.type, softcard.value)}
+      target="_blank"
+      rel="noopener"
+      class={btn}
+      title="Our Softcard profile"
+    >
+      <img
+        src="/images/products/softcard-icon.png"
+        alt=""
+        width="22"
+        height="22"
+        class="size-[22px]"
+      />
+      <span class="sr-only">Our Softcard profile (opens in new tab)</span>
+    </a>
+  )}
+
+  <p
+    class="pointer-events-none absolute right-full bottom-0 mr-3 rounded-btn bg-ink px-3 py-2 text-small whitespace-nowrap text-white opacity-0 transition-opacity"
+    role="status"
+    data-fab-toast
+  ></p>
+</div>
+
+<style>
+  .fab-hidden {
+    opacity: 0;
+    translate: 0 8px;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fab {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-fabs]');
+  if (root) {
+    const top = root.querySelector<HTMLButtonElement>('[data-fab-top]')!;
+    const share = root.querySelector<HTMLButtonElement>('[data-fab-share]')!;
+    const toast = root.querySelector<HTMLElement>('[data-fab-toast]')!;
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // back to top: shown after one screen of scrolling
+    const update = () => {
+      const show = scrollY > innerHeight * 0.8;
+      top.classList.toggle('fab-hidden', !show);
+      top.tabIndex = show ? 0 : -1;
+      top.setAttribute('aria-hidden', String(!show));
+    };
+    update();
+    addEventListener('scroll', update, { passive: true });
+    top.addEventListener('click', () => {
+      scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+      document.querySelector<HTMLElement>('#main')?.focus({ preventScroll: true });
+    });
+
+    // share: the system share sheet where there is one, otherwise copy the link
+    let timer: number | undefined;
+    const say = (text: string) => {
+      toast.textContent = text;
+      toast.style.opacity = '1';
+      clearTimeout(timer);
+      timer = window.setTimeout(() => (toast.style.opacity = '0'), 2200);
+    };
+    share.hidden = false;
+    share.addEventListener('click', async () => {
+      const data = { title: document.title, url: location.href };
+      if (navigator.share) {
+        try {
+          await navigator.share(data);
+        } catch {
+          /* closed by the user */
+        }
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(data.url);
+        say('Link copied');
+      } catch {
+        say(data.url);
+      }
+    });
+  }
+</script>

@@ -93,7 +93,7 @@ Compact and information-rich (owner decision, 2026-12-22). Every section after t
 10. **FAQ preview:** up to 4 live FAQs that are not product-specific, with links to `/faq` and `/contact`.
 11. **Call to action band:** "Let's build something that lasts", plus email and WhatsApp from `contacts.json` (primary entries).
 
-A **floating WhatsApp button** (primary WhatsApp contact) shows on every page.
+**Floating action buttons** show on every page: back to top, share this page, WhatsApp (the primary WhatsApp contact) and the Softcard profile (the `softcard` entry in `footer-contacts.json`).
 
 ### 4.2 About `/about`
 1. Intro: `company.story` (2–3 paragraphs).

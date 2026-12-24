@@ -141,7 +141,7 @@ Pages alternate **dark**, **white** and **tint** sections to create rhythm (fina
 | **Stats row** | Up to 4 cells divided by 1 px lines; value in Space Grotesk 32 px bold, label small below. On dark in the hero. |
 | **Reason tile / industry tile** | Reasons: grid of cells divided by 1 px lines, 24 px icon, 18 px title, 15 px text. Industries: bordered card, 44 px icon square on `--color-frame`, title and short text. |
 | **Technology logo** | Simple Icons logo, 28 px, monochrome (`--color-text-muted-dark`, white on hover), name below, in a dark bordered tile. No brand colours. |
-| **Floating WhatsApp button** | 56 px circle, bottom-right (16 px, 24 px from md), `--color-accent-strong`, message icon, screen-reader label; z-index below the mobile menu. |
+| **Floating action buttons** | A vertical stack bottom-right (16 px, 24 px from md): Back to top (appears after one screen of scrolling), Share (system share sheet, or copies the link), WhatsApp, Softcard profile. Square 44 px (48 px from md), radius `--radius-btn`, `--color-accent-strong`, 8 px gap, screen-reader labels; z-index below the mobile menu. |
 
 ---
 
