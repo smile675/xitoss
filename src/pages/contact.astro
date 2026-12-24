@@ -1,0 +1,228 @@
+---
+// Contact (WEBSITE_SPEC §4.7): direct contact options grouped by branch, the enquiry
+// form (posts to site.contactFormEndpoint, else sends through the visitor's email app),
+// the head office address and social links.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import TextLink from '../components/TextLink.astro';
+import { getLive, getSite } from '../lib/data';
+
+const [site, branches, contacts, services, products, social] = await Promise.all([
+  getSite(),
+  getLive('branches'),
+  getLive('contacts'),
+  getLive('services'),
+  getLive('products'),
+  getLive('social'),
+]);
+
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || site.contactFormEndpoint;
+// With no form service the form sends through the visitor's email app instead.
+const mailTo =
+  contacts.find((c) => c.type === 'email' && c.primary)?.value ??
+  contacts.find((c) => c.type === 'email')?.value ??
+  '';
+const showForm = endpoint !== '' || mailTo !== '';
+
+const contactIcon = {
+  email: 'mail',
+  'support-email': 'life-buoy',
+  phone: 'phone',
+  whatsapp: 'message-circle',
+} as const;
+const contactHint = {
+  email: 'Projects, quotes and general questions',
+  'support-email': 'Help with a product you already use',
+  phone: 'Call us during office hours',
+  whatsapp: 'Chat with us on WhatsApp',
+} as const;
+
+const isPlaceholder = (v: string) => v.trim() === '' || v.includes('[TO CONFIRM');
+const addressLines = (b: (typeof branches)[number]) =>
+  [
+    b.address.line1,
+    b.address.line2 ?? '',
+    [b.address.city, b.address.district, b.address.postalCode]
+      .filter((v) => v && !isPlaceholder(v))
+      .join(', '),
+    b.address.country,
+  ].filter((v) => v && !isPlaceholder(v));
+
+const groups = branches
+  .map((branch) => ({ branch, items: contacts.filter((c) => c.branchId === branch.id) }))
+  .filter((g) => g.items.length > 0);
+const primary = contacts.filter((c) => c.primary);
+const isExternal = (href: string) => href.startsWith('http');
+---
+
+<BaseLayout
+  title="Contact"
+  description="Contact Xitoss about a software, data or research project, or about one of our products."
+>
+  <PageHeader
+    eyebrow="Contact"
+    title="Let's talk about your project"
+    intro="Tell us what you need. Send a message, email us or chat on WhatsApp, whichever is easiest for you."
+  >
+    {primary.length > 0 && (
+      <ul class="mt-8 flex flex-wrap gap-3">
+        {primary.map((c) => (
+          <li>
+            <a
+              href={c.href}
+              {...(isExternal(c.href) ? { target: '_blank', rel: 'noopener' } : {})}
+              class="inline-flex items-center gap-2.5 rounded-pill border border-line-dark bg-white/[0.04] px-4 py-2.5 font-semibold text-white transition-colors hover:border-accent-soft"
+            >
+              <Icon name={contactIcon[c.type]} size={20} class="text-accent-soft" />
+              {c.value}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </PageHeader>
+
+  <Section tone="tint">
+    <div
+      class:list={[
+        'grid gap-8',
+        showForm && 'lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10',
+      ]}
+    >
+      {showForm && (
+        <ContactForm
+          endpoint={endpoint}
+          mailTo={mailTo}
+          accessKey={site.contactFormAccessKey}
+          services={services}
+          products={products}
+        />
+      )}
+
+      <div class:list={['space-y-6', !showForm && 'grid gap-6 space-y-0 md:grid-cols-2']}>
+        {groups.map(({ branch, items }) => (
+          <section
+            class="rounded-feature border border-line bg-surface p-6 md:p-7"
+            aria-labelledby={`branch-${branch.id}`}
+          >
+            <p class="text-eyebrow text-accent-strong">{branch.type}</p>
+            <h2 id={`branch-${branch.id}`} class="mt-1.5 text-h3">
+              Reach us directly
+            </h2>
+            <ul class="mt-5 divide-y divide-line">
+              {items.map((c) => (
+                <li>
+                  <a
+                    href={c.href}
+                    {...(isExternal(c.href) ? { target: '_blank', rel: 'noopener' } : {})}
+                    class="group flex items-center gap-4 py-3.5"
+                  >
+                    <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-btn bg-accent-pale/40 text-accent-strong transition-colors group-hover:bg-accent-strong group-hover:text-white">
+                      <Icon name={contactIcon[c.type]} size={20} />
+                    </span>
+                    <span class="min-w-0">
+                      <span class="block text-small text-text-muted">{c.label}</span>
+                      <span class="block font-semibold break-words text-text group-hover:text-accent-strong">
+                        {c.value}
+                      </span>
+                      <span class="block text-small text-text-muted">{contactHint[c.type]}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+        {branches.map((b) => (
+          <section class="rounded-feature border border-line bg-surface p-6 md:p-7">
+            <p class="text-eyebrow text-accent-strong">Office address</p>
+            <h2 class="mt-1.5 text-h3">{b.name}</h2>
+            <address class="mt-4 flex gap-3 text-body text-text not-italic">
+              <Icon name="map-pin" size={20} class="mt-0.5 shrink-0 text-accent-strong" />
+              <span>
+                {addressLines(b).map((line) => (
+                  <span class="block">{line}</span>
+                ))}
+              </span>
+            </address>
+            {b.mapUrl && (
+              <TextLink href={b.mapUrl} external class="mt-5">
+                Open in Google Maps
+              </TextLink>
+            )}
+          </section>
+        ))}
+
+        {social.length > 0 && (
+          <section class="rounded-feature border border-line bg-surface p-6 md:p-7">
+            <h2 class="text-h3">Follow us</h2>
+            <ul class="mt-4 flex flex-wrap gap-3">
+              {social.map((s) => (
+                <li>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={s.platform}
+                    class="inline-flex size-11 items-center justify-center rounded-btn border border-line text-text-muted transition-colors hover:border-accent-strong hover:text-accent-strong"
+                  >
+                    <SocialIcon platform={s.platform} size={24} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    </div>
+  </Section>
+
+  <!-- what happens next -->
+  <Section tone="white" eyebrow="What happens next" title="From your message to a proposal">
+    <ol class="grid gap-5 md:grid-cols-3">
+      {[
+        {
+          icon: 'mail',
+          title: 'We read your message',
+          text: 'We look at what you need and reply by email, or on WhatsApp if you prefer.',
+        },
+        {
+          icon: 'messages-square',
+          title: 'A short call',
+          text: 'We talk through the problem, the people who will use the system and your timeline.',
+        },
+        {
+          icon: 'file-text',
+          title: 'A written proposal',
+          text: 'You get the scope, the price and the plan in writing. Nothing starts until you agree.',
+        },
+      ].map((step, i) => (
+        <li class="relative rounded-card border border-line bg-surface p-6" data-reveal>
+          <span
+            class="absolute top-6 right-6 font-display text-[28px] leading-none font-semibold text-accent-pale"
+            aria-hidden="true"
+          >
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <span class="inline-flex size-11 items-center justify-center rounded-btn bg-accent-pale/40 text-accent-strong">
+            <Icon name={step.icon} size={24} />
+          </span>
+          <h3 class="mt-4 font-display text-[19px] font-semibold text-text">{step.title}</h3>
+          <p class="mt-2 text-body text-text-muted">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-8 text-body text-text-muted">
+      Already a customer and need help?{' '}
+      <a href="/support" class="font-semibold text-accent-strong hover:underline">
+        Go to Support
+      </a>
+      .
+    </p>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,209 @@
+---
+// Product detail (WEBSITE_SPEC §4.4): hero, demo UI, problem, audience, features,
+// screenshots, pricing, product FAQs, contact band. One page per live product.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/Badge.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import Img from '../../components/Img.astro';
+import ProductVisual from '../../components/ProductVisual.astro';
+import Section from '../../components/Section.astro';
+import TextLink from '../../components/TextLink.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+import CTABand from '../../components/CTABand.astro';
+import { getById, getCompany, getLive, type Item } from '../../lib/data';
+import { absoluteUrl } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const products = await getLive('products');
+  return products.map((product) => ({ params: { id: product.id }, props: { product } }));
+}
+
+interface Props {
+  product: Item<'products'>;
+}
+
+const { product } = Astro.props;
+const [company, group, faqs, products, pageUrl, logoUrl] = await Promise.all([
+  getCompany(),
+  getById('product-groups', product.groupId),
+  getLive('faqs'),
+  getLive('products'),
+  absoluteUrl(`/products/${product.id}`),
+  product.logo ? absoluteUrl(product.logo) : Promise.resolve(null),
+]);
+const productFaqs = faqs.filter((faq) => faq.productId === product.id);
+const others = products.filter((p) => p.groupId === product.groupId && p.id !== product.id);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: product.name,
+  description: product.tagline,
+  applicationCategory: 'BusinessApplication',
+  url: pageUrl,
+  ...(logoUrl ? { image: logoUrl } : {}),
+  publisher: { '@type': 'Organization', name: company.name },
+};
+---
+
+<BaseLayout title={product.name} description={product.tagline} jsonLd={[jsonLd]}>
+  <!-- hero -->
+  <section class="bg-ink pt-12 pb-16 md:pt-16 md:pb-20">
+    <div class="container-site grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+      <div>
+        <nav aria-label="Breadcrumb" class="text-small text-text-muted-dark">
+          <a href="/products" class="hover:text-white">
+            Products
+          </a>
+          {group && <span aria-hidden="true"> / </span>}
+          {group && (
+            <a href={`/products#group-${group.id}`} class="hover:text-white">
+              {group.title}
+            </a>
+          )}
+        </nav>
+        <div class="mt-6 flex items-center gap-4">
+          <Img
+            src={product.logo}
+            alt=""
+            width={64}
+            height={64}
+            eager
+            class="size-16 shrink-0 rounded-card"
+          />
+          <div>
+            <h1 class="text-h2 text-white">{product.name}</h1>
+            <Badge status={product.status} class="mt-1.5" />
+          </div>
+        </div>
+        <p class="mt-6 text-body-lg text-text-on-dark">{product.tagline}</p>
+        {group && (
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {group.highlights.map((h) => (
+              <li class="inline-flex items-center gap-2 rounded-pill border border-line-dark px-3 py-1.5 text-small font-semibold text-text-on-dark">
+                <Icon name={h.icon} size={20} class="text-accent-soft" />
+                {h.label}
+              </li>
+            ))}
+          </ul>
+        )}
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href={product.cta.href} external={product.cta.external} variant="white">
+            {product.cta.label}
+          </Button>
+          <Button href="#features" variant="outline-white">
+            See features
+          </Button>
+        </div>
+      </div>
+      <ProductVisual product={product} eager class="aspect-[3/2] w-full bg-surface" />
+    </div>
+  </section>
+
+  <!-- problem + audience -->
+  <Section tone="white" eyebrow="Why it exists" title="The problem it solves">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
+      <p class="text-body-lg text-text-muted">{product.problem}</p>
+      {product.audience.length > 0 && (
+        <div class="rounded-card border border-line bg-bg p-6">
+          <h3 class="text-h3">Made for</h3>
+          <ul class="mt-4 space-y-2.5">
+            {product.audience.map((a) => (
+              <li class="flex gap-2.5 text-body text-text">
+                <Icon name="circle-check" size={20} class="mt-0.5 text-accent-strong" />
+                {a}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </Section>
+
+  <!-- features -->
+  <Section id="features" eyebrow="Features" title={`What ${product.name} does`}>
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {product.features.map((f) => (
+        <li class="rounded-card border border-line bg-surface p-6" data-reveal>
+          <span class="inline-flex size-11 items-center justify-center rounded-btn bg-accent-pale/40 text-accent-strong">
+            <Icon name={f.icon} size={24} />
+          </span>
+          <h3 class="mt-4 font-display text-[19px] font-semibold text-text">{f.title}</h3>
+          <p class="mt-2 text-body text-text-muted">{f.description}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <!-- screenshots -->
+  {product.screenshots.length > 0 && (
+    <Section tone="white" eyebrow="Screens" title="A look inside">
+      <ul class="grid gap-5 md:grid-cols-3">
+        {product.screenshots.map((s) => (
+          <li data-reveal>
+            <a
+              href={s.src}
+              target="_blank"
+              rel="noopener"
+              class="block transition-opacity hover:opacity-90"
+            >
+              <Img src={s.src} alt={s.alt} width={1600} height={1000} framed />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+
+  <!-- pricing -->
+  <Section eyebrow="Pricing" title="How you pay">
+    <div class="flex flex-col gap-6 rounded-feature border border-line bg-surface p-6 md:flex-row md:items-center md:justify-between md:p-8">
+      <div class="max-w-prose">
+        <p class="text-body-lg text-text">{product.pricingModel ?? group?.pricingNote}</p>
+        {!product.pricingModel && (
+          <a
+            href="/terms"
+            class="mt-2 inline-block text-small font-semibold text-accent-strong hover:underline"
+          >
+            How the licence works <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
+      <Button href={product.cta.href} external={product.cta.external} class="shrink-0">
+        {product.cta.label}
+      </Button>
+    </div>
+  </Section>
+
+  {productFaqs.length > 0 && (
+    <Section tone="white" eyebrow="FAQ" title={`Questions about ${product.name}`}>
+      <div class="max-w-prose">
+        <FAQAccordion faqs={productFaqs} />
+      </div>
+    </Section>
+  )}
+
+  {others.length > 0 && (
+    <Section eyebrow="More products" title={group?.title ?? 'More products'}>
+      <ul class="flex flex-wrap gap-3">
+        {others.map((p) => (
+          <li>
+            <a
+              href={`/products/${p.id}`}
+              class="inline-flex items-center gap-3 rounded-pill border border-line bg-surface py-2 pr-5 pl-2 font-semibold text-text hover:border-accent"
+            >
+              <Img src={p.logo} alt="" width={32} height={32} class="size-8 rounded-full" />
+              {p.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <TextLink href="/products" class="mt-6">
+        All products
+      </TextLink>
+    </Section>
+  )}
+
+  <CTABand title={`Interested in ${product.name}?`} text={group?.ctaText} />
+</BaseLayout>

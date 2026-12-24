@@ -1,0 +1,39 @@
+---
+// Stats from stats.json (only real, checkable numbers). Renders nothing if none are live.
+import type { Item } from '../lib/data';
+
+interface Props {
+  stats: Item<'stats'>[];
+  onDark?: boolean;
+}
+
+const { stats, onDark = false } = Astro.props;
+const year = new Date().getFullYear();
+const display = (stat: Item<'stats'>) =>
+  stat.countFrom !== undefined ? `${Math.max(year - stat.countFrom, 1)}+` : stat.value;
+---
+
+{stats.length > 0 && (
+  <dl
+    class:list={[
+      'grid grid-cols-2 gap-px overflow-hidden rounded-card border sm:grid-cols-4',
+      onDark ? 'border-line-dark bg-line-dark' : 'border-line bg-line',
+    ]}
+  >
+    {stats.map((stat) => (
+      <div class:list={['flex flex-col-reverse px-5 py-5', onDark ? 'bg-ink-2' : 'bg-surface']}>
+        <dt class:list={['mt-1 text-small', onDark ? 'text-text-muted-dark' : 'text-text-muted']}>
+          {stat.label}
+        </dt>
+        <dd
+          class:list={[
+            'font-display text-[32px] leading-none font-bold',
+            onDark ? 'text-white' : 'text-text',
+          ]}
+        >
+          {display(stat)}
+        </dd>
+      </div>
+    ))}
+  </dl>
+)}

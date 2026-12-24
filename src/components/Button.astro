@@ -1,0 +1,46 @@
+---
+// DESIGN §7 buttons. Always a link here (every button on this site navigates).
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'white' | 'outline-white';
+  /** colour context for the secondary variant */
+  onDark?: boolean;
+  external?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  onDark = false,
+  external = false,
+  class: className,
+} = Astro.props;
+
+const variants = {
+  primary: 'bg-accent-strong text-white hover:bg-accent-deep',
+  white: 'bg-white text-ink hover:bg-bg',
+  'outline-white': 'border border-white/60 text-white hover:border-white hover:bg-white/10',
+  secondary: onDark
+    ? 'border border-line-dark text-white hover:border-text-muted-dark'
+    : 'border border-line text-text hover:border-text-muted',
+};
+---
+
+<a
+  href={href}
+  class:list={[
+    'inline-flex min-h-11 items-center justify-center gap-2 rounded-btn px-[26px] py-[11px] text-[16px] leading-[1.4] font-semibold transition-colors',
+    variants[variant],
+    className,
+  ]}
+  {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+>
+  <slot />
+  {external && (
+    <>
+      <span aria-hidden="true">↗</span>
+      <span class="sr-only">(opens in new tab)</span>
+    </>
+  )}
+</a>

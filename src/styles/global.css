@@ -1,0 +1,379 @@
+/*
+ * Global styles and design tokens. Source of truth: docs/DESIGN.md.
+ * Tailwind turns every --color-*, --radius-*, --font-* and --breakpoint-* token below into
+ * utilities (bg-ink, text-accent-strong, rounded-card, font-display, md:…).
+ * Use only these tokens: no hard-coded off-palette colours or random spacing.
+ */
+@import 'tailwindcss';
+
+@theme {
+  /* §3 Colour: reset Tailwind's palette so only brand colours exist */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+
+  --color-ink: #0b1220; /* dark sections, primary text on light */
+  --color-ink-2: #121b2e; /* cards on dark */
+  --color-line-dark: #24304a; /* borders on dark */
+
+  --color-accent: #1e85a6; /* logo blue: icons ≥ 24 px, focus ring, step borders. Not small text */
+  --color-accent-strong: #156a87; /* primary button fill (white text), links on light */
+  --color-accent-deep: #00465b; /* button hover, CTA band */
+  --color-accent-soft: #60b3d4; /* accent text and links on dark */
+  --color-accent-pale: #91cbe4; /* decorative only, on dark */
+  --color-highlight: #f59e0b; /* rare secondary highlight, max one per section */
+
+  --color-bg: #f6f7f9; /* light page background */
+  --color-surface: #ffffff; /* cards on light */
+  --color-line: #e2e6ee; /* borders on light */
+  --color-frame: #eef2f6; /* screenshot frame background (§8) */
+  --color-text: #0b1220; /* headings on light */
+  --color-text-muted: #4a5568; /* body copy on light */
+  --color-text-on-dark: #e6eaf2; /* body text on dark */
+  --color-text-muted-dark: #b4bed0; /* secondary text on dark */
+
+  /* status badges (§3) */
+  --color-status-live-bg: #d1fae5;
+  --color-status-live-text: #065f46;
+  --color-status-beta-bg: #dbeafe;
+  --color-status-beta-text: #1e3a8a;
+  --color-status-soon-bg: #fef3c7;
+  --color-status-soon-text: #92400e;
+
+  /* §4 Typography (families come from the Astro fonts API in astro.config.mjs) */
+  --font-*: initial;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  /* §5 Layout */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem; /* 640 */
+  --breakpoint-md: 48rem; /* 768 */
+  --breakpoint-lg: 64rem; /* 1024 */
+  --breakpoint-xl: 80rem; /* 1280 */
+
+  --radius-*: initial;
+  --radius-btn: 8px;
+  --radius-frame: 12px;
+  --radius-card: 14px;
+  --radius-feature: 16px;
+  --radius-band: 20px;
+  --radius-pill: 9999px;
+
+  --container-site: 1200px;
+  --container-prose: 68ch;
+  --container-intro: 640px;
+
+  /* §9 Motion */
+  --default-transition-duration: 150ms;
+}
+
+/* ---------- §4 type scale (mobile first, desktop from md) ---------- */
+
+@utility text-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  @media (width >= theme(--breakpoint-md)) {
+    font-size: 64px;
+    line-height: 1.05;
+  }
+}
+
+@utility text-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  @media (width >= theme(--breakpoint-md)) {
+    font-size: 44px;
+    line-height: 1.1;
+  }
+}
+
+@utility text-h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.3;
+  @media (width >= theme(--breakpoint-md)) {
+    font-size: 24px;
+    line-height: 1.25;
+  }
+}
+
+@utility text-eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  @media (width >= theme(--breakpoint-md)) {
+    font-size: 14px;
+  }
+}
+
+@utility text-body-lg {
+  font-size: 17px;
+  line-height: 1.6;
+  @media (width >= theme(--breakpoint-md)) {
+    font-size: 19px;
+  }
+}
+
+@utility text-body {
+  font-size: 16px;
+  line-height: 1.6;
+  @media (width >= theme(--breakpoint-md)) {
+    line-height: 1.65;
+  }
+}
+
+@utility text-small {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* ---------- §5 layout helpers ---------- */
+
+/* centred page container: max 1200 px, 24 px side padding (16 px under 480 px) */
+@utility container-site {
+  width: 100%;
+  max-width: calc(var(--container-site) + 48px);
+  margin-inline: auto;
+  padding-inline: 16px;
+  @media (width >= 30rem) {
+    padding-inline: 24px;
+  }
+}
+
+/* section padding: 56 px mobile, 80 px desktop (compact, owner decision 2026-12-22) */
+@utility section-y {
+  padding-block: 56px;
+  @media (width >= theme(--breakpoint-md)) {
+    padding-block: 80px;
+  }
+}
+
+/* card grid that adapts without breakpoints */
+@utility grid-cards {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+
+/* ---------- base ---------- */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-muted);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-text);
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* §10: visible focus ring on every interactive element */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* inside the CTA band the accent is too close to the background (DESIGN §10) */
+  .on-accent-deep :focus-visible {
+    outline-color: var(--color-white);
+  }
+
+  ::selection {
+    background-color: var(--color-accent-pale);
+    color: var(--color-ink);
+  }
+
+  /* §9: respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Scroll reveal (only when html.js-reveal is set: JS on, motion allowed) */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity 0.6s ease,
+    translate 0.6s ease;
+}
+.js-reveal [data-reveal].is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Section tones (DESIGN §5): a soft blue wash for alternate light sections, and the
+   dot grid + glow used by the hero on dark sections. */
+.bg-tint {
+  background-color: #f1f7fa;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgb(145 203 228 / 0.28), transparent 38%),
+    radial-gradient(circle at 100% 100%, rgb(96 179 212 / 0.16), transparent 42%);
+}
+.bg-dark-deco {
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(circle at 85% 0%, rgb(30 133 166 / 0.22), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgb(30 133 166 / 0.12), transparent 40%),
+    radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size:
+    auto,
+    auto,
+    18px 18px;
+}
+/* a short accent line before section eyebrows */
+.eyebrow-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.eyebrow-line::before {
+  content: '';
+  width: 1.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+/* cards that lift a little on hover */
+.card-lift {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.card-lift:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent);
+  box-shadow: 0 14px 32px -18px rgb(11 18 32 / 0.28);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-lift:hover {
+    transform: none;
+  }
+}
+
+/* ---------- prose: legal pages (DESIGN §4: Inter 16/1.75, H2 24, H3 19) ---------- */
+.prose {
+  max-width: var(--container-prose);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--color-text-muted);
+
+  & > :first-child {
+    margin-top: 0;
+  }
+  & p,
+  & ul,
+  & ol {
+    margin-top: 1.1em;
+  }
+  & h2 {
+    margin-top: 2.4em;
+    padding-top: 1.6em;
+    border-top: 1px solid var(--color-line);
+    font-size: 24px;
+    line-height: 1.3;
+    font-weight: 600;
+    scroll-margin-top: 6rem;
+  }
+  & h3 {
+    margin-top: 1.8em;
+    font-size: 19px;
+    line-height: 1.4;
+    font-weight: 600;
+    scroll-margin-top: 6rem;
+  }
+  & h2 + p,
+  & h3 + p,
+  & h2 + ul,
+  & h3 + ul {
+    margin-top: 0.75em;
+  }
+  & ul,
+  & ol {
+    padding-left: 1.4em;
+  }
+  & ul {
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & li {
+    margin-top: 0.45em;
+    padding-left: 0.2em;
+  }
+  & li::marker {
+    color: var(--color-accent-strong);
+  }
+  & strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+  & a {
+    color: var(--color-accent-strong);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  & a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* "[TO CONFIRM: …]" placeholders in legal drafts (src/pages/[legal].astro) */
+mark.to-confirm {
+  background: color-mix(in srgb, var(--color-highlight) 18%, transparent);
+  color: var(--color-text);
+  border-bottom: 1px dashed var(--color-highlight);
+  border-radius: 3px;
+  padding: 0 0.2em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* decorative animations off screen (src/lib/play-when-visible.ts) */
+.anim-paused,
+.anim-paused * {
+  animation-play-state: paused !important;
+}

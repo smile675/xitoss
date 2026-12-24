@@ -1,0 +1,67 @@
+---
+// An image from public/images/ that never breaks (DESIGN §8): if the path is null or the
+// file is missing, a neutral placeholder box with a label is shown instead.
+// Width and height are required, to avoid layout shift.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {
+  src: string | null | undefined;
+  alt: string;
+  width: number;
+  height: number;
+  /** shown in the placeholder; defaults to the alt text */
+  label?: string;
+  /** above the fold: load eagerly */
+  eager?: boolean;
+  /** the page's main image (its LCP): load eagerly with high fetch priority */
+  priority?: boolean;
+  /** show in the screenshot frame (radius 12, frame background, border) */
+  framed?: boolean;
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  label,
+  eager = false,
+  priority = false,
+  framed = false,
+  class: className,
+} = Astro.props;
+const exists = Boolean(src) && existsSync(join(process.cwd(), 'public', src!));
+---
+
+<div
+  class:list={[
+    'overflow-hidden',
+    framed && 'rounded-frame border border-line bg-frame',
+    !framed && !exists && 'rounded-card',
+    className,
+  ]}
+  style={`aspect-ratio: ${width} / ${height}`}
+>
+  {exists ? (
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={eager || priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
+      decoding="async"
+      class="size-full object-cover"
+    />
+  ) : (
+    <div
+      class="flex size-full items-center justify-center border border-dashed border-line bg-frame p-4 text-center text-small text-text-muted"
+      role={alt ? 'img' : undefined}
+      aria-label={alt || undefined}
+    >
+      <span aria-hidden="true">{label ?? alt ?? 'Image'}</span>
+    </div>
+  )}
+</div>

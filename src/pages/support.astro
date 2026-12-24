@@ -1,0 +1,262 @@
+---
+// Support (WEBSITE_SPEC §4.8): how to get help. Support channels from contacts.json,
+// what to include in a request, help per product (products.json `support`), the top 5
+// support/general FAQs. This URL is the "Customer support URL" for Google and others.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import Icon from '../components/Icon.astro';
+import Img from '../components/Img.astro';
+import TextLink from '../components/TextLink.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import { getLive } from '../lib/data';
+
+const [contacts, products, groups, faqs] = await Promise.all([
+  getLive('contacts'),
+  getLive('products'),
+  getLive('product-groups'),
+  getLive('faqs'),
+]);
+
+const contactIcon = {
+  email: 'mail',
+  'support-email': 'life-buoy',
+  phone: 'phone',
+  whatsapp: 'message-circle',
+} as const;
+const bestFor = {
+  'support-email': 'Problems with a product, accounts, licences and bugs',
+  whatsapp: 'Quick questions and screenshots from your phone',
+  phone: 'Urgent problems that stop your work',
+  email: 'Anything else, including new projects and quotes',
+} as const;
+const rank = { 'support-email': 0, whatsapp: 1, phone: 2, email: 3 } as const;
+const channels = [...contacts].sort((a, b) => rank[a.type] - rank[b.type]);
+const supportEmail =
+  contacts.find((c) => c.type === 'support-email') ?? contacts.find((c) => c.type === 'email');
+const isExternal = (href: string) => href.startsWith('http');
+
+// Help per product, by group. Products with the same help text share one card.
+const helpGroups = groups
+  .map((group) => {
+    const clusters = new Map<
+      string,
+      { items: typeof products; note: string; link: (typeof products)[number]['support']['link'] }
+    >();
+    for (const p of products.filter((x) => x.groupId === group.id)) {
+      const key = JSON.stringify(p.support);
+      const c = clusters.get(key) ?? { items: [], note: p.support.note, link: p.support.link };
+      c.items.push(p);
+      clusters.set(key, c);
+    }
+    return { group, clusters: [...clusters.values()] };
+  })
+  .filter((g) => g.clusters.length > 0);
+
+const topFaqs = [
+  ...faqs.filter((f) => f.productId === null && f.category === 'support'),
+  ...faqs.filter((f) => f.productId === null && f.category === 'general'),
+].slice(0, 5);
+
+const checklist = [
+  { icon: 'package', text: 'Which product you use, and your company or account name' },
+  { icon: 'list-checks', text: 'What you were doing, step by step' },
+  { icon: 'bug', text: 'What you expected, and what happened instead' },
+  { icon: 'image', text: 'A screenshot or a short screen recording, if you can' },
+];
+---
+
+<BaseLayout
+  title="Support"
+  description="How to get help with Xitoss products: support email, WhatsApp, help for each product and answers to common questions."
+>
+  <PageHeader
+    eyebrow="Support"
+    title="How to get help"
+    intro="Already using one of our products? Contact us in the way that suits you, and tell us what is going on."
+  >
+    {channels.length > 0 && (
+      <div class="mt-8 flex flex-wrap gap-3">
+        {channels.slice(0, 2).map((c) => (
+          <a
+            href={c.href}
+            {...(isExternal(c.href) ? { target: '_blank', rel: 'noopener' } : {})}
+            class="inline-flex items-center gap-2.5 rounded-pill border border-line-dark bg-white/[0.04] px-4 py-2.5 font-semibold text-white transition-colors hover:border-accent-soft"
+          >
+            <Icon name={contactIcon[c.type]} size={20} class="text-accent-soft" />
+            {c.value}
+          </a>
+        ))}
+      </div>
+    )}
+  </PageHeader>
+
+  <!-- 1. Channels -->
+  {channels.length > 0 && (
+    <Section tone="white" eyebrow="Support channels" title="Choose how to reach us">
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {channels.map((c) => (
+          <li data-reveal>
+            <a
+              href={c.href}
+              {...(isExternal(c.href) ? { target: '_blank', rel: 'noopener' } : {})}
+              class="group card-lift flex h-full flex-col rounded-card border border-line bg-surface p-6"
+            >
+              <span class="inline-flex size-12 items-center justify-center rounded-btn bg-accent-pale/40 text-accent-strong transition-colors group-hover:bg-accent-strong group-hover:text-white">
+                <Icon name={contactIcon[c.type]} size={24} />
+              </span>
+              <h3 class="mt-4 font-display text-[19px] font-semibold text-text">{c.label}</h3>
+              <p class="mt-1 font-semibold break-words text-accent-strong">{c.value}</p>
+              <p class="mt-3 flex-1 text-small text-text-muted">
+                <span class="font-semibold text-text">Best for: </span>
+                {bestFor[c.type]}
+              </p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+
+  <!-- 2. What to include -->
+  <Section tone="tint">
+    <div class="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+      <div>
+        <p class="text-eyebrow eyebrow-line text-accent-strong">Before you write</p>
+        <h2 class="mt-3 text-h2">Help us fix it faster</h2>
+        <p class="mt-4 text-body-lg text-text-muted">
+          A clear request saves a round of questions. Include these four things and we can usually
+          start straight away.
+        </p>
+      </div>
+      <ol class="grid gap-4 sm:grid-cols-2">
+        {checklist.map((item, i) => (
+          <li class="flex gap-4 rounded-card border border-line bg-surface p-5" data-reveal>
+            <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-btn bg-accent-strong text-white">
+              <Icon name={item.icon} size={20} />
+            </span>
+            <span class="text-body text-text">
+              <span class="sr-only">{i + 1}. </span>
+              {item.text}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Section>
+
+  <!-- 3. Help per product -->
+  {products.length > 0 && (
+    <Section
+      tone="white"
+      eyebrow="Help by product"
+      title="Where to get help for each product"
+      intro="Platforms we run have their own sites; for products you have licensed, contact us directly."
+    >
+      <div class="space-y-10">
+        {helpGroups.map(({ group, clusters }) => (
+          <div>
+            <h3 class="text-eyebrow text-text-muted">{group.title}</h3>
+            <ul class="mt-4 grid gap-4 md:grid-cols-2">
+              {clusters.map(({ items, note, link }) => {
+                const single = items.length === 1 ? items[0] : null;
+                const subject = `Support: ${single ? single.name : group.title}`;
+                return (
+                  <li
+                    class:list={[
+                      'flex gap-5 rounded-card border border-line bg-surface p-5 md:p-6',
+                      !single && 'md:col-span-2',
+                    ]}
+                  >
+                    {single && (
+                      <Img
+                        src={single.logo}
+                        alt=""
+                        width={56}
+                        height={56}
+                        class="size-14 shrink-0 rounded-card"
+                      />
+                    )}
+                    <div class="min-w-0 flex-1">
+                      {single ? (
+                        <h4
+                          id={`help-${single.id}`}
+                          class="scroll-mt-24 font-display text-[19px] font-semibold text-text"
+                        >
+                          <a href={`/products/${single.id}`} class="hover:text-accent-strong">
+                            {single.name}
+                          </a>
+                        </h4>
+                      ) : (
+                        <ul class="flex flex-wrap gap-2" aria-label="Products">
+                          {items.map((p) => (
+                            <li id={`help-${p.id}`} class="scroll-mt-24">
+                              <a
+                                href={`/products/${p.id}`}
+                                class="inline-flex items-center gap-2 rounded-pill border border-line py-1 pr-3.5 pl-1 font-semibold text-text transition-colors hover:border-accent-strong hover:text-accent-strong"
+                              >
+                                <Img
+                                  src={p.logo}
+                                  alt=""
+                                  width={28}
+                                  height={28}
+                                  class="size-7 rounded-pill"
+                                />
+                                {p.name}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      <p class:list={['text-body text-text-muted', single ? 'mt-1.5' : 'mt-4']}>
+                        {note}
+                      </p>
+                      <div class="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+                        {link && (
+                          <TextLink href={link.href} external>
+                            {link.label}
+                          </TextLink>
+                        )}
+                        {supportEmail && (
+                          <TextLink
+                            href={
+                              supportEmail.href.startsWith('mailto:')
+                                ? `${supportEmail.href}?subject=${encodeURIComponent(subject)}`
+                                : supportEmail.href
+                            }
+                          >
+                            Email support
+                          </TextLink>
+                        )}
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </Section>
+  )}
+
+  <!-- 4. Top questions -->
+  {topFaqs.length > 0 && (
+    <Section>
+      <div class="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-14">
+        <div>
+          <p class="text-eyebrow eyebrow-line text-accent-strong">FAQ</p>
+          <h2 class="mt-3 text-h2">Quick answers</h2>
+          <p class="mt-4 text-body-lg text-text-muted">
+            The questions we are asked most. More on the FAQ page.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-x-6">
+            <TextLink href="/faq">All questions</TextLink>
+            <TextLink href="/contact">Contact us</TextLink>
+          </div>
+        </div>
+        <FAQAccordion faqs={topFaqs} />
+      </div>
+    </Section>
+  )}
+</BaseLayout>

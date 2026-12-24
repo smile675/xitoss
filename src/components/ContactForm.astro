@@ -1,0 +1,309 @@
+---
+// Enquiry form (WEBSITE_SPEC §4.7, DESIGN §7): visible labels, 48 px inputs, inline
+// errors, success and failure states, required consent. It posts JSON to the form
+// service (Web3Forms or Formspree). With no endpoint it writes the message into an email
+// to `mailTo` and opens the visitor's email app, so the form always works.
+import Icon from './Icon.astro';
+import type { Item } from '../lib/data';
+
+interface Props {
+  endpoint: string;
+  accessKey: string;
+  /** address for the email fallback when there is no endpoint */
+  mailTo: string;
+  services: Item<'services'>[];
+  products: Item<'products'>[];
+}
+
+const { endpoint, accessKey, mailTo, services, products } = Astro.props;
+const byEmail = endpoint === '';
+
+const field =
+  'block h-12 w-full rounded-btn border border-line bg-surface px-4 text-body text-text placeholder:text-text-muted/70 transition-colors hover:border-accent/60 focus:border-accent-strong aria-invalid:border-status-soon-text';
+const label = 'mb-2 block text-small font-semibold text-text';
+const error = 'mt-1.5 hidden text-small font-semibold text-status-soon-text';
+---
+
+<form
+  class="rounded-feature border border-line bg-surface p-6 shadow-[0_20px_50px_-30px_rgba(0,70,91,0.35)] md:p-8"
+  novalidate
+  data-contact-form
+  data-endpoint={endpoint}
+  data-mail-to={mailTo}
+>
+  <h2 class="text-h3">Send us a message</h2>
+  <p class="mt-1.5 text-body text-text-muted">
+    Fields marked <span aria-hidden="true">*</span>
+    <span class="sr-only">required</span> are required.
+  </p>
+
+  {accessKey && <input type="hidden" name="access_key" value={accessKey} />}
+  <input type="hidden" name="subject" value="New enquiry from xitoss.com" />
+  <input type="hidden" name="from_name" value="xitoss.com contact form" />
+  <!-- spam trap: people never see or fill it -->
+  <div class="hidden" aria-hidden="true">
+    <label>
+      Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+    </label>
+    <input type="checkbox" name="botcheck" tabindex="-1" class="hidden" />
+  </div>
+
+  <div class="mt-6 grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="cf-name" class={label}>
+        Your name <span aria-hidden="true">*</span>
+      </label>
+      <input
+        id="cf-name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        required
+        maxlength="100"
+        class={field}
+        aria-describedby="cf-name-error"
+      />
+      <p id="cf-name-error" class={error} data-error>
+        Please enter your name.
+      </p>
+    </div>
+    <div>
+      <label for="cf-email" class={label}>
+        Email <span aria-hidden="true">*</span>
+      </label>
+      <input
+        id="cf-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        maxlength="200"
+        class={field}
+        aria-describedby="cf-email-error"
+      />
+      <p id="cf-email-error" class={error} data-error>
+        Please enter a valid email address.
+      </p>
+    </div>
+    <div>
+      <label for="cf-company" class={label}>
+        Company <span class="font-normal text-text-muted">(optional)</span>
+      </label>
+      <input
+        id="cf-company"
+        name="company"
+        type="text"
+        autocomplete="organization"
+        maxlength="150"
+        class={field}
+      />
+    </div>
+    <div>
+      <label for="cf-topic" class={label}>
+        What do you need? <span aria-hidden="true">*</span>
+      </label>
+      <select
+        id="cf-topic"
+        name="topic"
+        required
+        class:list={[
+          field,
+          'appearance-none bg-[length:20px] bg-[right_14px_center] bg-no-repeat pr-11',
+        ]}
+        style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23156A87' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E&quot;)"
+        aria-describedby="cf-topic-error"
+      >
+        <option value="">Choose one</option>
+        {services.length > 0 && (
+          <optgroup label="Services">
+            {services.map((s) => (
+              <option value={s.name} data-key={s.id}>
+                {s.name}
+              </option>
+            ))}
+          </optgroup>
+        )}
+        {products.length > 0 && (
+          <optgroup label="Product enquiry">
+            {products.map((p) => (
+              <option value={`Product: ${p.name}`} data-key={p.id}>
+                {p.name}
+              </option>
+            ))}
+          </optgroup>
+        )}
+        <option value="Other" data-key="other">
+          Something else
+        </option>
+      </select>
+      <p id="cf-topic-error" class={error} data-error>
+        Please choose what you need.
+      </p>
+    </div>
+    <div class="sm:col-span-2">
+      <label for="cf-message" class={label}>
+        Message <span aria-hidden="true">*</span>
+      </label>
+      <textarea
+        id="cf-message"
+        name="message"
+        required
+        minlength="10"
+        maxlength="5000"
+        rows="6"
+        class:list={[field, 'h-auto min-h-40 py-3 leading-relaxed']}
+        placeholder="What are you trying to build or solve? Any deadline or budget in mind?"
+        aria-describedby="cf-message-error"
+      ></textarea>
+      <p id="cf-message-error" class={error} data-error>
+        Please write a short message (at least 10 characters).
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-5">
+    <label class="flex cursor-pointer gap-3 text-body text-text">
+      <input
+        type="checkbox"
+        name="consent"
+        value="yes"
+        required
+        class="mt-1 size-5 shrink-0 cursor-pointer accent-accent-strong"
+        aria-describedby="cf-consent-error"
+      />
+      <span>
+        I agree that Xitoss may use these details to reply to my enquiry, as described in the{' '}
+        <a href="/privacy-policy" class="font-semibold text-accent-strong hover:underline">
+          privacy policy
+        </a>
+        .
+      </span>
+    </label>
+    <p id="cf-consent-error" class={error} data-error>
+      Please tick the box so we can reply.
+    </p>
+  </div>
+
+  <div class="mt-7 flex flex-wrap items-center gap-4">
+    <button
+      type="submit"
+      class="inline-flex h-12 items-center gap-2 rounded-btn bg-accent-strong px-6 font-semibold text-white transition-colors hover:bg-accent-deep disabled:cursor-wait disabled:opacity-70"
+      data-submit
+    >
+      <Icon name="send" size={20} />
+      <span data-submit-label>{byEmail ? 'Send by email' : 'Send message'}</span>
+    </button>
+    <p class="text-small text-text-muted">
+      {byEmail
+        ? `Opens your email app with the message ready to send to ${mailTo}.`
+        : 'We only use your details to reply.'}
+    </p>
+  </div>
+
+  <div role="status" aria-live="polite" class="mt-5 empty:hidden" data-status></div>
+</form>
+
+<script>
+  const forms = document.querySelectorAll<HTMLFormElement>('[data-contact-form]');
+  for (const form of forms) {
+    const endpoint = form.dataset.endpoint ?? '';
+    const mailTo = form.dataset.mailTo ?? '';
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
+    const controls = [
+      ...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+        'input[required], select[required], textarea[required]',
+      ),
+    ];
+
+    // Preselect "What do you need?" from ?topic=<service or product id>
+    const key = new URLSearchParams(location.search).get('topic');
+    if (key) {
+      const option = form.querySelector<HTMLOptionElement>(`option[data-key="${CSS.escape(key)}"]`);
+      if (option) option.selected = true;
+    }
+
+    const errorOf = (el: Element) =>
+      document.getElementById(el.getAttribute('aria-describedby') ?? '');
+    const validate = (el: (typeof controls)[number]) => {
+      const ok = el.checkValidity() && (el.type !== 'text' || el.value.trim() !== '');
+      if (ok) el.removeAttribute('aria-invalid');
+      else el.setAttribute('aria-invalid', 'true');
+      errorOf(el)?.classList.toggle('hidden', ok);
+      return ok;
+    };
+    for (const el of controls) {
+      el.addEventListener('blur', () => el.hasAttribute('aria-invalid') && validate(el));
+      el.addEventListener('input', () => el.hasAttribute('aria-invalid') && validate(el));
+      el.addEventListener('change', () => el.hasAttribute('aria-invalid') && validate(el));
+    }
+
+    const show = (kind: 'ok' | 'fail' | 'info', text?: string) => {
+      const styles = {
+        ok: 'border-status-live-text/25 bg-status-live-bg text-status-live-text',
+        fail: 'border-status-soon-text/30 bg-status-soon-bg text-status-soon-text',
+        info: 'border-accent/30 bg-accent-pale/30 text-accent-deep',
+      };
+      status.innerHTML = '';
+      const box = document.createElement('p');
+      box.className = `rounded-btn border px-4 py-3 text-body font-semibold ${styles[kind]}`;
+      box.textContent = text ?? '';
+      status.append(box);
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.innerHTML = '';
+      const invalid = controls.filter((el) => !validate(el));
+      if (invalid.length > 0) {
+        invalid[0].focus();
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form));
+      if (data._gotcha || data.botcheck) return; // a bot filled the trap
+
+      if (!endpoint) {
+        // No form service: hand the message to the visitor's email app.
+        const text = (v: FormDataEntryValue | undefined) => String(v ?? '').trim();
+        const body = [
+          `Name: ${text(data.name)}`,
+          `Email: ${text(data.email)}`,
+          ...(text(data.company) ? [`Company: ${text(data.company)}`] : []),
+          `Topic: ${text(data.topic)}`,
+          '',
+          text(data.message),
+        ].join('\n');
+        const subject = `Enquiry: ${text(data.topic)} (${text(data.name)})`;
+        location.href = `mailto:${mailTo}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        show(
+          'info',
+          `Your email app should now open with the message ready. Press send there to reach us. Nothing opened? Email us at ${mailTo}.`,
+        );
+        return;
+      }
+      submit.disabled = true;
+      submitLabel.textContent = 'Sending…';
+      try {
+        delete data._gotcha;
+        delete data.botcheck;
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        form.reset();
+        show('ok', 'Thank you, your message has been sent. We will reply by email.');
+      } catch {
+        show(
+          'fail',
+          'Sorry, your message could not be sent. Please try again, or email us directly.',
+        );
+      } finally {
+        submit.disabled = false;
+        submitLabel.textContent = 'Send message';
+      }
+    });
+  }
+</script>

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "we-visit",
+    "icon": "handshake",
+    "title": "We get to know you first",
+    "description": "We visit, talk with your staff and learn your business before we suggest a system.",
+    "order": 1,
+    "live": true
+  },
+  {
+    "id": "your-records",
+    "icon": "file-text",
+    "title": "Built from your own records",
+    "description": "Your sheets, ledgers and invoices shape the software, so it fits what you already do.",
+    "order": 2,
+    "live": true
+  },
+  {
+    "id": "market-checked",
+    "icon": "search",
+    "title": "Checked against the market",
+    "description": "We look at what similar businesses and competitors use, and learn from it.",
+    "order": 3,
+    "live": true
+  },
+  {
+    "id": "we-run-software",
+    "icon": "rocket",
+    "title": "We run software ourselves",
+    "description": "Softcard and KebunTrade are ours. We know what it takes to keep a system running every day.",
+    "order": 4,
+    "live": true
+  },
+  {
+    "id": "ready-or-custom",
+    "icon": "package-check",
+    "title": "Ready-made or made for you",
+    "description": "If one of our products fits, you can start with it. If not, we build what you need.",
+    "order": 5,
+    "live": true
+  },
+  {
+    "id": "people-you-know",
+    "icon": "messages-square",
+    "title": "People you know by name",
+    "description": "You talk to the same small team from the first visit to support after launch.",
+    "order": 6,
+    "live": true
+  }
+]

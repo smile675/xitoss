@@ -1,0 +1,482 @@
+[
+  {
+    "id": "cashelpro",
+    "name": "CashelPro",
+    "groupId": "ready-to-use",
+    "tagline": "Mobile POS for small retail vendors, with basic accounting built in.",
+    "status": "live",
+    "featured": true,
+    "logo": "/images/products/cashelpro-logo.svg",
+    "heroImage": "/images/products/cashelpro-hero.webp",
+    "problem": "Small shops and vendors often sell from a notebook and count cash at night. CashelPro turns a phone into a point of sale: record every sale in seconds, keep stock up to date and see the day's cash, expenses and profit without separate accounting software.",
+    "audience": [
+      "Small shops and retail vendors",
+      "Market stalls and kiosks",
+      "Owners who sell and do the books themselves"
+    ],
+    "features": [
+      {
+        "icon": "smartphone",
+        "title": "POS on your phone",
+        "description": "Sell from an Android phone: scan or pick products, take payment and share a receipt."
+      },
+      {
+        "icon": "package",
+        "title": "Stock tracking",
+        "description": "Stock goes down with every sale, with alerts when an item runs low."
+      },
+      {
+        "icon": "book-open-text",
+        "title": "Basic accounting",
+        "description": "Cash book, expenses and supplier dues, recorded as you go."
+      },
+      {
+        "icon": "chart-column",
+        "title": "Daily reports",
+        "description": "Sales, profit and best sellers for any day, week or month."
+      },
+      {
+        "icon": "users",
+        "title": "Customers and credit",
+        "description": "Keep customer details and track what is owed."
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "/images/products/cashelpro-01.webp",
+        "alt": "Selling on the phone: product grid, cart and total"
+      },
+      {
+        "src": "/images/products/cashelpro-02.webp",
+        "alt": "Daily report with sales, profit, expenses and best sellers"
+      },
+      {
+        "src": "/images/products/cashelpro-03.webp",
+        "alt": "Cash book with money in and money out"
+      }
+    ],
+    "pricingModel": null,
+    "cta": {
+      "label": "Request a demo",
+      "href": "/contact",
+      "external": false
+    },
+    "live": true,
+    "order": 1,
+    "support": {
+      "note": "Licence holders get help by email or WhatsApp. Tell us your company name and what you were doing when the problem happened.",
+      "link": null
+    }
+  },
+  {
+    "id": "xitoss-distributor",
+    "name": "Xitoss Distributor",
+    "tagline": "Promote your products on a public website and run sales operations from a staff panel.",
+    "status": "live",
+    "featured": true,
+    "logo": "/images/products/xitoss-distributor-logo.svg",
+    "heroImage": "/images/products/xitoss-distributor-hero.webp",
+    "problem": "Small and medium distributors that supply the retail market often run products, orders, customers and staff on separate spreadsheets and phone calls. Xitoss Distributor gives them a public product website that buyers can browse and request from, and a staff panel where the whole sales operation runs in one place.",
+    "audience": ["Small and medium distributors supplying the retail market"],
+    "features": [
+      {
+        "icon": "package",
+        "title": "Product showcase",
+        "description": "Show your products and company profile, and receive product requests from potential buyers."
+      },
+      {
+        "icon": "receipt-text",
+        "title": "Orders and sales documents",
+        "description": "Manage orders and create sales documents."
+      },
+      {
+        "icon": "users",
+        "title": "Customer relationships",
+        "description": "Keep customer details and history in one place."
+      },
+      {
+        "icon": "chart-column",
+        "title": "Real-time reports",
+        "description": "Detailed reporting on product and sales performance."
+      },
+      {
+        "icon": "list-checks",
+        "title": "Team tasks",
+        "description": "Oversee internal activities and track employee tasks."
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "/images/products/xitoss-distributor-01.webp",
+        "alt": "Public product website with category filter and product grid"
+      },
+      {
+        "src": "/images/products/xitoss-distributor-02.webp",
+        "alt": "Staff panel dashboard with sales, orders, returns and charts"
+      },
+      {
+        "src": "/images/products/xitoss-distributor-03.webp",
+        "alt": "Sales operations: orders by status and delivery tracking"
+      }
+    ],
+    "pricingModel": null,
+    "cta": {
+      "label": "Request a demo",
+      "href": "/contact",
+      "external": false
+    },
+    "order": 2,
+    "live": true,
+    "groupId": "ready-to-use",
+    "support": {
+      "note": "Licence holders get help by email or WhatsApp. Tell us your company name and what you were doing when the problem happened.",
+      "link": null
+    }
+  },
+  {
+    "id": "hotelfront",
+    "name": "HotelFront",
+    "groupId": "ready-to-use",
+    "tagline": "Hotel booking system for online and front-desk bookings, with accounting.",
+    "status": "live",
+    "featured": true,
+    "logo": "/images/products/hotelfront-logo.svg",
+    "heroImage": "/images/products/hotelfront-hero.webp",
+    "problem": "Hotels and guest houses take bookings from their website, by phone and at the desk, and keep them in different places. HotelFront puts every booking on one room calendar, takes online bookings through your own booking page, and keeps invoices, payments and accounts together.",
+    "audience": ["Hotels and resorts", "Guest houses and homestays", "Serviced apartments"],
+    "features": [
+      {
+        "icon": "calendar-days",
+        "title": "Room calendar",
+        "description": "See every room and booking on one calendar, and avoid double bookings."
+      },
+      {
+        "icon": "globe",
+        "title": "Online booking page",
+        "description": "Guests check availability and book on your own branded page."
+      },
+      {
+        "icon": "concierge-bell",
+        "title": "Front-desk bookings",
+        "description": "Record walk-in and phone bookings, check-ins and check-outs."
+      },
+      {
+        "icon": "receipt-text",
+        "title": "Invoices and payments",
+        "description": "Bills, deposits and payments for every stay."
+      },
+      {
+        "icon": "calculator",
+        "title": "Accounting",
+        "description": "Income, expenses and daily reports for the whole property."
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "/images/products/hotelfront-01.webp",
+        "alt": "Hotel booking page with dates, guests and available rooms"
+      },
+      {
+        "src": "/images/products/hotelfront-02.webp",
+        "alt": "Front-desk room calendar showing bookings by source"
+      },
+      {
+        "src": "/images/products/hotelfront-03.webp",
+        "alt": "Guest invoice with revenue and payment summaries"
+      }
+    ],
+    "pricingModel": null,
+    "cta": {
+      "label": "Request a demo",
+      "href": "/contact",
+      "external": false
+    },
+    "live": true,
+    "order": 3,
+    "support": {
+      "note": "Licence holders get help by email or WhatsApp. Tell us your company name and what you were doing when the problem happened.",
+      "link": null
+    }
+  },
+  {
+    "id": "shopfront",
+    "name": "ShopFront",
+    "groupId": "ready-to-use",
+    "tagline": "Online store for shops and brands, with a POS for the outlet.",
+    "status": "live",
+    "featured": true,
+    "logo": "/images/products/shopfront-logo.svg",
+    "heroImage": "/images/products/shopfront-hero.webp",
+    "problem": "Shops and growing brands need to sell online and in the outlet without keeping two sets of stock and sales. ShopFront gives them a branded online store and a point of sale for the outlet that share the same products, stock and customers.",
+    "audience": [
+      "Shops with one or more outlets",
+      "Established and growing brands",
+      "Retailers starting to sell online"
+    ],
+    "features": [
+      {
+        "icon": "store",
+        "title": "Branded online store",
+        "description": "Your own B2C store with your brand, products and categories."
+      },
+      {
+        "icon": "monitor-smartphone",
+        "title": "Outlet POS",
+        "description": "Sell in the shop with the same products, prices and stock."
+      },
+      {
+        "icon": "boxes",
+        "title": "Shared stock",
+        "description": "Online and in-store sales update one stock count."
+      },
+      {
+        "icon": "truck",
+        "title": "Orders and delivery",
+        "description": "Manage online orders from payment to delivery."
+      },
+      {
+        "icon": "tag",
+        "title": "Promotions",
+        "description": "Discounts, coupons and featured products."
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "/images/products/shopfront-01.webp",
+        "alt": "Online store home page with collection banner and best sellers"
+      },
+      {
+        "src": "/images/products/shopfront-02.webp",
+        "alt": "Product page with sizes, price and add to cart"
+      },
+      {
+        "src": "/images/products/shopfront-03.webp",
+        "alt": "Outlet POS with product grid, loyalty customer and payment"
+      }
+    ],
+    "pricingModel": null,
+    "cta": {
+      "label": "Request a demo",
+      "href": "/contact",
+      "external": false
+    },
+    "live": true,
+    "order": 4,
+    "support": {
+      "note": "Licence holders get help by email or WhatsApp. Tell us your company name and what you were doing when the problem happened.",
+      "link": null
+    }
+  },
+  {
+    "id": "publisher",
+    "name": "Publisher",
+    "groupId": "ready-to-use",
+    "tagline": "Publishing platform for news, blogs, books and magazines.",
+    "status": "live",
+    "featured": true,
+    "logo": "/images/products/publisher-logo.svg",
+    "heroImage": "/images/products/publisher-hero.webp",
+    "problem": "Publishers need a fast, attractive site that brings readers back, plus a simple way for their team to write, edit and publish. Publisher handles articles, books and magazines in one place, with an editorial workflow and tools to grow a loyal readership.",
+    "audience": [
+      "News portals and online magazines",
+      "Book and magazine publishers",
+      "Blogs and content teams"
+    ],
+    "features": [
+      {
+        "icon": "newspaper",
+        "title": "Articles and categories",
+        "description": "Publish news and blog posts with categories, tags and featured stories."
+      },
+      {
+        "icon": "book-open",
+        "title": "Books and magazines",
+        "description": "Showcase books and issues, with previews and details."
+      },
+      {
+        "icon": "pen-line",
+        "title": "Editorial workflow",
+        "description": "Writers, editors and publishers, each with their own role."
+      },
+      {
+        "icon": "heart",
+        "title": "Loyal readers",
+        "description": "Reader accounts, newsletters and saved articles bring readers back."
+      },
+      {
+        "icon": "search",
+        "title": "Built for search",
+        "description": "Fast pages and clean SEO so stories get found."
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "/images/products/publisher-01.webp",
+        "alt": "News home page with lead story, latest stories and most read"
+      },
+      {
+        "src": "/images/products/publisher-02.webp",
+        "alt": "Long-read article page with bookshop and magazine panels"
+      },
+      {
+        "src": "/images/products/publisher-03.webp",
+        "alt": "Editorial dashboard with readers, article statuses and queue"
+      }
+    ],
+    "pricingModel": null,
+    "cta": {
+      "label": "Request a demo",
+      "href": "/contact",
+      "external": false
+    },
+    "live": true,
+    "order": 5,
+    "support": {
+      "note": "Licence holders get help by email or WhatsApp. Tell us your company name and what you were doing when the problem happened.",
+      "link": null
+    }
+  },
+  {
+    "id": "softcard",
+    "name": "Softcard",
+    "tagline": "Professional profiles and contact cards behind a printable QR code.",
+    "status": "live",
+    "featured": true,
+    "logo": "/images/products/softcard-logo.png",
+    "heroImage": "/images/products/softcard-hero.webp",
+    "problem": "Printed visiting cards go out of date, and a phone number on paper still has to be typed in by hand. Softcard puts a QR code on the card, flyer or email signature instead. A scan opens a professional profile with a Save contact button, and the owner can change the details at any time without reprinting.",
+    "audience": [
+      "Professionals and employees who use visiting cards",
+      "Freelancers and consultants",
+      "Small business owners"
+    ],
+    "features": [
+      {
+        "icon": "qr-code",
+        "title": "Free static QR codes",
+        "description": "Make a QR code for a contact card, link, Wi-Fi network, event and more, built entirely in the browser. No account needed and nothing is stored."
+      },
+      {
+        "icon": "id-card",
+        "title": "Dynamic profiles",
+        "description": "A profile page behind a permanent QR code. Edit the details at any time and the printed code keeps working."
+      },
+      {
+        "icon": "contact",
+        "title": "Save contact in one tap",
+        "description": "Visitors save the owner's details straight to their phone's contacts, always generated from the current profile."
+      },
+      {
+        "icon": "chart-column",
+        "title": "Views and saves",
+        "description": "See how often a profile is viewed and saved, with daily charts on Premium."
+      },
+      {
+        "icon": "palette",
+        "title": "Designs and themes",
+        "description": "Premium profiles get extra page designs, colour themes, custom QR designs and visiting card designs."
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "/images/products/softcard-01.webp",
+        "alt": "Profile in the dark Terminal theme with contact actions"
+      },
+      {
+        "src": "/images/products/softcard-02.webp",
+        "alt": "Profile in a light theme for a doctor"
+      },
+      {
+        "src": "/images/products/softcard-03.webp",
+        "alt": "Sharing a profile by QR code, with view statistics"
+      }
+    ],
+    "pricingModel": "Free Basic plan with up to 3 profiles. Premium is a paid subscription with more profiles, full portfolio sections, designs and statistics. Current prices are on softcard.online.",
+    "cta": {
+      "label": "Visit softcard.online",
+      "href": "https://softcard.online",
+      "external": true
+    },
+    "order": 6,
+    "live": true,
+    "groupId": "platforms",
+    "support": {
+      "note": "Sign in at softcard.online to manage your profile and plan. For account or billing questions, email support with the address you signed up with.",
+      "link": {
+        "label": "Open softcard.online",
+        "href": "https://softcard.online"
+      }
+    }
+  },
+  {
+    "id": "kebuntrade",
+    "name": "KebunTrade",
+    "tagline": "A B2B marketplace for agricultural and poultry trade in Malaysia.",
+    "status": "live",
+    "featured": true,
+    "logo": "/images/products/kebuntrade-logo.png",
+    "heroImage": "/images/products/kebuntrade-hero.webp",
+    "problem": "Farms and small producers find buyers mostly through personal contacts, and traders spend time calling around for supply and prices. KebunTrade gives suppliers a public profile and product listings, lets traders send enquiries and receive quotations, and publishes aggregated data on supply, demand and prices.",
+    "audience": [
+      "Suppliers: farms, cooperatives and small processors",
+      "Traders: wholesalers, retailers, restaurants, hotels and exporters"
+    ],
+    "features": [
+      {
+        "icon": "store",
+        "title": "Public marketplace",
+        "description": "Browse, search and filter products and suppliers without an account."
+      },
+      {
+        "icon": "sprout",
+        "title": "Supplier profiles",
+        "description": "Company details, farms, production capacity, certifications and a gallery in one place."
+      },
+      {
+        "icon": "messages-square",
+        "title": "Enquiries and quotations",
+        "description": "Traders send enquiries; suppliers reply with quotations that have a validity date."
+      },
+      {
+        "icon": "file-text",
+        "title": "PDF documents",
+        "description": "Every quotation and document can be downloaded as a PDF with a verification link."
+      },
+      {
+        "icon": "chart-no-axes-combined",
+        "title": "Market data",
+        "description": "Aggregated insights on supply, demand, prices and regions."
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "/images/products/kebuntrade-01.webp",
+        "alt": "Marketplace listings of poultry and produce with filters"
+      },
+      {
+        "src": "/images/products/kebuntrade-02.webp",
+        "alt": "Listing page for live broiler chicken with supplier details"
+      },
+      {
+        "src": "/images/products/kebuntrade-03.webp",
+        "alt": "Supplier dashboard with enquiries and guide price chart"
+      }
+    ],
+    "pricingModel": "Free for suppliers and traders to join and list products. Paid supporter slots give businesses extra visibility on the marketplace.",
+    "cta": {
+      "label": "Visit kebuntrade.com",
+      "href": "https://kebuntrade.com",
+      "external": true
+    },
+    "order": 7,
+    "live": true,
+    "groupId": "platforms",
+    "support": {
+      "note": "Suppliers and traders manage listings and enquiries in their KebunTrade account. For account or listing problems, email support with your business name.",
+      "link": {
+        "label": "Open kebuntrade.com",
+        "href": "https://kebuntrade.com"
+      }
+    }
+  }
+]

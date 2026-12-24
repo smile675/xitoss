@@ -1,0 +1,10 @@
+{
+  "siteUrl": "https://www.xitoss.com",
+  "defaultTitle": "Xitoss — Software, Data Science & R&D",
+  "titleTemplate": "%s | Xitoss",
+  "defaultDescription": "Xitoss builds research-led software and data solutions for growing businesses.",
+  "defaultOgImage": "/images/brand/og-default.png",
+  "contactFormEndpoint": "",
+  "contactFormAccessKey": "",
+  "analyticsId": ""
+}

@@ -1,0 +1,144 @@
+---
+// DESIGN §7 header: ink background, logo left, links right, "Contact us" button.
+// Under 768 px a menu button opens a full-screen panel: focus is trapped inside it,
+// Esc or the close button closes it, and focus returns to the menu button.
+import { Menu, X } from '@lucide/astro';
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import { getNavigation, isCurrent } from '../lib/nav';
+
+const nav = await getNavigation();
+const path = Astro.url.pathname;
+---
+
+<header class="bg-ink">
+  <div class="container-site flex h-[76px] items-center justify-between gap-6">
+    <Logo onDark />
+
+    <nav aria-label="Main" class="hidden md:block">
+      <ul class="flex items-center gap-7">
+        {nav.main.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              aria-current={isCurrent(link.href, path) ? 'page' : undefined}
+              class="inline-flex min-h-11 items-center text-[15px] font-medium text-text-muted-dark transition-colors hover:text-white aria-[current=page]:text-white"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <Button href={nav.contact.href} class="ml-1">
+            {nav.contact.label}
+          </Button>
+        </li>
+      </ul>
+    </nav>
+
+    <button
+      type="button"
+      class="-mr-2 inline-flex size-11 items-center justify-center rounded-btn text-white md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-open
+    >
+      <Menu size={26} stroke-width={1.8} aria-hidden="true" />
+      <span class="sr-only">Open menu</span>
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="fixed inset-0 z-50 overflow-y-auto bg-ink md:hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu"
+    hidden
+    data-menu-panel
+  >
+    <div class="container-site flex h-[76px] items-center justify-between">
+      <Logo onDark />
+      <button
+        type="button"
+        class="-mr-2 inline-flex size-11 items-center justify-center rounded-btn text-white"
+        data-menu-close
+      >
+        <X size={26} stroke-width={1.8} aria-hidden="true" />
+        <span class="sr-only">Close menu</span>
+      </button>
+    </div>
+    <nav aria-label="Main" class="container-site pt-6 pb-12">
+      <ul class="divide-y divide-line-dark border-y border-line-dark">
+        {nav.main.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              aria-current={isCurrent(link.href, path) ? 'page' : undefined}
+              class="flex min-h-14 items-center font-display text-[22px] font-semibold text-text-on-dark aria-[current=page]:text-accent-soft"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <Button href={nav.contact.href} class="mt-8 w-full">
+        {nav.contact.label}
+      </Button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const openButton = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  const closeButton = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+  const panel = document.querySelector<HTMLElement>('[data-menu-panel]');
+  const desktop = window.matchMedia('(min-width: 48rem)');
+
+  if (openButton && closeButton && panel) {
+    const focusable = () =>
+      Array.from(panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
+
+    const onKeydown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        close();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const items = focusable();
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    function open() {
+      panel!.hidden = false;
+      openButton!.setAttribute('aria-expanded', 'true');
+      document.documentElement.style.overflow = 'hidden';
+      document.addEventListener('keydown', onKeydown);
+      closeButton!.focus();
+    }
+
+    function close(returnFocus = true) {
+      if (panel!.hidden) return;
+      panel!.hidden = true;
+      openButton!.setAttribute('aria-expanded', 'false');
+      document.documentElement.style.overflow = '';
+      document.removeEventListener('keydown', onKeydown);
+      if (returnFocus) openButton!.focus();
+    }
+
+    openButton.addEventListener('click', open);
+    closeButton.addEventListener('click', () => close());
+    desktop.addEventListener('change', (event) => {
+      if (event.matches) close(false);
+    });
+  }
+</script>

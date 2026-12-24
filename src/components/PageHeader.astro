@@ -1,0 +1,19 @@
+---
+// Compact dark header for inner pages (DESIGN §6, §7): eyebrow, H1, intro.
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+}
+
+const { eyebrow, title, intro } = Astro.props;
+---
+
+<section class="bg-dark-deco pt-14 pb-16 md:pt-20 md:pb-24">
+  <div class="container-site">
+    {eyebrow && <p class="text-eyebrow eyebrow-line text-accent-soft">{eyebrow}</p>}
+    <h1 class:list={['text-h2 text-white', { 'mt-4': eyebrow }]}>{title}</h1>
+    {intro && <p class="mt-5 max-w-intro text-body-lg text-text-muted-dark">{intro}</p>}
+    <slot />
+  </div>
+</section>

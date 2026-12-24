@@ -1,0 +1,234 @@
+[
+  {
+    "id": "python",
+    "icon": "python",
+    "name": "Python",
+    "category": "language",
+    "order": 1,
+    "live": true
+  },
+  {
+    "id": "typescript",
+    "icon": "typescript",
+    "name": "TypeScript",
+    "category": "language",
+    "order": 2,
+    "live": true
+  },
+  {
+    "id": "django",
+    "icon": "django",
+    "name": "Django",
+    "category": "backend",
+    "order": 3,
+    "live": true
+  },
+  {
+    "id": "flask",
+    "icon": "flask",
+    "name": "Flask",
+    "category": "backend",
+    "order": 4,
+    "live": true
+  },
+  {
+    "id": "htmx",
+    "icon": "htmx",
+    "name": "htmx",
+    "category": "frontend",
+    "order": 5,
+    "live": true
+  },
+  {
+    "id": "alpinedotjs",
+    "icon": "alpinedotjs",
+    "name": "Alpine.js",
+    "category": "frontend",
+    "order": 6,
+    "live": true
+  },
+  {
+    "id": "tailwindcss",
+    "icon": "tailwindcss",
+    "name": "Tailwind CSS",
+    "category": "frontend",
+    "order": 7,
+    "live": true
+  },
+  {
+    "id": "astro",
+    "icon": "astro",
+    "name": "Astro",
+    "category": "frontend",
+    "order": 8,
+    "live": true
+  },
+  {
+    "id": "postgresql",
+    "icon": "postgresql",
+    "name": "PostgreSQL",
+    "category": "data",
+    "order": 9,
+    "live": true
+  },
+  {
+    "id": "redis",
+    "icon": "redis",
+    "name": "Redis",
+    "category": "data",
+    "order": 10,
+    "live": true
+  },
+  {
+    "id": "celery",
+    "icon": "celery",
+    "name": "Celery",
+    "category": "data",
+    "order": 11,
+    "live": true
+  },
+  {
+    "id": "docker",
+    "icon": "docker",
+    "name": "Docker",
+    "category": "infrastructure",
+    "order": 12,
+    "live": true
+  },
+  {
+    "id": "caddy",
+    "icon": "caddy",
+    "name": "Caddy",
+    "category": "infrastructure",
+    "order": 13,
+    "live": true
+  },
+  {
+    "id": "cloudflare",
+    "icon": "cloudflare",
+    "name": "Cloudflare",
+    "category": "infrastructure",
+    "order": 14,
+    "live": true
+  },
+  {
+    "id": "github",
+    "icon": "github",
+    "name": "GitHub",
+    "category": "infrastructure",
+    "order": 15,
+    "live": true
+  },
+  {
+    "id": "paddle",
+    "icon": "paddle",
+    "name": "Paddle",
+    "category": "payments",
+    "order": 16,
+    "live": true
+  },
+  {
+    "id": "springboot",
+    "icon": "springboot",
+    "name": "Spring Boot",
+    "category": "backend",
+    "order": 17,
+    "live": true
+  },
+  {
+    "id": "react",
+    "icon": "react",
+    "name": "React",
+    "category": "frontend",
+    "order": 18,
+    "live": true
+  },
+  {
+    "id": "nextdotjs",
+    "icon": "nextdotjs",
+    "name": "Next.js",
+    "category": "frontend",
+    "order": 19,
+    "live": true
+  },
+  {
+    "id": "go",
+    "icon": "go",
+    "name": "Go",
+    "category": "language",
+    "order": 20,
+    "live": true
+  },
+  {
+    "id": "nodedotjs",
+    "icon": "nodedotjs",
+    "name": "Node.js",
+    "category": "backend",
+    "order": 21,
+    "live": true
+  },
+  {
+    "id": "rabbitmq",
+    "icon": "rabbitmq",
+    "name": "RabbitMQ",
+    "category": "backend",
+    "order": 22,
+    "live": true
+  },
+  {
+    "id": "flutter",
+    "icon": "flutter",
+    "name": "Flutter",
+    "category": "mobile",
+    "order": 23,
+    "live": true
+  },
+  {
+    "id": "kotlin",
+    "icon": "kotlin",
+    "name": "Kotlin",
+    "category": "mobile",
+    "order": 24,
+    "live": true
+  },
+  {
+    "id": "pandas",
+    "icon": "pandas",
+    "name": "pandas",
+    "category": "data",
+    "order": 25,
+    "live": true
+  },
+  {
+    "id": "scikitlearn",
+    "icon": "scikitlearn",
+    "name": "scikit-learn",
+    "category": "data",
+    "order": 26,
+    "live": true
+  },
+  {
+    "id": "jupyter",
+    "icon": "jupyter",
+    "name": "Jupyter",
+    "category": "data",
+    "order": 27,
+    "live": true
+  },
+  {
+    "id": "fastapi",
+    "icon": "fastapi",
+    "name": "FastAPI",
+    "category": "backend",
+    "order": 28,
+    "live": true
+  },
+  {
+    "id": "nginx",
+    "icon": "nginx",
+    "name": "NGINX",
+    "category": "infrastructure",
+    "order": 29,
+    "live": true
+  }
+]

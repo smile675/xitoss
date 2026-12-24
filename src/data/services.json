@@ -1,0 +1,151 @@
+[
+  {
+    "id": "software-development",
+    "name": "Software Development",
+    "icon": "code",
+    "summary": "Business systems, online stores and platforms, built around how you work.",
+    "description": "Most of our software work is for businesses that have outgrown notebooks and spreadsheets. We have built sales and ERP systems, restaurant POS and ordering, online stores with their own back office for both B2C and B2B, marketplaces such as a food marketplace and KebunTrade, document management systems and company websites. If one of our ready products already fits, we will tell you, so you are not paying to build what already exists.",
+    "offerings": [
+      "Sales, stock and ERP systems",
+      "Restaurant POS and ordering",
+      "Online stores with a back office (B2C and B2B)",
+      "Marketplaces and SaaS platforms",
+      "Document management systems",
+      "Company websites"
+    ],
+    "deliverables": [
+      "The system running on your own domain",
+      "The source code for your project",
+      "An admin panel and training for your staff",
+      "Backups and monitoring set up",
+      "A maintenance plan agreed in your quote"
+    ],
+    "engagementModel": "We visit or call first, then send a written quote with a fixed price for the agreed scope. You pay a deposit, then in stages as each part is delivered.",
+    "image": null,
+    "relatedProductIds": [
+      "softcard",
+      "kebuntrade",
+      "xitoss-distributor",
+      "cashelpro",
+      "shopfront",
+      "hotelfront"
+    ],
+    "techChoiceIds": [
+      "business-systems",
+      "web-experiences",
+      "high-traffic",
+      "mobile",
+      "quick-tools"
+    ],
+    "order": 1,
+    "live": true,
+    "approach": [
+      {
+        "title": "We see how you work",
+        "description": "We sit with the owner and the staff who will use the system and watch how sales, stock and records are handled today."
+      },
+      {
+        "title": "We read your records",
+        "description": "Your current sheets, ledgers and invoices become the data model, so nothing you rely on is lost."
+      },
+      {
+        "title": "We build it in parts",
+        "description": "You see and try each part as it is finished, and changes are cheap because they come early."
+      },
+      {
+        "title": "We launch and train",
+        "description": "We move your data across, train your team and stay on hand while everyone settles in."
+      }
+    ],
+    "ctaText": "Tell us how your business runs today. We'll come and see it, then suggest a ready product or a plan to build what you need."
+  },
+  {
+    "id": "data-science",
+    "name": "Data Science",
+    "icon": "chart-line",
+    "summary": "Forecasts, price analysis and dashboards from the data you already have.",
+    "description": "Every business keeps records, but few have time to learn from them. We work closely with a business from the first records to the final report, find where things are being missed, and turn the data into something the team can act on: a sales or demand forecast, an analysis of market prices, a live dashboard, or a survey carried out in the field.",
+    "offerings": [
+      "Sales and demand forecasting",
+      "Market price analysis",
+      "Dashboards and reports",
+      "Surveys and field research",
+      "Business process review"
+    ],
+    "deliverables": [
+      "Clean, organised data you can keep using",
+      "Dashboards or reports your team understands",
+      "Forecasts with a plain explanation of how far to trust them",
+      "A written summary of what we found and what to do about it"
+    ],
+    "engagementModel": "We start by looking at your data and the question you want answered. Then we quote a fixed price for the analysis, dashboard or survey we agree on.",
+    "image": null,
+    "relatedProductIds": ["kebuntrade"],
+    "techChoiceIds": [],
+    "order": 2,
+    "live": true,
+    "approach": [
+      {
+        "title": "We learn the business",
+        "description": "We work alongside you from the root of the process to the final sale, to see where decisions are made and what is missing."
+      },
+      {
+        "title": "We gather the data",
+        "description": "From your records, from the market, or from a survey we run in the field."
+      },
+      {
+        "title": "We analyse and explain",
+        "description": "Forecasts, price trends and gaps, written up in plain language, not just charts."
+      },
+      {
+        "title": "We hand it over",
+        "description": "Dashboards and reports your team can keep using, with a session to walk everyone through them."
+      }
+    ],
+    "ctaText": "Have records but no time to study them? Tell us the question you want answered."
+  },
+  {
+    "id": "research-and-development",
+    "name": "Research & Development",
+    "icon": "flask-conical",
+    "summary": "Research reports and working prototypes for new ideas.",
+    "description": "Some clients come to us with a question about a market; others come with an idea for a new product. We can do either or both. We research the market, the users and the competition and write up what we find, and when an idea is worth testing we build a working prototype so you can try it with real people before committing to a full product.",
+    "offerings": [
+      "Market and competitor research",
+      "User interviews and field studies",
+      "Research reports with recommendations",
+      "Prototypes and first versions (MVPs)"
+    ],
+    "deliverables": [
+      "A research report with sources and clear recommendations",
+      "A working prototype, when the project includes one",
+      "Feedback from real users on the prototype",
+      "A plan for the next step"
+    ],
+    "engagementModel": "A fixed-price study with an agreed question, method and timeline. A prototype can follow as a second, separately quoted stage.",
+    "image": null,
+    "relatedProductIds": ["softcard", "kebuntrade"],
+    "techChoiceIds": [],
+    "order": 3,
+    "live": true,
+    "approach": [
+      {
+        "title": "We agree the question",
+        "description": "What exactly do you need to know, or what does your idea need to prove?"
+      },
+      {
+        "title": "We research",
+        "description": "Market and competitor checks, interviews and field visits with the people involved."
+      },
+      {
+        "title": "We report or prototype",
+        "description": "A written report with recommendations, a working prototype, or both."
+      },
+      {
+        "title": "We test with real users",
+        "description": "We put the prototype in front of real people and bring back what they say."
+      }
+    ],
+    "ctaText": "Got an idea or a question about your market? Let's talk about how to find the answer."
+  }
+]

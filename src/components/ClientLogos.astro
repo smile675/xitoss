@@ -1,0 +1,36 @@
+---
+// DESIGN §7 client logo strip: greyscale at 60% opacity, full colour on hover,
+// max height 40 px. Clients without a logo file are shown by name.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Item } from '../lib/data';
+
+interface Props {
+  clients: Item<'clients'>[];
+}
+
+const { clients } = Astro.props;
+const withLogo = clients.map((client) => ({
+  client,
+  logo: client.logo && existsSync(join(process.cwd(), 'public', client.logo)) ? client.logo : null,
+}));
+---
+
+<ul class="flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
+  {withLogo.map(({ client, logo }) => (
+    <li>
+      {logo ? (
+        <img
+          src={logo}
+          alt={client.name}
+          height="40"
+          loading="lazy"
+          decoding="async"
+          class="h-10 w-auto opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0"
+        />
+      ) : (
+        <span class="font-display text-[20px] font-semibold text-text-muted">{client.name}</span>
+      )}
+    </li>
+  ))}
+</ul>

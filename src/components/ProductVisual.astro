@@ -1,0 +1,63 @@
+---
+// A product's picture: its real screenshot (heroImage) when the file exists; otherwise a
+// drawn mockup for products that have one; otherwise a labelled placeholder.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import Img from './Img.astro';
+import SoftcardMockup from './mockups/SoftcardMockup.astro';
+import KebunTradeMockup from './mockups/KebunTradeMockup.astro';
+import DistributorMockup from './mockups/DistributorMockup.astro';
+import CashelProMockup from './mockups/CashelProMockup.astro';
+import HotelFrontMockup from './mockups/HotelFrontMockup.astro';
+import ShopFrontMockup from './mockups/ShopFrontMockup.astro';
+import PublisherMockup from './mockups/PublisherMockup.astro';
+import type { Item } from '../lib/data';
+
+interface Props {
+  product: Item<'products'>;
+  eager?: boolean;
+  class?: string;
+}
+
+const { product, eager = false, class: className } = Astro.props;
+const hasImage =
+  Boolean(product.heroImage) && existsSync(join(process.cwd(), 'public', product.heroImage!));
+
+// Drawn stand-ins, keyed by product id. Remove an entry once real screenshots exist.
+const mockups = {
+  softcard: SoftcardMockup,
+  kebuntrade: KebunTradeMockup,
+  'xitoss-distributor': DistributorMockup,
+  cashelpro: CashelProMockup,
+  hotelfront: HotelFrontMockup,
+  shopfront: ShopFrontMockup,
+  publisher: PublisherMockup,
+} as const;
+const Mockup = mockups[product.id as keyof typeof mockups];
+const label = `${product.name} screenshot`;
+---
+
+{hasImage ? (
+  <Img
+    src={product.heroImage}
+    alt={label}
+    width={1200}
+    height={750}
+    priority={eager}
+    framed
+    class={className}
+  />
+) : Mockup ? (
+  <div
+    class:list={[
+      'flex items-center justify-center overflow-hidden rounded-frame bg-frame p-5 [&>svg]:h-full [&>svg]:max-w-full [&>svg]:w-auto',
+      className,
+    ]}
+    role="img"
+    aria-label={`Illustration of ${product.name}`}
+  >
+    <Mockup />
+  </div>
+) : (
+  <Img src={null} alt={label} width={1200} height={750} framed class={className} />
+)}

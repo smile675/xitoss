@@ -1,0 +1,324 @@
+---
+// Home (WEBSITE_SPEC §4.1, compact v2). Dense, information-rich, with drawn product graphics.
+// Rhythm: dark hero + stats → services → products → why choose us → dark "How we work" →
+// how we choose technology → industries → clients / research (when live) → FAQ preview → CTA band.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import Icon from '../components/Icon.astro';
+import SystemDiagram from '../components/SystemDiagram.astro';
+import StatsRow from '../components/StatsRow.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ProductThumb from '../components/ProductThumb.astro';
+import ProductFeature from '../components/ProductFeature.astro';
+import Step from '../components/Step.astro';
+import TechChooser from '../components/TechChooser.astro';
+import ResearchCard from '../components/ResearchCard.astro';
+import ClientLogos from '../components/ClientLogos.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import CTABand from '../components/CTABand.astro';
+import { getCompany, getLive } from '../lib/data';
+import { getOrganizationJsonLd } from '../lib/seo';
+
+const [
+  company,
+  stats,
+  services,
+  products,
+  reasons,
+  steps,
+  technologies,
+  industries,
+  clients,
+  research,
+  faqs,
+  groups,
+  techChoices,
+  organization,
+] = await Promise.all([
+  getCompany(),
+  getLive('stats'),
+  getLive('services'),
+  getLive('products'),
+  getLive('reasons'),
+  getLive('process'),
+  getLive('technologies'),
+  getLive('industries'),
+  getLive('clients'),
+  getLive('research'),
+  getLive('faqs'),
+  getLive('product-groups'),
+  getLive('tech-choices'),
+  getOrganizationJsonLd(),
+]);
+
+const featured = products.filter((product) => product.featured);
+const productGroups = groups
+  .map((group) => ({ group, items: featured.filter((product) => product.groupId === group.id) }))
+  .filter(({ items }) => items.length > 0);
+const latestResearch = research.slice(0, 3);
+const topFaqs = faqs.filter((faq) => faq.productId === null).slice(0, 4);
+
+// The motto is two sentences; the second is set in the soft accent (DESIGN §3).
+const [mottoFirst, ...mottoRest] = company.motto.split(/(?<=\.)\s+/);
+const mottoSecond = mottoRest.join(' ');
+---
+
+<BaseLayout jsonLd={[organization]}>
+  <!-- 1. Hero -->
+  <section class="overflow-hidden bg-dark-deco" aria-labelledby="hero-title">
+    <div class="container-site pt-12 pb-14 md:pt-16 md:pb-20">
+      <div class="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
+        <div>
+          <p class="text-eyebrow text-accent-soft">Software · Data Science · R&amp;D</p>
+          <h1 id="hero-title" class="mt-5 text-display text-white">
+            {mottoFirst}
+            {mottoSecond && <span class="block text-accent-soft">{mottoSecond}</span>}
+          </h1>
+          <p class="mt-6 max-w-intro text-body-lg text-text-muted-dark">
+            {company.shortDescription}
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            {products.length > 0 && <Button href="/products">Explore our products</Button>}
+            <Button href="/contact" variant="secondary" onDark>
+              Start a project
+            </Button>
+          </div>
+          {services.length > 0 && (
+            <ul class="mt-9 flex flex-wrap gap-2" aria-label="Our services">
+              {services.map((service) => (
+                <li>
+                  <a
+                    href={`/services/${service.id}`}
+                    class="inline-flex min-h-11 items-center gap-2 rounded-pill border border-line-dark px-3.5 text-[14px] font-medium text-text-on-dark transition-colors hover:border-accent-soft"
+                  >
+                    <Icon name={service.icon} size={20} class="text-accent-soft" />
+                    {service.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <SystemDiagram />
+      </div>
+      {stats.length > 0 && (
+        <div class="mt-12 md:mt-16">
+          <StatsRow stats={stats} onDark />
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- 2. Services -->
+  {services.length > 0 && (
+    <Section
+      id="services"
+      tone="white"
+      eyebrow="What we do"
+      title="Three ways we can help"
+      intro="A system built for your business, a clear answer from your data, or a new idea tested before you invest in it."
+    >
+      <ul class="grid gap-5 md:grid-cols-3">
+        {services.map((service) => (
+          <li>
+            <ServiceCard service={service} offerings={4} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+
+  <!-- 3. Products, in their groups: graphic and name only; details live on /products -->
+  {productGroups.length > 0 && (
+    <Section id="products" tone="tint" eyebrow="Our products" title="Software you can use today">
+      <div class="space-y-10">
+        {productGroups.map(({ group, items }) => (
+          <div>
+            <div class="mb-5 flex flex-col gap-1 md:flex-row md:items-baseline md:gap-4">
+              <h3 class="text-h3">{group.title}</h3>
+              <p class="text-body text-text-muted">
+                {group.highlights.map((h) => h.label).join(' · ')}
+              </p>
+            </div>
+            {items.length <= 3 ? (
+              <ul
+                class:list={[
+                  'grid grid-cols-1 gap-5',
+                  items.length === 2 ? 'md:grid-cols-2' : items.length === 3 && 'md:grid-cols-3',
+                ]}
+              >
+                {items.map((product) => (
+                  <li>
+                    <ProductFeature product={product} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+                {items.map((product) => (
+                  <li>
+                    <ProductThumb product={product} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+      </div>
+      <div class="mt-10 flex justify-center">
+        <Button href="/products" variant="secondary">
+          Explore all products →
+        </Button>
+      </div>
+    </Section>
+  )}
+
+  <!-- 4. Why choose us -->
+  {reasons.length > 0 && (
+    <section class="section-y bg-surface" aria-labelledby="why-title">
+      <div class="container-site grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-14">
+        <div>
+          <p class="text-eyebrow eyebrow-line text-accent-strong">Why {company.name}</p>
+          <h2 id="why-title" class="mt-3 text-h2">
+            We learn your business before we build for it
+          </h2>
+          <p class="mt-4 text-body-lg text-text-muted">
+            Xitoss started inside a distributor's sales office, and we still work that way: close to
+            the people who will use what we make.
+          </p>
+          <Button href="/about" variant="secondary" class="mt-7">
+            About us
+          </Button>
+        </div>
+        <ul class="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 xl:grid-cols-3">
+          {reasons.map((reason) => (
+            <li class="group bg-surface p-6 transition-colors hover:bg-tint">
+              <span class="inline-flex size-11 items-center justify-center rounded-btn bg-accent-pale/40 text-accent-strong transition-colors group-hover:bg-accent-strong group-hover:text-white">
+                <Icon name={reason.icon} size={24} />
+              </span>
+              <h3 class="mt-4 font-display text-[18px] leading-snug font-semibold">
+                {reason.title}
+              </h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-text-muted">{reason.description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- 5. How we work -->
+  {steps.length > 0 && (
+    <Section
+      id="how-we-work"
+      tone="dark"
+      eyebrow="How we work"
+      title="Four steps from first visit to support"
+      intro="Whether you start with a ready product or something new, this is how it goes."
+    >
+      <ol class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((step, i) => (
+          <Step step={step} last={i === steps.length - 1} />
+        ))}
+      </ol>
+    </Section>
+  )}
+
+  <!-- 6. How we choose technology -->
+  {techChoices.length > 0 && (
+    <Section
+      id="technology"
+      tone="white"
+      eyebrow="Our tech selection"
+      title="The right tool for each job"
+      intro="We do not start from a favourite language. We start from what your system has to do, then choose the stack that does it best. Pick the kind of system you need:"
+    >
+      <TechChooser choices={techChoices} technologies={technologies} />
+    </Section>
+  )}
+
+  <!-- 7. Industries -->
+  {industries.length > 0 && (
+    <Section
+      id="industries"
+      tone="tint"
+      eyebrow="Industries we serve"
+      title="The businesses we know best"
+      intro="We have built software for each of these, and we understand how they work day to day."
+    >
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {industries.map((industry) => (
+          <li class="card-lift flex gap-4 rounded-card border border-line bg-surface p-5">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-btn bg-frame text-accent-strong">
+              <Icon name={industry.icon} size={24} />
+            </span>
+            <span>
+              <span class="block font-display text-[17px] leading-snug font-semibold text-text">
+                {industry.name}
+              </span>
+              <span class="mt-1 block text-[14px] leading-relaxed text-text-muted">
+                {industry.description}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+
+  <!-- 8. Clients (only when a client is live and consented) -->
+  {clients.length > 0 && (
+    <Section id="clients" tone="white" eyebrow="Clients" title="Who we work with" center>
+      <ClientLogos clients={clients} />
+      <div class="mt-10 text-center">
+        <TextLink href="/clients">See our work</TextLink>
+      </div>
+    </Section>
+  )}
+
+  <!-- 9. Latest research (only when research is live) -->
+  {latestResearch.length > 0 && (
+    <Section id="research" eyebrow="Research" title="Latest research">
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {latestResearch.map((item) => (
+          <li>
+            <ResearchCard item={item} />
+          </li>
+        ))}
+      </ul>
+      {research.length > latestResearch.length && (
+        <TextLink href="/research" class="mt-8">
+          All research
+        </TextLink>
+      )}
+    </Section>
+  )}
+
+  <!-- 10. FAQ preview -->
+  {topFaqs.length > 0 && (
+    <section class="section-y bg-surface" aria-labelledby="faq-title">
+      <div class="container-site grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-14">
+        <div>
+          <p class="text-eyebrow eyebrow-line text-accent-strong">FAQ</p>
+          <h2 id="faq-title" class="mt-3 text-h2">
+            Common questions
+          </h2>
+          <p class="mt-4 text-body-lg text-text-muted">Can't find your answer? Ask us directly.</p>
+          <div class="mt-6 flex flex-wrap gap-x-6">
+            <TextLink href="/faq">All questions</TextLink>
+            <TextLink href="/contact">Contact us</TextLink>
+          </div>
+        </div>
+        <FAQAccordion faqs={topFaqs} />
+      </div>
+    </section>
+  )}
+
+  <!-- 11. Call to action -->
+  <CTABand
+    title="Tell us about your business"
+    text="How do you work today, and what slows you down? Tell us, and we'll find the right way to fix it."
+  />
+</BaseLayout>

@@ -1,0 +1,37 @@
+---
+// Xitoss lockup: the official mark (PNG, DESIGN §2) is the X, followed by "itoss" as live
+// text, so it reads "Xitoss" (never "X xitoss").
+import { getCompany } from '../lib/data';
+
+interface Props {
+  /** use the white mark and white text (on ink backgrounds) */
+  onDark?: boolean;
+  /** wrap in a link to the home page */
+  href?: string | null;
+  class?: string;
+}
+
+const { onDark = false, href = '/', class: className } = Astro.props;
+const company = await getCompany();
+const src = onDark ? company.logo.markOnDark : company.logo.mark;
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag
+  href={href ?? undefined}
+  class:list={[
+    'inline-flex min-h-11 items-center gap-0.5 font-display text-[26px] leading-none font-bold tracking-tight',
+    onDark ? 'text-white' : 'text-text',
+    className,
+  ]}
+>
+  <img
+    src={src}
+    alt={href ? `${company.name} home` : company.name}
+    width="36"
+    height="36"
+    class="size-9 shrink-0"
+    decoding="async"
+  />
+  <span aria-hidden="true">{company.name.slice(1).toLowerCase()}</span>
+</Tag>

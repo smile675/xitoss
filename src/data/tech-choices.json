@@ -1,0 +1,90 @@
+[
+  {
+    "id": "business-systems",
+    "icon": "database",
+    "need": "Business systems where every record must be right",
+    "examples": ["ERP and accounting", "Inventory and distribution", "Bookings and billing"],
+    "technologyIds": ["django", "springboot", "postgresql", "celery"],
+    "reasons": [
+      "Database transactions keep stock, money and bookings consistent, even when many people work at once.",
+      "Users, permissions, admin screens and audit trails come built in, so the budget goes into your features.",
+      "Mature, long-supported frameworks: a safe base for a system you will run for ten years."
+    ],
+    "order": 1,
+    "live": true
+  },
+  {
+    "id": "web-experiences",
+    "icon": "zap",
+    "need": "Content-rich websites and stores that load fast",
+    "examples": ["Online stores", "News and publishing", "Company sites and portals"],
+    "technologyIds": ["nextdotjs", "react", "astro", "tailwindcss", "typescript"],
+    "reasons": [
+      "Pages are rendered on the server or ahead of time, so they open fast and rank well in search.",
+      "Interfaces are built from reusable components, which makes each client’s own design easy to apply.",
+      "Content sites ship almost no JavaScript, so they stay quick on low-cost phones and slow networks."
+    ],
+    "order": 2,
+    "live": true
+  },
+  {
+    "id": "high-traffic",
+    "icon": "gauge",
+    "need": "High-traffic APIs and real-time services",
+    "examples": ["Payment and SMS gateways", "Live tracking and chat", "Data intake from devices"],
+    "technologyIds": ["go", "redis", "rabbitmq", "nodedotjs"],
+    "reasons": [
+      "Go handles many thousands of connections at once on a small server, which keeps hosting costs low.",
+      "Queues and caching absorb traffic spikes instead of letting them slow the whole system.",
+      "Small, single-file services are simple to deploy, scale and monitor."
+    ],
+    "order": 3,
+    "live": true
+  },
+  {
+    "id": "mobile",
+    "icon": "smartphone",
+    "need": "Mobile apps for staff in the field and customers",
+    "examples": ["Point of sale", "Field sales and delivery", "Customer apps"],
+    "technologyIds": ["flutter", "kotlin", "fastapi"],
+    "reasons": [
+      "One code base for Android and iOS, so features arrive on both at the same time.",
+      "Apps keep working offline and sync when the connection returns, which matters outside the city.",
+      "Native Kotlin when an app needs deep access to hardware such as printers and scanners."
+    ],
+    "order": 4,
+    "live": true
+  },
+  {
+    "id": "data-ai",
+    "icon": "brain",
+    "need": "Data analysis, forecasting and AI",
+    "examples": [
+      "Sales and demand forecasting",
+      "Market price analysis",
+      "Dashboards and research"
+    ],
+    "technologyIds": ["python", "pandas", "scikitlearn", "jupyter", "postgresql"],
+    "reasons": [
+      "Python has the widest set of proven tools for statistics and machine learning.",
+      "Every analysis is a notebook you can re-run, so results can be checked and repeated.",
+      "Models go into your product through an API, not into a report that is read once."
+    ],
+    "order": 5,
+    "live": true
+  },
+  {
+    "id": "quick-tools",
+    "icon": "rocket",
+    "need": "Internal tools and first versions, built quickly",
+    "examples": ["Internal tools and forms", "Prototypes and MVPs", "Admin dashboards"],
+    "technologyIds": ["flask", "htmx", "alpinedotjs", "tailwindcss"],
+    "reasons": [
+      "Few moving parts: quick to build, cheap to host and easy to change while the idea settles.",
+      "Pages are rendered on the server with small touches of interactivity, with no heavy front-end build.",
+      "A good way to test an idea with real users before investing in a larger system."
+    ],
+    "order": 6,
+    "live": true
+  }
+]

@@ -1,0 +1,31 @@
+---
+// "Learn more →" style link (DESIGN §7). External links get ↗ and screen-reader text.
+interface Props {
+  href: string;
+  external?: boolean;
+  onDark?: boolean;
+  class?: string;
+}
+
+const { href, external = false, onDark = false, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    'inline-flex min-h-11 items-center gap-1.5 font-semibold underline-offset-4 hover:underline',
+    onDark ? 'text-accent-soft' : 'text-accent-strong',
+    className,
+  ]}
+  {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+>
+  <slot />
+  {external ? (
+    <>
+      <span aria-hidden="true">↗</span>
+      <span class="sr-only">(opens in new tab)</span>
+    </>
+  ) : (
+    <span aria-hidden="true">→</span>
+  )}
+</a>

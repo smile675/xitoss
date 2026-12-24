@@ -1,0 +1,52 @@
+[
+  {
+    "id": "ready-to-use",
+    "title": "Ready for your business",
+    "description": "Complete applications you buy once and keep. We set each one up for you, put your brand on it and train your team.",
+    "highlights": [
+      {
+        "icon": "badge-check",
+        "label": "Pay once"
+      },
+      {
+        "icon": "infinity",
+        "label": "Lifetime licence"
+      },
+      {
+        "icon": "paintbrush",
+        "label": "Your brand and colours"
+      },
+      {
+        "icon": "server-cog",
+        "label": "Installed by us"
+      }
+    ],
+    "order": 1,
+    "live": true,
+    "pricingNote": "One-time payment for a lifetime licence, priced on request. Your quote sets out what the licence covers and the maintenance plan.",
+    "ctaText": "Ask for a demo, and we'll show it working with your own products and your brand."
+  },
+  {
+    "id": "platforms",
+    "title": "Platforms we run",
+    "description": "Online services we build, host and operate ourselves. Sign up and use them, with no installation.",
+    "highlights": [
+      {
+        "icon": "cloud",
+        "label": "Hosted by us"
+      },
+      {
+        "icon": "refresh-cw",
+        "label": "Always up to date"
+      },
+      {
+        "icon": "user-plus",
+        "label": "Sign up online"
+      }
+    ],
+    "order": 2,
+    "live": true,
+    "pricingNote": null,
+    "ctaText": "Sign up on its own website, or ask us anything about it first."
+  }
+]

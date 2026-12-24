@@ -1,0 +1,51 @@
+---
+// DESIGN §7 service card: white surface, border, radius 14, padding 32, 40 px icon in
+// accent-strong, H3, muted body. The whole card is the link.
+import Icon from './Icon.astro';
+import type { Item } from '../lib/data';
+
+interface Props {
+  service: Item<'services'>;
+  /** heading level, so pages keep a correct outline */
+  headingLevel?: 2 | 3;
+  /** also list up to this many offerings as a checklist */
+  offerings?: number;
+}
+
+const { service, headingLevel = 3, offerings = 0 } = Astro.props;
+const offeringList = service.offerings.slice(0, offerings);
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+---
+
+<a
+  href={`/services/${service.id}`}
+  class="group card-lift relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface p-6 md:p-8"
+>
+  <span
+    class="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-accent-strong via-accent to-accent-soft opacity-0 transition-opacity group-hover:opacity-100"
+    aria-hidden="true"
+  ></span>
+  <span class="inline-flex size-16 items-center justify-center rounded-feature bg-linear-to-br from-accent-pale/60 to-accent-pale/20 text-accent-strong">
+    <Icon name={service.icon} size={40} />
+  </span>
+  <Heading class="mt-6 text-h3">{service.name}</Heading>
+  <p class:list={['mt-3 text-body text-text-muted', { 'flex-1': offeringList.length === 0 }]}>
+    {service.summary}
+  </p>
+  {offeringList.length > 0 && (
+    <ul class="mt-5 flex-1 space-y-2 border-t border-line pt-5 text-[15px] leading-snug text-text">
+      {offeringList.map((offering) => (
+        <li class="flex gap-2.5">
+          <Icon name="circle-check" size={20} class="mt-px text-accent-strong" />
+          <span>{offering}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+  <span class="mt-6 inline-flex items-center gap-1.5 font-semibold text-accent-strong">
+    Learn more{' '}
+    <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">
+      →
+    </span>
+  </span>
+</a>

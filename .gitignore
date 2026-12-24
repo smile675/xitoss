@@ -1,1 +1,21 @@
+# Owner's private reference files
 ref
+
+# Build output and caches
+dist/
+.astro/
+.wrangler/
+
+# Dependencies
+node_modules/
+
+# Environment (commit .env.example only)
+.env
+.env.*
+!.env.example
+
+# Logs and OS files
+npm-debug.log*
+.DS_Store
+Thumbs.db
+tools/ui-mockups/.out/

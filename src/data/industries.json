@@ -1,0 +1,58 @@
+[
+  {
+    "id": "retail",
+    "icon": "store",
+    "name": "Shops and retailers",
+    "description": "Small shops and vendors who want to sell faster and know their numbers.",
+    "order": 1,
+    "live": true
+  },
+  {
+    "id": "distribution",
+    "icon": "truck",
+    "name": "Distributors and wholesalers",
+    "description": "Companies selling to the retail market, with field staff, orders and dues to track.",
+    "order": 2,
+    "live": true
+  },
+  {
+    "id": "hospitality",
+    "icon": "bed-double",
+    "name": "Hotels and hospitality",
+    "description": "Hotels and guest houses taking bookings online and at the front desk.",
+    "order": 3,
+    "live": true
+  },
+  {
+    "id": "restaurants",
+    "icon": "utensils",
+    "name": "Restaurants and food",
+    "description": "Restaurants needing POS and ordering, and food businesses selling through a marketplace.",
+    "order": 4,
+    "live": true
+  },
+  {
+    "id": "agriculture",
+    "icon": "sprout",
+    "name": "Agriculture and poultry",
+    "description": "Farms and traders buying and selling agricultural and poultry products.",
+    "order": 5,
+    "live": true
+  },
+  {
+    "id": "brands",
+    "icon": "shopping-bag",
+    "name": "Brands and online sellers",
+    "description": "Brands selling online to customers and to other businesses.",
+    "order": 6,
+    "live": true
+  },
+  {
+    "id": "professionals",
+    "icon": "briefcase-business",
+    "name": "Professionals",
+    "description": "People who need a dedicated profile or portfolio that represents them.",
+    "order": 7,
+    "live": true
+  }
+]

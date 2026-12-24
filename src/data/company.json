@@ -1,0 +1,45 @@
+{
+  "name": "Xitoss",
+  "legalName": "Xitoss",
+  "entityType": "Sole Proprietorship",
+  "motto": "Built on Research. Driven by Data.",
+  "shortDescription": "Xitoss is a small software company in Bangladesh. We get to know a business first, then build the software it needs.",
+  "story": [
+    "Xitoss began with one client: a distributor who needed a better way to run sales. We spent time in the business, listened to the people doing the work and built a system around how they actually sold. That system became Xitoss Distributor, and the same approach led to the rest of our products.",
+    "Since then we have built software for small shops and retailers, distributors and wholesalers, hotels, restaurants, agricultural and poultry traders, and professionals who need a profile that represents them well. The work ranges from sales and stock systems to online stores, marketplaces and document management.",
+    "We still start every project the same way. We visit, talk with the owner and the staff, study the records they keep today and look at how others in the market do it. Only then do we write code."
+  ],
+  "mission": "To give growing businesses software that fits the way they already work, so they spend less time on paperwork and more on their customers.",
+  "vision": "To be the software partner that small and growing businesses in our region trust for years, not for one project.",
+  "values": [
+    {
+      "title": "Listen first",
+      "description": "We learn the business from the people who run it before we suggest anything."
+    },
+    {
+      "title": "Respect the data",
+      "description": "Sales sheets, ledgers and invoices tell us what the business really needs. We read them closely."
+    },
+    {
+      "title": "Stay close",
+      "description": "We are a small team. You talk to the people who build your software, before and after launch."
+    }
+  ],
+  "foundedYear": 2024,
+  "logo": {
+    "mark": "/images/brand/logo-mark.png",
+    "markOnDark": "/images/brand/logo-mark-white.png",
+    "markMono": "/images/brand/logo-mark-dark.png"
+  },
+  "proprietor": {
+    "name": "Ismail Hossain",
+    "title": "Proprietor",
+    "photo": "/images/brand/proprietor.jpg",
+    "bio": "Ismail Hossain has been building software since 2021 and founded Xitoss in 2024. The work runs from business systems for distributors to Softcard and KebunTrade. Ismail leads research, product design and engineering, and works directly with every client, from the first conversation to launch and maintenance.",
+    "profile": {
+      "label": "Profile on Softcard",
+      "url": "https://softcard.online/p/ismail-hossain",
+      "icon": "/images/products/softcard-icon.png"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "email-general",
+    "type": "email",
+    "label": "General enquiries",
+    "value": "info@xitoss.com",
+    "href": "mailto:info@xitoss.com",
+    "branchId": "bd-head-office",
+    "primary": true,
+    "order": 1,
+    "live": true
+  },
+  {
+    "id": "whatsapp-main",
+    "type": "whatsapp",
+    "label": "WhatsApp",
+    "value": "+60 11-1622 0501",
+    "href": "https://wa.me/601116220501",
+    "branchId": "bd-head-office",
+    "primary": true,
+    "order": 2,
+    "live": true
+  },
+  {
+    "id": "phone-main",
+    "type": "phone",
+    "label": "Phone",
+    "value": "+60 11-1622 0501",
+    "href": "tel:+601116220501",
+    "branchId": "bd-head-office",
+    "primary": false,
+    "order": 3,
+    "live": true
+  },
+  {
+    "id": "email-support",
+    "type": "support-email",
+    "label": "Customer support",
+    "value": "support@xitoss.com",
+    "href": "mailto:support@xitoss.com",
+    "branchId": "bd-head-office",
+    "primary": false,
+    "order": 4,
+    "live": true
+  }
+]

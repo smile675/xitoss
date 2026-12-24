@@ -1,0 +1,26 @@
+---
+// A technology logo from Simple Icons, monochrome by default (DESIGN: no off-palette colour).
+import { findBrandIcon } from '../lib/brand-icons';
+
+interface Props {
+  slug: string;
+  size?: number;
+  class?: string;
+}
+
+const { slug, size = 28, class: className } = Astro.props;
+const icon = findBrandIcon(slug);
+if (!icon) throw new Error(`Unknown Simple Icons slug "${slug}"`);
+---
+
+<svg
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  fill="currentColor"
+  class:list={['shrink-0', className]}
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={icon.path} />
+</svg>
