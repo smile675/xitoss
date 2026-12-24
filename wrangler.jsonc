@@ -1,0 +1,16 @@
+// Cloudflare Workers static assets (DEVELOPMENT_GUIDE §12). Cloudflare builds and deploys
+// only the `master` branch: never run `wrangler deploy` by hand.
+// Check locally with: npm run build && npx wrangler dev
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "xitoss-website",
+  // set to the day of the first deploy
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "./dist",
+    // /about is served from about.html; /about/ and /about.html redirect to /about
+    "html_handling": "drop-trailing-slash",
+    // unknown paths get dist/404.html with status 404
+    "not_found_handling": "404-page",
+  },
+}
