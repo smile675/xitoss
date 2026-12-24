@@ -24,11 +24,14 @@ const Tag = href ? 'a' : 'span';
     onDark ? 'text-white' : 'text-text',
     className,
   ]}
-  aria-label={href ? `${company.name} home` : undefined}
 >
-  <img src={src} alt="" width="36" height="36" class="size-9 shrink-0" decoding="async" />
-  <span aria-hidden={href ? 'true' : undefined}>
-    <span class="sr-only">{company.name.charAt(0)}</span>
-    {company.name.slice(1).toLowerCase()}
-  </span>
+  <img
+    src={src}
+    alt={href ? `${company.name} home` : company.name}
+    width="36"
+    height="36"
+    class="size-9 shrink-0"
+    decoding="async"
+  />
+  <span aria-hidden="true">{company.name.slice(1).toLowerCase()}</span>
 </Tag>

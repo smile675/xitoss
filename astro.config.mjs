@@ -10,6 +10,8 @@ export default defineConfig({
   trailingSlash: 'never',
   build: {
     format: 'file',
+    // the one small stylesheet goes inline: no render-blocking CSS request
+    inlineStylesheets: 'always',
   },
   // sitemap-index.xml + sitemap-0.xml from the pages actually built. Pages exist only for
   // live items, so hidden products, services, clients and research never appear (SPEC §3).

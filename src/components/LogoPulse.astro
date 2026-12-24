@@ -217,8 +217,11 @@ const paths = traces.map((t) => ({ ...t, path: tracePath(t) }));
 </style>
 
 <script>
+  import { playWhenVisible } from '../lib/play-when-visible';
+
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     for (const root of document.querySelectorAll<HTMLElement>('[data-logo-pulse]')) {
+      playWhenVisible(root);
       const svg = root.querySelector<SVGElement>('.lp-tilt')!;
       const area = root.closest('section') ?? root;
       area.addEventListener('mousemove', (e) => {

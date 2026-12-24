@@ -498,6 +498,8 @@ const stroke = {
 </style>
 
 <script>
+  import { playWhenVisible } from '../lib/play-when-visible';
+
   for (const root of document.querySelectorAll<HTMLElement>('[data-system]')) {
     const svg = root.querySelector('svg')!;
     const caption = root.querySelector<HTMLElement>('[data-caption]')!;
@@ -505,6 +507,7 @@ const stroke = {
     const edges = [...root.querySelectorAll<SVGGElement>('.sys-edge')];
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (still) svg.pauseAnimations();
+    else playWhenVisible(root, { afterLoad: true });
 
     const clear = () => {
       delete root.dataset.active;
