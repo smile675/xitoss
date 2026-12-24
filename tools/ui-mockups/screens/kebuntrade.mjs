@@ -212,7 +212,7 @@ const mobile =
 
 export default {
   id: 'kebuntrade',
-  bg: ['#f0fdf4', '#fefce8'],
+  bg: ['#eef5f9', '#dcebf3'],
   screens: {
     market: { kind: 'desktop', html: market },
     detail: { kind: 'desktop', html: detail },

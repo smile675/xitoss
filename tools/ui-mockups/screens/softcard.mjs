@@ -86,7 +86,7 @@ const share = page(`<div style="height:100%;background:#fff;padding:52px 20px 0"
 
 export default {
   id: 'softcard',
-  bg: ['#ecfeff', '#e0e7ff'],
+  bg: ['#eef5f9', '#dcebf3'],
   screens: {
     dark: { kind: 'mobile', html: dark },
     light: { kind: 'mobile', html: light },

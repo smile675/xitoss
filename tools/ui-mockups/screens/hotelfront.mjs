@@ -236,7 +236,7 @@ const mobile = page(`<div style="height:100%;background:#fbfaf7">
 
 export default {
   id: 'hotelfront',
-  bg: ['#eef4fb', '#f7efe1'],
+  bg: ['#eef5f9', '#dcebf3'],
   screens: {
     booking: { kind: 'desktop', html: bookingPage },
     calendar: { kind: 'desktop', html: calendar },

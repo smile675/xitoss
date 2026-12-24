@@ -130,7 +130,7 @@ ${story('⚡', 'ENERGY', 'Solar mini-grids reach 2,000 villages', '4 min read', 
 
 export default {
   id: 'publisher',
-  bg: ['#f5f5f4', '#fee2e2'],
+  bg: ['#eef5f9', '#dcebf3'],
   screens: {
     home: { kind: 'desktop', html: home },
     article: { kind: 'desktop', html: article },

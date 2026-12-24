@@ -100,7 +100,7 @@ const mobile =
 
 export default {
   id: 'shopfront',
-  bg: ['#fdf2e9', '#f5f5f4'],
+  bg: ['#eef5f9', '#dcebf3'],
   screens: {
     store: { kind: 'desktop', html: store },
     product: { kind: 'desktop', html: productPage },

@@ -210,6 +210,15 @@ One entry per kind of system a client may need. On wide screens each is a tab; o
 | `platform` ✱ | `"linkedin"` \| `"facebook"` \| `"x"` \| `"instagram"` \| `"youtube"` \| `"github"` | Decides the icon |
 | `url` ✱ | URL | |
 
+## `footer-contacts.json` (list): the Contacts column in the footer
+
+Separate from `contacts.json` (which feeds the contact page, CTA band and WhatsApp button), so the footer can show a different set.
+
+| Field | Type | Notes |
+|---|---|---|
+| `type` ✱ | `"email"` \| `"phone"` \| `"whatsapp"` \| `"softcard"` | Decides the icon and the link |
+| `value` ✱ | string | Email address; phone or WhatsApp number in international form (`+601116220501`, shown as written); or a **Softcard profile id** (`ismail-hossain` → link `https://softcard.online/p/ismail-hossain`, shown as `@ismail-hossain`) |
+
 ## `licenses.json` (list): About → Company information
 
 | Field | Type | Notes |

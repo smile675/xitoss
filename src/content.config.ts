@@ -245,6 +245,17 @@ const contacts = defineCollection({
   }),
 });
 
+/** footer-contacts.json: the Contacts column in the footer */
+const footerContacts = defineCollection({
+  loader: jsonArray('footer-contacts.json'),
+  schema: z.strictObject({
+    ...item,
+    type: z.enum(['email', 'phone', 'whatsapp', 'softcard']),
+    /** email address, phone/WhatsApp number in international form, or Softcard profile id */
+    value: z.string().min(1),
+  }),
+});
+
 const social = defineCollection({
   loader: jsonArray('social.json'),
   schema: z.strictObject({
@@ -426,6 +437,7 @@ export const collections = {
   branches,
   contacts,
   social,
+  'footer-contacts': footerContacts,
   licenses,
   clients,
   research,

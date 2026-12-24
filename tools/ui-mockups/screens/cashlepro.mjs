@@ -131,7 +131,7 @@ const book =
 
 export default {
   id: 'cashlepro',
-  bg: ['#fff7ed', '#ffedd5'],
+  bg: ['#eef5f9', '#dcebf3'],
   screens: {
     pos: { kind: 'mobile', html: pos },
     report: { kind: 'mobile', html: report },

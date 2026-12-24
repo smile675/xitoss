@@ -15,7 +15,6 @@ export interface Navigation {
   contact: NavLink;
   footer: {
     company: NavLink[];
-    products: NavLink[];
     supportLegal: NavLink[];
   };
 }
@@ -48,14 +47,12 @@ export async function getNavigation(): Promise<Navigation> {
     footer: {
       company: [
         about,
+        ...(services ? [{ label: 'Services', href: '/services' }] : []),
+        ...(products.length > 0 ? [{ label: 'Products', href: '/products' }] : []),
         ...(clients ? [clientsLink] : []),
         ...(research ? [researchLink] : []),
         { label: 'Contact', href: '/contact' },
       ],
-      products: products.map((product) => ({
-        label: product.name,
-        href: `/products/${product.id}`,
-      })),
       supportLegal: [
         { label: 'Support', href: '/support' },
         ...(faqs ? [{ label: 'FAQ', href: '/faq' }] : []),
