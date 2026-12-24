@@ -21,27 +21,9 @@ Local preview, Lighthouse 13.9 mobile (simulated slow 4G, 4× CPU). Local scores
 - Layout: no sideways scrolling at 360, 390 and 768 px; one H1 per page.
 - No mention of Xitoss Malaysia Sdn Bhd or a Malaysia office anywhere on the built site.
 
-## 1. Replace the sample data (`"sample": true`)
+## 1. Sample data: done (2026-12-25)
 
-Edit each entry, then delete its `"sample": true` line. Field types are in `docs/DATA_REFERENCE.md`.
-
-| File | Open | What to check |
-|---|---|---|
-| `src/data/company.json` | 2 | Story, mission, vision, values, proprietor bio |
-| `src/data/services.json` | 3 | Summaries, offerings, deliverables, engagement model |
-| `src/data/products.json` | 7 | Every description, feature, price wording, support note; add real screenshots in `public/images/products/` |
-| `src/data/faqs.json` | 11 | Every answer, especially the lifetime licence, CashelPro offline use, maintenance after year one |
-| `src/data/tech-choices.json` | 6 | The "Our tech selection" text |
-| `src/data/technologies.json` | 13 | Only tools you really use |
-| `src/data/industries.json` | 4 | Accounting, e-commerce, education, healthcare: keep only real ones |
-| `src/data/contacts.json` | 1 | `support@xitoss.com`: does this mailbox exist? |
-| Hidden for now (they still block the release until fixed or deleted) | | |
-| `src/data/licenses.json` | 2 | Real numbers and dates, or delete the entries |
-| `src/data/social.json` | 5 | Real profile URLs, or delete the entries |
-| `src/data/clients.json` | 6 | Real clients with consent, or delete the entries |
-| `src/data/research.json` | 3 | Real research, or delete the entries |
-
-Also check by eye (not flagged as sample): the phone and WhatsApp number **+60 11-1622 0501**, the head office address, and `stats.json` figures.
+On branch `content/release-data` the owner reviewed and confirmed every visible sample entry (products, FAQs, tech selection, technologies, the support mailbox). The hidden sample clients, research, licences and social links were deleted; add real ones later with `"live": true` and the sections reappear. `npm run check:release` passes.
 
 ## 2. Legal pages: done (2026-12-24)
 
@@ -49,7 +31,7 @@ All 27 `[TO CONFIRM]` points in `src/content/legal/` were answered by the owner 
 
 ## 3. Before opening the release PR
 
-- [ ] Part 1 done: `npm run check:release` says "Release check passed".
+- [x] `npm run check:release` says "Release check passed".
 - [ ] `npm run check` and `npm run build` pass.
 - [ ] Contact form: either leave it on "send by email", or set `contactFormEndpoint` (and `contactFormAccessKey`) in `site.json` and send a real test message.
 - [ ] Cloudflare setup done (DEVELOPMENT_GUIDE §12.4): repo connected, production branch `master`, non-production builds **off**, `NODE_VERSION` = `26`.

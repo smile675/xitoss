@@ -11,8 +11,7 @@
       "Mature, long-supported frameworks: a safe base for a system you will run for ten years."
     ],
     "order": 1,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "web-experiences",
@@ -26,8 +25,7 @@
       "Content sites ship almost no JavaScript, so they stay quick on low-cost phones and slow networks."
     ],
     "order": 2,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "high-traffic",
@@ -41,8 +39,7 @@
       "Small, single-file services are simple to deploy, scale and monitor."
     ],
     "order": 3,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "mobile",
@@ -56,8 +53,7 @@
       "Native Kotlin when an app needs deep access to hardware such as printers and scanners."
     ],
     "order": 4,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "data-ai",
@@ -75,8 +71,7 @@
       "Models go into your product through an API, not into a report that is read once."
     ],
     "order": 5,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "quick-tools",
@@ -90,7 +85,6 @@
       "A good way to test an idea with real users before investing in a larger system."
     ],
     "order": 6,
-    "live": true,
-    "sample": true
+    "live": true
   }
 ]
