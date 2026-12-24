@@ -1,14 +1,14 @@
 [
   {
-    "id": "cashlepro",
-    "name": "CashlePro",
+    "id": "cashelpro",
+    "name": "CashelPro",
     "groupId": "ready-to-use",
     "tagline": "Mobile POS for small retail vendors, with basic accounting built in.",
     "status": "live",
     "featured": true,
-    "logo": "/images/products/cashlepro-logo.svg",
-    "heroImage": "/images/products/cashlepro-hero.webp",
-    "problem": "Small shops and vendors often sell from a notebook and count cash at night. CashlePro turns a phone into a point of sale: record every sale in seconds, keep stock up to date and see the day's cash, expenses and profit without separate accounting software.",
+    "logo": "/images/products/cashelpro-logo.svg",
+    "heroImage": "/images/products/cashelpro-hero.webp",
+    "problem": "Small shops and vendors often sell from a notebook and count cash at night. CashelPro turns a phone into a point of sale: record every sale in seconds, keep stock up to date and see the day's cash, expenses and profit without separate accounting software.",
     "audience": [
       "Small shops and retail vendors",
       "Market stalls and kiosks",
@@ -43,15 +43,15 @@
     ],
     "screenshots": [
       {
-        "src": "/images/products/cashlepro-01.webp",
+        "src": "/images/products/cashelpro-01.webp",
         "alt": "Selling on the phone: product grid, cart and total"
       },
       {
-        "src": "/images/products/cashlepro-02.webp",
+        "src": "/images/products/cashelpro-02.webp",
         "alt": "Daily report with sales, profit, expenses and best sellers"
       },
       {
-        "src": "/images/products/cashlepro-03.webp",
+        "src": "/images/products/cashelpro-03.webp",
         "alt": "Cash book with money in and money out"
       }
     ],

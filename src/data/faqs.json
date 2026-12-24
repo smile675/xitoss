@@ -2,7 +2,7 @@
   {
     "id": "what-does-xitoss-do",
     "question": "What does Xitoss do?",
-    "answer": "We build software for businesses: ready-to-use applications such as Xitoss Distributor and CashlePro, custom systems, data analysis and research. We also run our own platforms, Softcard and KebunTrade.",
+    "answer": "We build software for businesses: ready-to-use applications such as Xitoss Distributor and CashelPro, custom systems, data analysis and research. We also run our own platforms, Softcard and KebunTrade.",
     "category": "general",
     "productId": null,
     "order": 1,
@@ -135,11 +135,11 @@
     "sample": true
   },
   {
-    "id": "cashlepro-offline",
-    "question": "Does CashlePro work without internet?",
+    "id": "cashelpro-offline",
+    "question": "Does CashelPro work without internet?",
     "answer": "Yes. Sales are saved on the device and sync to the accounting records when the connection comes back.",
     "category": "products",
-    "productId": "cashlepro",
+    "productId": "cashelpro",
     "order": 15,
     "live": true,
     "sample": true

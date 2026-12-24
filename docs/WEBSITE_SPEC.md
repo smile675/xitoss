@@ -14,7 +14,7 @@
 | Domain | https://www.xitoss.com |
 | Motto | **Built on Research. Driven by Data.** |
 | Services | Software Development · Data Science · Research & Development |
-| Products | **Ready for your business** (one-time payment, lifetime licence, easy customisation): CashlePro · Xitoss Distributor · HotelFront · ShopFront · Publisher. **Platforms we run:** Softcard (live at softcard.online) · KebunTrade |
+| Products | **Ready for your business** (one-time payment, lifetime licence, easy customisation): CashelPro · Xitoss Distributor · HotelFront · ShopFront · Publisher. **Platforms we run:** Softcard (live at softcard.online) · KebunTrade |
 | Language | **English only** |
 | Site type | Multi-page, static, data-driven website |
 

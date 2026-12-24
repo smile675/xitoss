@@ -19,7 +19,7 @@ We reply within 7 working days.
 
 ## Ready-to-use products (one-time licence)
 
-This covers CashlePro, Xitoss Distributor, HotelFront, ShopFront and Publisher.
+This covers CashelPro, Xitoss Distributor, HotelFront, ShopFront and Publisher.
 
 - **Before setup starts:** a full refund if you ask within 7 days of payment.
 - **After setup or customisation has started:** we refund the price minus the setup and customisation work already done. We will show you how the amount was worked out.

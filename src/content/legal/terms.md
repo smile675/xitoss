@@ -27,7 +27,7 @@ A quote is valid for 30 days. An order is accepted when you confirm it in writin
 
 ## Ready-to-use products and licences
 
-Our ready-to-use products (CashlePro, Xitoss Distributor, HotelFront, ShopFront and Publisher) are sold for a one-time payment with a lifetime licence.
+Our ready-to-use products (CashelPro, Xitoss Distributor, HotelFront, ShopFront and Publisher) are sold for a one-time payment with a lifetime licence.
 
 - The licence lets you use the product for your own business. What one licence covers (such as the number of outlets, users or installations) is stated in your quote or invoice.
 - You may customise the interface and settings, such as branding and colours, through the product's built-in setup. The source code is not supplied. Changes to the code are made by Xitoss on request.

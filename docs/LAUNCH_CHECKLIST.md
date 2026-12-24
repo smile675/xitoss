@@ -30,7 +30,7 @@ Edit each entry, then delete its `"sample": true` line. Field types are in `docs
 | `src/data/company.json` | 2 | Story, mission, vision, values, proprietor bio |
 | `src/data/services.json` | 3 | Summaries, offerings, deliverables, engagement model |
 | `src/data/products.json` | 7 | Every description, feature, price wording, support note; add real screenshots in `public/images/products/` |
-| `src/data/faqs.json` | 11 | Every answer, especially the lifetime licence, CashlePro offline use, maintenance after year one |
+| `src/data/faqs.json` | 11 | Every answer, especially the lifetime licence, CashelPro offline use, maintenance after year one |
 | `src/data/tech-choices.json` | 6 | The "Our tech selection" text |
 | `src/data/technologies.json` | 13 | Only tools you really use |
 | `src/data/industries.json` | 4 | Accounting, e-commerce, education, healthcare: keep only real ones |

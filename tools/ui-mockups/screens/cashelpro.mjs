@@ -1,4 +1,4 @@
-// CashlePro: mobile POS with basic accounting, for small retail vendors.
+// CashelPro: mobile POS with basic accounting, for small retail vendors.
 import { icon, photo, avatar, barChart, lineChart, page } from '../lib.mjs';
 
 const O = '#c2410c';
@@ -130,7 +130,7 @@ const book =
 </div><div style="position:absolute;right:18px;bottom:90px;width:54px;height:54px;border-radius:50%;background:${O};color:#fff;box-shadow:0 8px 20px -6px ${O}" class="row" ><span style="margin:auto">${icon('plus', 24)}</span></div>${tabs('Cash book')}</div>`);
 
 export default {
-  id: 'cashlepro',
+  id: 'cashelpro',
   bg: ['#eef5f9', '#dcebf3'],
   screens: {
     pos: { kind: 'mobile', html: pos },
