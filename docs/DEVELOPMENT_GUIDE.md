@@ -243,27 +243,25 @@ The site is fully static, so **no `@astrojs/cloudflare` adapter is needed**. Clo
 
 ### 12.2 Files in the repo (branch `chore/deploy-cloudflare`)
 
-**`wrangler.jsonc`** (repo root):
-```jsonc
-{
-  "name": "xitoss-website",
-  "compatibility_date": "2026-12-21",   // set to the day you first deploy
-  "assets": {
-    "directory": "./dist",
-    "not_found_handling": "404-page"     // serves src/pages/404.astro
-  }
-}
-```
+**`wrangler.jsonc`** (repo root): Worker name `xitoss-website`, assets from `./dist`.
+- `html_handling: "drop-trailing-slash"`: `/about` is served from `about.html`; `/about/` and `/about.html` redirect to `/about`, matching the canonical URLs.
+- `not_found_handling: "404-page"`: unknown paths get `dist/404.html` with status 404.
+- `compatibility_date`: the day of the first deploy.
 
-**`astro.config.mjs`**: set the canonical site URL. **Do not set `base`.**
-```js
-import { defineConfig } from 'astro/config';
-export default defineConfig({
-  site: 'https://www.xitoss.com',
-});
-```
+**`public/_headers`**: a one-year immutable cache for Astro's hashed files in `/_astro/`, plus `nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY` and a `Permissions-Policy` on every page.
 
-**`package.json`**: add `wrangler` as a dev dependency (`npm install -D wrangler`) and keep the normal `build` script (`astro build`).
+**`public/_redirects`**: `/index.html` → `/` (the old site was a single `index.html`).
+
+**`astro.config.mjs`**: `site: 'https://www.xitoss.com'`. **Do not set `base`.** No `@astrojs/cloudflare` adapter.
+
+**`package.json`**: `wrangler` is a dev dependency, used only for the local check below. The `build` script stays `astro build`.
+
+**Local check** (the same serving rules as Cloudflare):
+```sh
+npm run build
+npx wrangler dev        # http://localhost:8787
+```
+Checked 2026-12-24: pages, `/about/` and `/about.html` redirects, `/index.html` → `/`, the 404 page with status 404, `robots.txt`, the sitemap, favicons and the headers above.
 
 ### 12.3 Keep non-production builds out of Google
 
