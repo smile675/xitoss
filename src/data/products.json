@@ -55,7 +55,7 @@
         "alt": "Cash book with money in and money out"
       }
     ],
-    "pricingModel": "One-time payment with a lifetime licence. Includes an easy customisation setup for your interface and brand, initial setup and deployment by our team, and 1 year of free maintenance. Pricing on request.",
+    "pricingModel": null,
     "cta": {
       "label": "Request a demo",
       "href": "/contact",
@@ -65,7 +65,7 @@
     "sample": true,
     "order": 1,
     "support": {
-      "note": "Licence holders get help by email or WhatsApp. Mention your company name and what you were doing when the problem happened. The first year of maintenance is included with the licence.",
+      "note": "Licence holders get help by email or WhatsApp. Tell us your company name and what you were doing when the problem happened.",
       "link": null
     }
   },
@@ -120,7 +120,7 @@
         "alt": "Sales operations: orders by status and delivery tracking"
       }
     ],
-    "pricingModel": "One-time payment with a lifetime licence. Includes an easy customisation setup for your interface and brand, initial setup and deployment by our team, and 1 year of free maintenance. Pricing on request.",
+    "pricingModel": null,
     "cta": {
       "label": "Request a demo",
       "href": "/contact",
@@ -131,7 +131,7 @@
     "sample": true,
     "groupId": "ready-to-use",
     "support": {
-      "note": "Licence holders get help by email or WhatsApp. Mention your company name and what you were doing when the problem happened. The first year of maintenance is included with the licence.",
+      "note": "Licence holders get help by email or WhatsApp. Tell us your company name and what you were doing when the problem happened.",
       "link": null
     }
   },
@@ -187,7 +187,7 @@
         "alt": "Guest invoice with revenue and payment summaries"
       }
     ],
-    "pricingModel": "One-time payment with a lifetime licence. Includes an easy customisation setup for your interface and brand, initial setup and deployment by our team, and 1 year of free maintenance. Pricing on request.",
+    "pricingModel": null,
     "cta": {
       "label": "Request a demo",
       "href": "/contact",
@@ -197,7 +197,7 @@
     "sample": true,
     "order": 3,
     "support": {
-      "note": "Licence holders get help by email or WhatsApp. Mention your company name and what you were doing when the problem happened. The first year of maintenance is included with the licence.",
+      "note": "Licence holders get help by email or WhatsApp. Tell us your company name and what you were doing when the problem happened.",
       "link": null
     }
   },
@@ -257,7 +257,7 @@
         "alt": "Outlet POS with product grid, loyalty customer and payment"
       }
     ],
-    "pricingModel": "One-time payment with a lifetime licence. Includes an easy customisation setup for your interface and brand, initial setup and deployment by our team, and 1 year of free maintenance. Pricing on request.",
+    "pricingModel": null,
     "cta": {
       "label": "Request a demo",
       "href": "/contact",
@@ -267,7 +267,7 @@
     "sample": true,
     "order": 4,
     "support": {
-      "note": "Licence holders get help by email or WhatsApp. Mention your company name and what you were doing when the problem happened. The first year of maintenance is included with the licence.",
+      "note": "Licence holders get help by email or WhatsApp. Tell us your company name and what you were doing when the problem happened.",
       "link": null
     }
   },
@@ -327,7 +327,7 @@
         "alt": "Editorial dashboard with readers, article statuses and queue"
       }
     ],
-    "pricingModel": "One-time payment with a lifetime licence. Includes an easy customisation setup for your interface and brand, initial setup and deployment by our team, and 1 year of free maintenance. Pricing on request.",
+    "pricingModel": null,
     "cta": {
       "label": "Request a demo",
       "href": "/contact",
@@ -337,7 +337,7 @@
     "sample": true,
     "order": 5,
     "support": {
-      "note": "Licence holders get help by email or WhatsApp. Mention your company name and what you were doing when the problem happened. The first year of maintenance is included with the licence.",
+      "note": "Licence holders get help by email or WhatsApp. Tell us your company name and what you were doing when the problem happened.",
       "link": null
     }
   },

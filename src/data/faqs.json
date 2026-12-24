@@ -2,7 +2,7 @@
   {
     "id": "what-does-xitoss-do",
     "question": "What does Xitoss do?",
-    "answer": "We build our own software products (Softcard, KebunTrade and Xitoss Distributor) and offer software development, data science and research services to other businesses.",
+    "answer": "We build software for businesses: ready-to-use applications such as Xitoss Distributor and CashlePro, custom systems, data analysis and research. We also run our own platforms, Softcard and KebunTrade.",
     "category": "general",
     "productId": null,
     "order": 1,
@@ -11,7 +11,7 @@
   {
     "id": "how-to-start-a-project",
     "question": "How do I start a project with you?",
-    "answer": "Send us a message through the contact page, by email or on WhatsApp. Tell us what you need, and we will reply to discuss the scope.",
+    "answer": "Send us a message through the contact page, by email or on WhatsApp. We'll ask a few questions about your business, arrange a visit or a call, and then send a written quote.",
     "category": "general",
     "productId": null,
     "order": 2,
@@ -20,7 +20,7 @@
   {
     "id": "how-is-pricing-done",
     "question": "How is your pricing structured?",
-    "answer": "It depends on the product or project. Softcard has a free plan and a paid Premium subscription, with prices on softcard.online. Xitoss Distributor is a one-time payment with 1 year of free maintenance. Custom projects are priced on request, based on their scope.",
+    "answer": "Ready-to-use products are a one-time payment for a lifetime licence, priced on request. Custom projects get a fixed-price quote after we understand the work. Softcard has a free plan and a paid Premium plan, with prices on softcard.online.",
     "category": "billing",
     "productId": null,
     "order": 3,
@@ -56,8 +56,8 @@
   },
   {
     "id": "maintenance-after-year-one",
-    "question": "What happens after the first year of maintenance?",
-    "answer": "You can continue with a yearly maintenance plan, or keep using the software without it. We will send the options before the free year ends.",
+    "question": "What happens when the maintenance period ends?",
+    "answer": "You can renew the maintenance plan or keep using the software without it. The length of the first maintenance period is set in your quote, and we'll contact you before it ends.",
     "category": "billing",
     "productId": null,
     "order": 7,
@@ -97,7 +97,7 @@
   {
     "id": "distributor-setup-time",
     "question": "How long does it take to set up Xitoss Distributor?",
-    "answer": "Most setups take one to two weeks, including importing your products and customers and training your team.",
+    "answer": "It depends on how many products, customers and staff you have. We agree a go-live date in your quote, and the setup includes importing your data and training your team.",
     "category": "products",
     "productId": "xitoss-distributor",
     "order": 11,
@@ -147,7 +147,7 @@
   {
     "id": "one-time-licence",
     "question": "What does a one-time lifetime licence mean?",
-    "answer": "You pay once and can use that version of the product for as long as you like. Hosting, updates after the first year and new features can be added with an optional maintenance plan.",
+    "answer": "You pay once and can use your version of the product for as long as you like. Updates and fixes come with a maintenance plan, and hosting costs are separate.",
     "category": "billing",
     "productId": null,
     "order": 16,

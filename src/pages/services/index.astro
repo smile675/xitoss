@@ -1,26 +1,26 @@
 ---
-// Services overview (WEBSITE_SPEC §4.3): intro, a card per live service, how an
-// engagement runs, ways to work with us, contact band.
+// Services overview (WEBSITE_SPEC §4.3): intro, a card per live service, how each is
+// priced and run, contact band. (The shared process steps live on Home; each service page
+// has its own steps.)
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import Section from '../../components/Section.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
-import Step from '../../components/Step.astro';
 import Icon from '../../components/Icon.astro';
 import CTABand from '../../components/CTABand.astro';
 import { getLive } from '../../lib/data';
 
-const [services, steps] = await Promise.all([getLive('services'), getLive('process')]);
+const services = await getLive('services');
 ---
 
 <BaseLayout
   title="Services"
-  description="Software development, data science and research services from Xitoss, built on the same process as our own products."
+  description="Custom business software, data analysis and research from Xitoss, for shops, distributors, hotels, restaurants and traders."
 >
   <PageHeader
     eyebrow="Services"
     title="Software, data and research for your business"
-    intro="We take on the same kind of work we do for our own products: we research the problem, build the system and stay with it after launch."
+    intro="Custom systems, data work and research for shops, distributors, hotels, restaurants and traders. Every project begins with a visit or a call."
   >
     {services.length > 0 && (
       <ul class="mt-8 flex flex-wrap gap-2">
@@ -43,8 +43,8 @@ const [services, steps] = await Promise.all([getLive('services'), getLive('proce
   <Section
     tone="white"
     eyebrow="What we do"
-    title="Three services, one way of working"
-    intro="Pick one, or combine them: many projects start with research, move to a build and end with a dashboard."
+    title="Choose what you need"
+    intro="Many projects use more than one: research to understand the problem, a system to solve it, and a dashboard to see how it is going."
   >
     <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {services.map((service) => (
@@ -55,23 +55,7 @@ const [services, steps] = await Promise.all([getLive('services'), getLive('proce
     </ul>
   </Section>
 
-  <!-- 2. How an engagement runs -->
-  {steps.length > 0 && (
-    <Section
-      tone="dark"
-      eyebrow="How we work"
-      title="From first call to long-term support"
-      intro="Every engagement follows the same steps, so you always know what comes next."
-    >
-      <ol class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-        {steps.map((step, i) => (
-          <Step step={step} last={i === steps.length - 1} />
-        ))}
-      </ol>
-    </Section>
-  )}
-
-  <!-- 3. Ways to work with us -->
+  <!-- 2. Ways to work with us -->
   <Section
     tone="tint"
     eyebrow="Engagement"
@@ -99,5 +83,8 @@ const [services, steps] = await Promise.all([getLive('services'), getLive('proce
     </ul>
   </Section>
 
-  <CTABand title="Have a project in mind?" />
+  <CTABand
+    title="Have a project in mind?"
+    text="Send us a few lines about it. We'll come back with questions first, then a written quote."
+  />
 </BaseLayout>

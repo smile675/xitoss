@@ -2,32 +2,32 @@
   {
     "id": "research",
     "step": 1,
-    "title": "Research",
-    "description": "We study the problem, the people who have it and the data that describes it.",
+    "title": "Visit and listen",
+    "description": "We meet the owner and the staff, see how the work is done today and hear what slows it down.",
     "order": 1,
     "live": true
   },
   {
     "id": "design",
     "step": 2,
-    "title": "Design",
-    "description": "We turn what we learned into a clear plan, a data model and screens you can review.",
+    "title": "Study the data and the market",
+    "description": "We read your records and look at how others in your market work, so the plan is based on facts.",
     "order": 2,
     "live": true
   },
   {
     "id": "build",
     "step": 3,
-    "title": "Build",
-    "description": "We build in small, tested steps and show working software along the way.",
+    "title": "Build in steps",
+    "description": "We build a part, show it to you, and adjust before moving on.",
     "order": 3,
     "live": true
   },
   {
     "id": "launch-and-measure",
     "step": 4,
-    "title": "Launch and measure",
-    "description": "We deploy, watch how it is used and improve it based on the data.",
+    "title": "Launch and look after it",
+    "description": "We set it up, train your team and keep it running under a maintenance plan.",
     "order": 4,
     "live": true
   }

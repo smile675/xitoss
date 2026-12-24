@@ -14,7 +14,7 @@ interface Props {
 
 const {
   title = "Let's build something that lasts",
-  text = 'Tell us what you need, and we will get back to you.',
+  text = 'Write to us or send a WhatsApp message. You will hear back from a person, not a ticket system.',
 } = Astro.props;
 const contacts = await getLive('contacts');
 const email = contacts.find((c) => c.type === 'email' && c.primary);

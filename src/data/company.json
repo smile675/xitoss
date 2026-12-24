@@ -3,26 +3,26 @@
   "legalName": "Xitoss",
   "entityType": "Sole Proprietorship",
   "motto": "Built on Research. Driven by Data.",
-  "shortDescription": "Xitoss designs and builds modern, scalable software products for growing businesses — backed by real research and the data that matters.",
+  "shortDescription": "Xitoss is a small software company in Bangladesh. We get to know a business first, then build the software it needs.",
   "story": [
-    "Xitoss is a software company based in Sonaimuri, Noakhali, Bangladesh. We build our own products and take on software, data and research work for other businesses.",
-    "Every product starts with research: who it is for, what slows them down today, and which data would help them decide better. We then build it as a working product, not a prototype, and keep improving it from how it is actually used.",
-    "Today we offer ready-to-use business applications that companies buy once and shape to their brand (CashlePro, Xitoss Distributor, HotelFront, ShopFront and Publisher), and we run our own platforms: Softcard, professional profiles behind a printable QR code, and KebunTrade, a B2B marketplace for agricultural and poultry trade."
+    "Xitoss began with one client: a distributor who needed a better way to run sales. We spent time in the business, listened to the people doing the work and built a system around how they actually sold. That system became Xitoss Distributor, and the same approach led to the rest of our products.",
+    "Since then we have built software for small shops and retailers, distributors and wholesalers, hotels, restaurants, agricultural and poultry traders, and professionals who need a profile that represents them well. The work ranges from sales and stock systems to online stores, marketplaces and document management.",
+    "We still start every project the same way. We visit, talk with the owner and the staff, study the records they keep today and look at how others in the market do it. Only then do we write code."
   ],
-  "mission": "To build reliable, research-led software that helps growing businesses work faster and decide with data.",
-  "vision": "To be known for products that are grounded in real research and stay useful for years.",
+  "mission": "To give growing businesses software that fits the way they already work, so they spend less time on paperwork and more on their customers.",
+  "vision": "To be the software partner that small and growing businesses in our region trust for years, not for one project.",
   "values": [
     {
-      "title": "Research first",
-      "description": "We study the problem and the people who have it before we write code."
+      "title": "Listen first",
+      "description": "We learn the business from the people who run it before we suggest anything."
     },
     {
-      "title": "Data over opinion",
-      "description": "We measure how our products are used and let that guide what we build next."
+      "title": "Respect the data",
+      "description": "Sales sheets, ledgers and invoices tell us what the business really needs. We read them closely."
     },
     {
-      "title": "Built to last",
-      "description": "We choose simple, proven technology and maintain what we ship."
+      "title": "Stay close",
+      "description": "We are a small team. You talk to the people who build your software, before and after launch."
     }
   ],
   "foundedYear": 2024,
@@ -41,6 +41,5 @@
       "url": "https://softcard.online/p/ismail-hossain",
       "icon": "/images/products/softcard-icon.png"
     }
-  },
-  "sample": true
+  }
 }

@@ -146,6 +146,12 @@ const services = defineCollection({
     image: imagePath.nullable(),
     relatedProductIds: z.array(id),
     techChoiceIds: z.array(id),
+    /** how a project of this kind runs: 3-4 steps on the service page */
+    approach: z
+      .array(z.strictObject({ title: z.string().min(1), description: z.string().min(1) }))
+      .min(1),
+    /** the line in the contact band at the bottom of the service page */
+    ctaText: z.string().min(1),
   }),
 });
 
@@ -168,7 +174,8 @@ const products = defineCollection({
       z.strictObject({ icon, title: z.string().min(1), description: z.string().min(1) }),
     ),
     screenshots: z.array(z.strictObject({ src: imagePath, alt: z.string().min(1) })),
-    pricingModel: z.string().min(1),
+    /** this product's own pricing; null to use its group's pricingNote */
+    pricingModel: z.string().min(1).nullable(),
     cta: z.strictObject({ label: z.string().min(1), href, external: z.boolean() }),
     /** how customers of this product get help (Support page) */
     support: z.strictObject({
@@ -186,6 +193,10 @@ const productGroups = defineCollection({
     description: z.string().min(1),
     /** short selling points shown with the group, e.g. "One-time payment" */
     highlights: z.array(z.strictObject({ icon, label: z.string().min(1) })),
+    /** how every product in the group is paid for, stated once; null if each product has its own */
+    pricingNote: z.string().min(1).nullable(),
+    /** the line in the contact band on each product page of the group */
+    ctaText: z.string().min(1),
   }),
 });
 

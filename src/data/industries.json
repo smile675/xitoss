@@ -1,70 +1,58 @@
 [
   {
-    "id": "agriculture",
-    "icon": "sprout",
-    "name": "Agriculture & food supply",
-    "description": "Farms, cooperatives, processors and the traders who buy from them.",
+    "id": "retail",
+    "icon": "store",
+    "name": "Shops and retailers",
+    "description": "Small shops and vendors who want to sell faster and know their numbers.",
     "order": 1,
     "live": true
   },
   {
     "id": "distribution",
     "icon": "truck",
-    "name": "Distribution & wholesale",
-    "description": "Distributors supplying products to the retail market.",
+    "name": "Distributors and wholesalers",
+    "description": "Companies selling to the retail market, with field staff, orders and dues to track.",
     "order": 2,
+    "live": true
+  },
+  {
+    "id": "hospitality",
+    "icon": "bed-double",
+    "name": "Hotels and hospitality",
+    "description": "Hotels and guest houses taking bookings online and at the front desk.",
+    "order": 3,
+    "live": true
+  },
+  {
+    "id": "restaurants",
+    "icon": "utensils",
+    "name": "Restaurants and food",
+    "description": "Restaurants needing POS and ordering, and food businesses selling through a marketplace.",
+    "order": 4,
+    "live": true
+  },
+  {
+    "id": "agriculture",
+    "icon": "sprout",
+    "name": "Agriculture and poultry",
+    "description": "Farms and traders buying and selling agricultural and poultry products.",
+    "order": 5,
+    "live": true
+  },
+  {
+    "id": "brands",
+    "icon": "shopping-bag",
+    "name": "Brands and online sellers",
+    "description": "Brands selling online to customers and to other businesses.",
+    "order": 6,
     "live": true
   },
   {
     "id": "professionals",
     "icon": "briefcase-business",
-    "name": "Professionals & SMEs",
-    "description": "Professionals, consultants and small businesses that need to be easy to find and contact.",
-    "order": 3,
-    "live": true
-  },
-  {
-    "id": "retail",
-    "icon": "store",
-    "name": "Retail",
-    "description": "Shops and retailers buying from suppliers and distributors.",
-    "order": 4,
-    "live": true
-  },
-  {
-    "id": "accounting",
-    "icon": "calculator",
-    "name": "Accounting",
-    "description": "Bookkeeping, payroll and financial reporting.",
-    "order": 5,
-    "live": true,
-    "sample": true
-  },
-  {
-    "id": "e-commerce",
-    "icon": "shopping-cart",
-    "name": "E-commerce",
-    "description": "Online shops and marketplaces.",
-    "order": 6,
-    "live": true,
-    "sample": true
-  },
-  {
-    "id": "education",
-    "icon": "graduation-cap",
-    "name": "Education",
-    "description": "Schools, training providers and learning platforms.",
+    "name": "Professionals",
+    "description": "People who need a dedicated profile or portfolio that represents them.",
     "order": 7,
-    "live": true,
-    "sample": true
-  },
-  {
-    "id": "healthcare",
-    "icon": "heart-pulse",
-    "name": "Healthcare",
-    "description": "Clinics and healthcare providers.",
-    "order": 8,
-    "live": true,
-    "sample": true
+    "live": true
   }
 ]

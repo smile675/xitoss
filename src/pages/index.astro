@@ -117,8 +117,8 @@ const mottoSecond = mottoRest.join(' ');
       id="services"
       tone="white"
       eyebrow="What we do"
-      title="From research to a running product"
-      intro="Software, data and research services, built on the same process as our own products."
+      title="Three ways we can help"
+      intro="A system built for your business, a clear answer from your data, or a new idea tested before you invest in it."
     >
       <ul class="grid gap-5 md:grid-cols-3">
         {services.map((service) => (
@@ -182,11 +182,11 @@ const mottoSecond = mottoRest.join(' ');
         <div>
           <p class="text-eyebrow eyebrow-line text-accent-strong">Why {company.name}</p>
           <h2 id="why-title" class="mt-3 text-h2">
-            Built to work, and to keep working
+            We learn your business before we build for it
           </h2>
           <p class="mt-4 text-body-lg text-text-muted">
-            We are a small, research-led team. We build software the way we build our own products:
-            carefully, with data, and for the long run.
+            Xitoss started inside a distributor's sales office, and we still work that way: close to
+            the people who will use what we make.
           </p>
           <Button href="/about" variant="secondary" class="mt-7">
             About us
@@ -215,8 +215,8 @@ const mottoSecond = mottoRest.join(' ');
       id="how-we-work"
       tone="dark"
       eyebrow="How we work"
-      title="Research first, then build"
-      intro="Every project follows the same steps, whether it is our own product or yours."
+      title="Four steps from first visit to support"
+      intro="Whether you start with a ready product or something new, this is how it goes."
     >
       <ol class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, i) => (
@@ -245,8 +245,8 @@ const mottoSecond = mottoRest.join(' ');
       id="industries"
       tone="tint"
       eyebrow="Industries we serve"
-      title="Software for real businesses"
-      intro="Our products and services are shaped by the businesses that use them."
+      title="The businesses we know best"
+      intro="We have built software for each of these, and we understand how they work day to day."
     >
       <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {industries.map((industry) => (
@@ -317,5 +317,8 @@ const mottoSecond = mottoRest.join(' ');
   )}
 
   <!-- 11. Call to action -->
-  <CTABand />
+  <CTABand
+    title="Tell us about your business"
+    text="How do you work today, and what slows you down? Tell us, and we'll find the right way to fix it."
+  />
 </BaseLayout>

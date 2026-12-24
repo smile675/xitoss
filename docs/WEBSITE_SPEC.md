@@ -104,7 +104,8 @@ A **floating WhatsApp button** (primary WhatsApp contact) shows on every page.
 
 ### 4.3 Services `/services` and `/services/[id]`
 - **Overview:** an intro line plus a card for each live service.
-- **Detail:** name, summary, long description, "What we offer" (`offerings[]`), "What you get" (`deliverables[]`), engagement model text, the technology we would choose (the matching `tech-choices.json` entries from `techChoiceIds`), related products (resolved from `relatedProductIds`), the other services, and a call to action to contact.
+- **Detail:** name, summary, long description, "What we offer" (`offerings[]`), "What you get" (`deliverables[]`), engagement model text, the service's own steps (`approach[]`), the technology we would choose (the matching `tech-choices.json` entries from `techChoiceIds`; hidden when empty), related products (resolved from `relatedProductIds`), short links to the other services, and a contact band with the service's `ctaText`.
+- **No repeated blocks (owner, 2026-12-24):** the shared process steps (`process.json`) appear only on Home; shared licence terms are written once in the product group's `pricingNote`; every page has its own contact-band line.
 
 ### 4.4 Products `/products` and `/products/[id]`
 - **Overview:** products grouped by `product-groups.json` (numbered group header with title, description and highlights). A sticky pill bar jumps to each product and highlights the one in view. Each product is a two-column block: on the left, kept in view while scrolling (sticky on desktop), the logo, name, badge, tagline, problem, audience, pricing and buttons (CTA + "Product details"); on the right, scrolling past, a large demo UI (screenshot or drawn mockup), the feature cards and the screenshots. Blocks fade in as they scroll into view (not with reduced motion or without JS). On mobile everything stacks.

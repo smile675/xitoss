@@ -1,10 +1,8 @@
 ---
 // DESIGN §7 process step: 2 px accent top border (the last step uses the highlight),
 // step number in Space Grotesk, H3, text. Made for dark sections.
-import type { Item } from '../lib/data';
-
 interface Props {
-  step: Item<'process'>;
+  step: { step: number; title: string; description: string };
   last?: boolean;
 }
 

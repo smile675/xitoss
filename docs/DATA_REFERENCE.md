@@ -86,7 +86,9 @@ Run `npm run check:release`. It lists every `"sample": true` entry and every `[T
 | `engagementModel` ✱ | string | How the work is priced and run |
 | `image` ✱ | image path \| null | |
 | `relatedProductIds` ✱ | id[] | Ids from `products.json` (build fails on an unknown id) |
-| `techChoiceIds` ✱ | id[] | Ids from `tech-choices.json`: the "Tools we would use" tabs on the service page; `[]` hides them |
+| `techChoiceIds` ✱ | id[] | Ids from `tech-choices.json`: the "Which technology, and why" tabs on the service page; `[]` hides them |
+| `approach` ✱ | `{ title, description }[]` | 3–4 steps: how a project of this kind runs, shown on the service page (each service has its own) |
+| `ctaText` ✱ | string | The line in the contact band at the bottom of the service page |
 
 ## `products.json` (list)
 
@@ -103,7 +105,7 @@ Run `npm run check:release`. It lists every `"sample": true` entry and every `[T
 | `audience` ✱ | string[] | "Who it's for" |
 | `features` ✱ | `{ icon, title, description }[]` | `icon` Lucide icon ✱, `title` ✱, `description` ✱; shown on `/products` and the product page |
 | `screenshots` ✱ | `{ src, alt }[]` | `src` image path ✱, `alt` ✱ text describing the picture |
-| `pricingModel` ✱ | string | Text only; "Pricing on request" is fine |
+| `pricingModel` ✱ | string \| null | This product's own pricing text. `null` uses its group's `pricingNote`, so shared terms are written once |
 | `cta` ✱ | object | `label` ✱ string, `href` ✱ href, `external` ✱ boolean (opens in a new tab) |
 | `support` ✱ | object | `note` ✱ string (how this product's customers get help), `link` `{ label, href }` \| null (e.g. the product's own site). Shown on /support |
 
@@ -116,6 +118,8 @@ Groups products on Home and `/products`, in `order`. A group with no live produc
 | `title` ✱ | string | `"Ready for your business"` |
 | `description` ✱ | string | One or two sentences under the group title on `/products` |
 | `highlights` ✱ | `{ icon, label }[]` | Short selling points: `icon` Lucide icon ✱, `label` ✱ string (`"Lifetime licence"`) |
+| `pricingNote` ✱ | string \| null | How every product in the group is paid for, shown once under the group on /products and on each product page whose `pricingModel` is `null` |
+| `ctaText` ✱ | string | The line in the contact band on each product page of the group |
 
 ## `process.json` (list): "How we work"
 
