@@ -103,7 +103,7 @@ Compact and information-rich (owner decision, 2026-12-22). Every section after t
 5. **Company information:** legal name, entity type, proprietor, and the list of live licences (name, number, issuing authority, validity). A document image appears only if the licence has `showDocument: true`.
 
 ### 4.3 Services `/services` and `/services/[id]`
-- **Overview:** an intro line plus a card for each live service.
+- **Overview** (laid out like /products, owner 2026-12-24): a short header, a sticky jump bar with each service, then one complete block per service: number, icon, name, summary, description, how it is priced and run, "Discuss your project" (preselects the service on the contact form), then what we offer, how a project runs (`approach[]`), what you get and the products built with it. Each service is named once; no card grid repeats it.
 - **Detail:** name, summary, long description, "What we offer" (`offerings[]`), "What you get" (`deliverables[]`), engagement model text, the service's own steps (`approach[]`), the technology we would choose (the matching `tech-choices.json` entries from `techChoiceIds`; hidden when empty), related products (resolved from `relatedProductIds`), short links to the other services, and a contact band with the service's `ctaText`.
 - **No repeated blocks (owner, 2026-12-24):** the shared process steps (`process.json`) appear only on Home; shared licence terms are written once in the product group's `pricingNote`; every page has its own contact-band line.
 
