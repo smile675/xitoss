@@ -1,0 +1,30 @@
+[
+  {
+    "id": "email",
+    "type": "email",
+    "value": "info@xitoss.com",
+    "order": 1,
+    "live": true
+  },
+  {
+    "id": "phone",
+    "type": "phone",
+    "value": "+601116220501",
+    "order": 2,
+    "live": true
+  },
+  {
+    "id": "whatsapp",
+    "type": "whatsapp",
+    "value": "+601116220501",
+    "order": 3,
+    "live": true
+  },
+  {
+    "id": "softcard",
+    "type": "softcard",
+    "value": "ismail-hossain",
+    "order": 4,
+    "live": true
+  }
+]

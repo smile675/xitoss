@@ -159,7 +159,17 @@ const jsonLd = {
   <!-- pricing -->
   <Section eyebrow="Pricing" title="How you pay">
     <div class="flex flex-col gap-6 rounded-feature border border-line bg-surface p-6 md:flex-row md:items-center md:justify-between md:p-8">
-      <p class="max-w-prose text-body-lg text-text">{product.pricingModel}</p>
+      <div class="max-w-prose">
+        <p class="text-body-lg text-text">{product.pricingModel ?? group?.pricingNote}</p>
+        {!product.pricingModel && (
+          <a
+            href="/terms"
+            class="mt-2 inline-block text-small font-semibold text-accent-strong hover:underline"
+          >
+            How the licence works <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
       <Button href={product.cta.href} external={product.cta.external} class="shrink-0">
         {product.cta.label}
       </Button>
@@ -195,5 +205,5 @@ const jsonLd = {
     </Section>
   )}
 
-  <CTABand title={`Interested in ${product.name}?`} />
+  <CTABand title={`Interested in ${product.name}?`} text={group?.ctaText} />
 </BaseLayout>

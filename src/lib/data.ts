@@ -27,6 +27,7 @@ export type ItemCollection =
   | 'branches'
   | 'contacts'
   | 'social'
+  | 'footer-contacts'
   | 'licenses'
   | 'clients'
   | 'research'
@@ -45,6 +46,7 @@ const ALL_ITEM_COLLECTIONS: ItemCollection[] = [
   'branches',
   'contacts',
   'social',
+  'footer-contacts',
   'licenses',
   'clients',
   'research',

@@ -14,7 +14,7 @@
 | Domain | https://www.xitoss.com |
 | Motto | **Built on Research. Driven by Data.** |
 | Services | Software Development · Data Science · Research & Development |
-| Products | **Ready for your business** (one-time payment, lifetime licence, easy customisation): CashlePro · Xitoss Distributor · HotelFront · ShopFront · Publisher. **Platforms we run:** Softcard (live at softcard.online) · KebunTrade |
+| Products | **Ready for your business** (one-time payment, lifetime licence, easy customisation): CashelPro · Xitoss Distributor · HotelFront · ShopFront · Publisher. **Platforms we run:** Softcard (live at softcard.online) · KebunTrade |
 | Language | **English only** |
 | Site type | Multi-page, static, data-driven website |
 
@@ -93,7 +93,7 @@ Compact and information-rich (owner decision, 2026-12-22). Every section after t
 10. **FAQ preview:** up to 4 live FAQs that are not product-specific, with links to `/faq` and `/contact`.
 11. **Call to action band:** "Let's build something that lasts", plus email and WhatsApp from `contacts.json` (primary entries).
 
-A **floating WhatsApp button** (primary WhatsApp contact) shows on every page.
+**Floating action buttons** show on every page: back to top, share this page, WhatsApp (the primary WhatsApp contact) and the Softcard profile (the `softcard` entry in `footer-contacts.json`).
 
 ### 4.2 About `/about`
 1. Intro: `company.story` (2–3 paragraphs).
@@ -103,8 +103,9 @@ A **floating WhatsApp button** (primary WhatsApp contact) shows on every page.
 5. **Company information:** legal name, entity type, proprietor, and the list of live licences (name, number, issuing authority, validity). A document image appears only if the licence has `showDocument: true`.
 
 ### 4.3 Services `/services` and `/services/[id]`
-- **Overview:** an intro line plus a card for each live service.
-- **Detail:** name, summary, long description, "What we offer" (`offerings[]`), "What you get" (`deliverables[]`), engagement model text, the technology we would choose (the matching `tech-choices.json` entries from `techChoiceIds`), related products (resolved from `relatedProductIds`), the other services, and a call to action to contact.
+- **Overview** (laid out like /products, owner 2026-12-24): a short header, a sticky jump bar with each service, then one complete block per service: number, icon, name, summary, description, how it is priced and run, "Discuss your project" (preselects the service on the contact form), then what we offer, how a project runs (`approach[]`), what you get and the products built with it. Each service is named once; no card grid repeats it.
+- **Detail:** name, summary, long description, "What we offer" (`offerings[]`), "What you get" (`deliverables[]`), engagement model text, the service's own steps (`approach[]`), the technology we would choose (the matching `tech-choices.json` entries from `techChoiceIds`; hidden when empty), related products (resolved from `relatedProductIds`), short links to the other services, and a contact band with the service's `ctaText`.
+- **No repeated blocks (owner, 2026-12-24):** the shared process steps (`process.json`) appear only on Home; shared licence terms are written once in the product group's `pricingNote`; every page has its own contact-band line.
 
 ### 4.4 Products `/products` and `/products/[id]`
 - **Overview:** products grouped by `product-groups.json` (numbered group header with title, description and highlights). A sticky pill bar jumps to each product and highlights the one in view. Each product is a two-column block: on the left, kept in view while scrolling (sticky on desktop), the logo, name, badge, tagline, problem, audience, pricing and buttons (CTA + "Product details"); on the right, scrolling past, a large demo UI (screenshot or drawn mockup), the feature cards and the screenshots. Blocks fade in as they scroll into view (not with reduced motion or without JS). On mobile everything stacks.

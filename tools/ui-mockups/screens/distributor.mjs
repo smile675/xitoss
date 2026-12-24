@@ -200,7 +200,7 @@ const operations =
 
 export default {
   id: 'xitoss-distributor',
-  bg: ['#fdfbe9', '#eef6df'],
+  bg: ['#eef5f9', '#dcebf3'],
   screens: {
     storefront: { kind: 'desktop', html: storefront },
     home: { kind: 'desktop', html: home },

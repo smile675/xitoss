@@ -2,11 +2,11 @@
   {
     "id": "ready-to-use",
     "title": "Ready for your business",
-    "description": "Complete applications your company can buy once and use for good. Each one comes with an easy customisation setup, so you can shape the interface to your brand and the way you work.",
+    "description": "Complete applications you buy once and keep. We set each one up for you, put your brand on it and train your team.",
     "highlights": [
       {
         "icon": "badge-check",
-        "label": "One-time payment"
+        "label": "Pay once"
       },
       {
         "icon": "infinity",
@@ -14,15 +14,17 @@
       },
       {
         "icon": "paintbrush",
-        "label": "Easy customisation"
+        "label": "Your brand and colours"
       },
       {
         "icon": "server-cog",
-        "label": "Setup and deployment by us"
+        "label": "Installed by us"
       }
     ],
     "order": 1,
-    "live": true
+    "live": true,
+    "pricingNote": "One-time payment for a lifetime licence, priced on request. Your quote sets out what the licence covers and the maintenance plan.",
+    "ctaText": "Ask for a demo, and we'll show it working with your own products and your brand."
   },
   {
     "id": "platforms",
@@ -43,6 +45,8 @@
       }
     ],
     "order": 2,
-    "live": true
+    "live": true,
+    "pricingNote": null,
+    "ctaText": "Sign up on its own website, or ask us anything about it first."
   }
 ]

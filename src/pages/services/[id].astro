@@ -1,12 +1,11 @@
 ---
 // Service detail (WEBSITE_SPEC §4.3): hero with what you get, the description and how
-// it is priced, what we offer, how we work, the technology we would choose, related
+// it is priced, what we offer, how this kind of project runs, the technology, related
 // products, the other services, contact band. One page per live service.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
 import Section from '../../components/Section.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
 import Step from '../../components/Step.astro';
 import TechChooser from '../../components/TechChooser.astro';
 import ProductThumb from '../../components/ProductThumb.astro';
@@ -24,10 +23,9 @@ interface Props {
 }
 
 const { service } = Astro.props;
-const [company, services, steps, products, choices, technologies, pageUrl] = await Promise.all([
+const [company, services, products, choices, technologies, pageUrl] = await Promise.all([
   getCompany(),
   getLive('services'),
-  getLive('process'),
   getLiveByIds('products', service.relatedProductIds),
   getLiveByIds('tech-choices', service.techChoiceIds),
   getLive('technologies'),
@@ -112,7 +110,7 @@ const jsonLd = {
 
   <!-- what we offer -->
   {service.offerings.length > 0 && (
-    <Section id="offer" eyebrow="What we offer" title="What we can build for you">
+    <Section id="offer" eyebrow="What we offer" title="What we can do for you">
       <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {service.offerings.map((o, i) => (
           <li
@@ -132,29 +130,29 @@ const jsonLd = {
     </Section>
   )}
 
-  <!-- how we work -->
-  {steps.length > 0 && (
-    <Section
-      tone="dark"
-      eyebrow="How we work"
-      title="Research first, then build"
-      intro="The same steps we follow for our own products."
-    >
-      <ol class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-        {steps.map((step, i) => (
-          <Step step={step} last={i === steps.length - 1} />
-        ))}
-      </ol>
-    </Section>
-  )}
+  <!-- how a project of this kind runs -->
+  <Section
+    tone="dark"
+    eyebrow="How it runs"
+    title={`A ${service.name.toLowerCase()} project, step by step`}
+  >
+    <ol class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      {service.approach.map((a, i) => (
+        <Step
+          step={{ step: i + 1, title: a.title, description: a.description }}
+          last={i === service.approach.length - 1}
+        />
+      ))}
+    </ol>
+  </Section>
 
   <!-- technology we would choose -->
   {choices.length > 0 && (
     <Section
       tone="white"
       eyebrow="Our tech selection"
-      title="The tools we would choose"
-      intro="We pick the stack from what your system needs: reliability, speed, scale or a quick start."
+      title="Which technology, and why"
+      intro="Pick the kind of system you have in mind to see what we would build it with."
     >
       <TechChooser choices={choices} technologies={technologies} />
     </Section>
@@ -162,12 +160,7 @@ const jsonLd = {
 
   <!-- related products -->
   {products.length > 0 && (
-    <Section
-      tone="tint"
-      eyebrow="Built this way"
-      title="Products we built with this service"
-      intro="Our own products, built and run with the same team and methods."
-    >
+    <Section tone="tint" eyebrow="Built this way" title="Products we built with this service">
       <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((product) => (
           <li>
@@ -180,16 +173,27 @@ const jsonLd = {
 
   <!-- other services -->
   {others.length > 0 && (
-    <Section tone="white" eyebrow="Other services" title="Combine it with">
-      <ul class="grid gap-6 md:grid-cols-2">
+    <Section tone="white" eyebrow="Other services" title="Often combined with">
+      <ul class="grid gap-4 md:grid-cols-2">
         {others.map((s) => (
           <li>
-            <ServiceCard service={s} />
+            <a
+              href={`/services/${s.id}`}
+              class="card-lift flex items-center gap-4 rounded-card border border-line bg-surface p-5"
+            >
+              <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-btn bg-accent-pale/40 text-accent-strong">
+                <Icon name={s.icon} size={20} />
+              </span>
+              <span class="font-display text-[19px] font-semibold text-text">{s.name}</span>
+              <span class="ml-auto text-accent-strong" aria-hidden="true">
+                →
+              </span>
+            </a>
           </li>
         ))}
       </ul>
     </Section>
   )}
 
-  <CTABand title={`Talk to us about ${service.name.toLowerCase()}`} />
+  <CTABand title={`Talk to us about ${service.name.toLowerCase()}`} text={service.ctaText} />
 </BaseLayout>

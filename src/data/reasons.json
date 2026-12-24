@@ -1,49 +1,49 @@
 [
   {
-    "id": "research-first",
-    "icon": "microscope",
-    "title": "Research first",
-    "description": "We study the problem, the users and the data before we write code.",
+    "id": "we-visit",
+    "icon": "handshake",
+    "title": "We get to know you first",
+    "description": "We visit, talk with your staff and learn your business before we suggest a system.",
     "order": 1,
     "live": true
   },
   {
-    "id": "products-in-production",
-    "icon": "rocket",
-    "title": "Products in production",
-    "description": "We build and run our own products, so we know what it takes to keep software working.",
+    "id": "your-records",
+    "icon": "file-text",
+    "title": "Built from your own records",
+    "description": "Your sheets, ledgers and invoices shape the software, so it fits what you already do.",
     "order": 2,
     "live": true
   },
   {
-    "id": "ready-to-use",
-    "icon": "package-check",
-    "title": "Ready-to-use platforms",
-    "description": "Start from a working product instead of from zero, and avoid long waits.",
+    "id": "market-checked",
+    "icon": "search",
+    "title": "Checked against the market",
+    "description": "We look at what similar businesses and competitors use, and learn from it.",
     "order": 3,
     "live": true
   },
   {
-    "id": "setup-handled",
-    "icon": "server-cog",
-    "title": "Setup handled for you",
-    "description": "We take care of the initial setup and deployment, for a smooth launch.",
+    "id": "we-run-software",
+    "icon": "rocket",
+    "title": "We run software ourselves",
+    "description": "Softcard and KebunTrade are ours. We know what it takes to keep a system running every day.",
     "order": 4,
     "live": true
   },
   {
-    "id": "maintenance-included",
-    "icon": "shield-check",
-    "title": "Maintenance included",
-    "description": "Licensed products come with 1 year of free maintenance.",
+    "id": "ready-or-custom",
+    "icon": "package-check",
+    "title": "Ready-made or made for you",
+    "description": "If one of our products fits, you can start with it. If not, we build what you need.",
     "order": 5,
     "live": true
   },
   {
-    "id": "data-driven",
-    "icon": "chart-no-axes-combined",
-    "title": "Data you can use",
-    "description": "Reports and dashboards are part of the product, not an extra.",
+    "id": "people-you-know",
+    "icon": "messages-square",
+    "title": "People you know by name",
+    "description": "You talk to the same small team from the first visit to support after launch.",
     "order": 6,
     "live": true
   }
