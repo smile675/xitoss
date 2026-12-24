@@ -371,3 +371,9 @@ mark.to-confirm {
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
+
+/* decorative animations off screen (src/lib/play-when-visible.ts) */
+.anim-paused,
+.anim-paused * {
+  animation-play-state: paused !important;
+}

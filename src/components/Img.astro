@@ -14,6 +14,8 @@ interface Props {
   label?: string;
   /** above the fold: load eagerly */
   eager?: boolean;
+  /** the page's main image (its LCP): load eagerly with high fetch priority */
+  priority?: boolean;
   /** show in the screenshot frame (radius 12, frame background, border) */
   framed?: boolean;
   class?: string;
@@ -26,6 +28,7 @@ const {
   height,
   label,
   eager = false,
+  priority = false,
   framed = false,
   class: className,
 } = Astro.props;
@@ -47,7 +50,8 @@ const exists = Boolean(src) && existsSync(join(process.cwd(), 'public', src!));
       alt={alt}
       width={width}
       height={height}
-      loading={eager ? 'eager' : 'lazy'}
+      loading={eager || priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
       decoding="async"
       class="size-full object-cover"
     />
