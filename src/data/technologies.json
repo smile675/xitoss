@@ -133,8 +133,7 @@
     "name": "Spring Boot",
     "category": "backend",
     "order": 17,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "react",
@@ -142,8 +141,7 @@
     "name": "React",
     "category": "frontend",
     "order": 18,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "nextdotjs",
@@ -151,8 +149,7 @@
     "name": "Next.js",
     "category": "frontend",
     "order": 19,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "go",
@@ -160,8 +157,7 @@
     "name": "Go",
     "category": "language",
     "order": 20,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "nodedotjs",
@@ -169,8 +165,7 @@
     "name": "Node.js",
     "category": "backend",
     "order": 21,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "rabbitmq",
@@ -178,8 +173,7 @@
     "name": "RabbitMQ",
     "category": "backend",
     "order": 22,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "flutter",
@@ -187,8 +181,7 @@
     "name": "Flutter",
     "category": "mobile",
     "order": 23,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "kotlin",
@@ -196,8 +189,7 @@
     "name": "Kotlin",
     "category": "mobile",
     "order": 24,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "pandas",
@@ -205,8 +197,7 @@
     "name": "pandas",
     "category": "data",
     "order": 25,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "scikitlearn",
@@ -214,8 +205,7 @@
     "name": "scikit-learn",
     "category": "data",
     "order": 26,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "jupyter",
@@ -223,8 +213,7 @@
     "name": "Jupyter",
     "category": "data",
     "order": 27,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "fastapi",
@@ -232,8 +221,7 @@
     "name": "FastAPI",
     "category": "backend",
     "order": 28,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "nginx",
@@ -241,7 +229,6 @@
     "name": "NGINX",
     "category": "infrastructure",
     "order": 29,
-    "live": true,
-    "sample": true
+    "live": true
   }
 ]

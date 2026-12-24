@@ -51,8 +51,7 @@
     "category": "billing",
     "productId": null,
     "order": 6,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "maintenance-after-year-one",
@@ -61,8 +60,7 @@
     "category": "billing",
     "productId": null,
     "order": 7,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "source-code-ownership",
@@ -71,8 +69,7 @@
     "category": "general",
     "productId": null,
     "order": 8,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "support-channels",
@@ -81,18 +78,16 @@
     "category": "support",
     "productId": null,
     "order": 9,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
-    "id": "kebuntrade-launch",
-    "question": "When will KebunTrade launch?",
-    "answer": "KebunTrade is in its final stage of development. Contact us to be told when it opens for suppliers and traders.",
+    "id": "kebuntrade-join",
+    "question": "How do I join KebunTrade?",
+    "answer": "Sign up free at kebuntrade.com as a supplier or a trader. Suppliers then add their products; traders can browse and send enquiries.",
     "category": "products",
     "productId": "kebuntrade",
     "order": 10,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "distributor-setup-time",
@@ -101,8 +96,7 @@
     "category": "products",
     "productId": "xitoss-distributor",
     "order": 11,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "report-a-problem",
@@ -111,8 +105,7 @@
     "category": "support",
     "productId": null,
     "order": 12,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "remote-support",
@@ -121,8 +114,7 @@
     "category": "support",
     "productId": null,
     "order": 13,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "customise-ready-products",
@@ -131,8 +123,7 @@
     "category": "products",
     "productId": null,
     "order": 14,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "cashelpro-offline",
@@ -141,8 +132,7 @@
     "category": "products",
     "productId": "cashelpro",
     "order": 15,
-    "live": true,
-    "sample": true
+    "live": true
   },
   {
     "id": "one-time-licence",
@@ -151,7 +141,6 @@
     "category": "billing",
     "productId": null,
     "order": 16,
-    "live": true,
-    "sample": true
+    "live": true
   }
 ]

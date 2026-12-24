@@ -41,7 +41,6 @@
     "branchId": "bd-head-office",
     "primary": false,
     "order": 4,
-    "live": true,
-    "sample": true
+    "live": true
   }
 ]

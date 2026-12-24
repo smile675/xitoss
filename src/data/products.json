@@ -62,7 +62,6 @@
       "external": false
     },
     "live": true,
-    "sample": true,
     "order": 1,
     "support": {
       "note": "Licence holders get help by email or WhatsApp. Tell us your company name and what you were doing when the problem happened.",
@@ -128,7 +127,6 @@
     },
     "order": 2,
     "live": true,
-    "sample": true,
     "groupId": "ready-to-use",
     "support": {
       "note": "Licence holders get help by email or WhatsApp. Tell us your company name and what you were doing when the problem happened.",
@@ -194,7 +192,6 @@
       "external": false
     },
     "live": true,
-    "sample": true,
     "order": 3,
     "support": {
       "note": "Licence holders get help by email or WhatsApp. Tell us your company name and what you were doing when the problem happened.",
@@ -264,7 +261,6 @@
       "external": false
     },
     "live": true,
-    "sample": true,
     "order": 4,
     "support": {
       "note": "Licence holders get help by email or WhatsApp. Tell us your company name and what you were doing when the problem happened.",
@@ -334,7 +330,6 @@
       "external": false
     },
     "live": true,
-    "sample": true,
     "order": 5,
     "support": {
       "note": "Licence holders get help by email or WhatsApp. Tell us your company name and what you were doing when the problem happened.",
@@ -404,7 +399,6 @@
     },
     "order": 6,
     "live": true,
-    "sample": true,
     "groupId": "platforms",
     "support": {
       "note": "Sign in at softcard.online to manage your profile and plan. For account or billing questions, email support with the address you signed up with.",
@@ -476,7 +470,6 @@
     },
     "order": 7,
     "live": true,
-    "sample": true,
     "groupId": "platforms",
     "support": {
       "note": "Suppliers and traders manage listings and enquiries in their KebunTrade account. For account or listing problems, email support with your business name.",
