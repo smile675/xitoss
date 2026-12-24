@@ -43,13 +43,13 @@ Edit each entry, then delete its `"sample": true` line. Field types are in `docs
 
 Also check by eye (not flagged as sample): the phone and WhatsApp number **+60 11-1622 0501**, the head office address, and `stats.json` figures.
 
-## 2. Finish the legal pages (`[TO CONFIRM: …]`)
+## 2. Legal pages: done (2026-12-24)
 
-27 points in `src/content/legal/`: privacy policy 8, terms 10, refund policy 9. Each is highlighted in yellow on the page. Decide each one (warranty and liability with a lawyer), replace the placeholder with the final wording, and update `lastUpdated`.
+All 27 `[TO CONFIRM]` points in `src/content/legal/` were answered by the owner on branch `content/legal-pages`. Before launch, still have a lawyer read the warranty and liability section of the Terms. Name the email provider in the Privacy Policy ("Who we share it with") once it is chosen.
 
 ## 3. Before opening the release PR
 
-- [ ] Parts 1 and 2 done: `npm run check:release` says "Release check passed".
+- [ ] Part 1 done: `npm run check:release` says "Release check passed".
 - [ ] `npm run check` and `npm run build` pass.
 - [ ] Contact form: either leave it on "send by email", or set `contactFormEndpoint` (and `contactFormAccessKey`) in `site.json` and send a real test message.
 - [ ] Cloudflare setup done (DEVELOPMENT_GUIDE §12.4): repo connected, production branch `master`, non-production builds **off**, `NODE_VERSION` = `26`.

@@ -7,7 +7,7 @@ order: 2
 
 These terms apply when you use **xitoss.com** and when you buy software, licences or services from Xitoss. By using the website or placing an order, you agree to them.
 
-Our hosted platforms (such as Softcard and KebunTrade) have their own terms on their websites, which apply when you use them. [TO CONFIRM: links to each platform's terms]
+Our hosted platforms have their own terms on their websites, which apply when you use them: see [softcard.online](https://softcard.online) and [kebuntrade.com](https://kebuntrade.com).
 
 ## About us
 
@@ -23,24 +23,28 @@ Xitoss is a sole proprietorship registered in Bangladesh and owned by Ismail Hos
 
 Custom software, data science and research work is agreed in a written quote or proposal. That document sets out the scope, price, timeline and payment schedule, and it takes priority over these terms where the two differ.
 
-[TO CONFIRM: how long a quote stays valid, and how an order is accepted, such as a signed proposal or first payment]
+A quote is valid for 30 days. An order is accepted when you confirm it in writing (email is fine) and make the first payment.
 
 ## Ready-to-use products and licences
 
 Our ready-to-use products (CashlePro, Xitoss Distributor, HotelFront, ShopFront and Publisher) are sold for a one-time payment with a lifetime licence.
 
-- The licence lets you use the product for your own business. [TO CONFIRM: number of businesses, outlets, users or installations covered by one licence]
-- You may customise the interface and settings through the product's built-in setup. You may not resell, sublicense or redistribute the software. [TO CONFIRM: whether source code is supplied, and what the client may change]
+- The licence lets you use the product for your own business. What one licence covers (such as the number of outlets, users or installations) is stated in your quote or invoice.
+- You may customise the interface and settings, such as branding and colours, through the product's built-in setup. The source code is not supplied. Changes to the code are made by Xitoss on request.
+- You may not resell, sublicense or redistribute the software.
 - Xitoss keeps ownership of the software. You own your business data.
-- [TO CONFIRM: what "lifetime" covers, such as updates, new versions and server or hosting costs]
+- "Lifetime" means you may use the version you bought for as long as you like. Updates and fixes are included while a maintenance plan is active. Server and hosting costs are yours.
 
 ## Payment
 
-[TO CONFIRM: accepted payment methods, currency, deposit and instalment terms, and what happens if a payment is late]
+Payment is by bank transfer, in the currency shown on the invoice.
+
+- **Ready-to-use products:** paid in full before delivery.
+- **Custom projects:** a deposit, then payments in stages as set out in the quote.
 
 ## Delivery, setup and support
 
-[TO CONFIRM: what setup includes, the maintenance or support period included with each product or project (for example the 1-year maintenance mentioned on the website), and what support costs after it ends]
+What setup includes, and the maintenance and support period that comes with each product or project, are stated in your quote. After that period, you can continue with a maintenance plan, priced on request.
 
 ## Your responsibilities
 
@@ -52,13 +56,18 @@ You agree to:
 
 ## Intellectual property
 
-Unless a written agreement says otherwise, Xitoss keeps the rights to its products, code libraries and tools. [TO CONFIRM: who owns the code and designs of custom-built projects once they are paid for]
+Xitoss keeps the rights to its ready-to-use products and to its own reusable code libraries and tools.
+
+For a custom project, once you have paid in full, you own the code and designs made specifically for you. Where the project uses Xitoss's own libraries or tools, you receive a licence to use them as part of the project.
 
 The Xitoss name, logo and website content belong to Xitoss and may not be used without our permission.
 
 ## Warranty and liability
 
-[TO CONFIRM: any warranty given on delivered software, the limit of Xitoss's liability, and the losses it does not cover. This section should be written with a lawyer.]
+- We deliver software that works as described in your quote, and we fix defects you report during the maintenance period.
+- Apart from this, the software is provided without other warranties.
+- Xitoss's total liability for a product or project is limited to the amount you paid for it.
+- Xitoss is not liable for indirect losses, such as lost profit, lost data or business interruption.
 
 ## Cancellation and refunds
 
@@ -66,7 +75,7 @@ See our [Refund & Cancellation Policy](/refund-policy).
 
 ## Governing law
 
-[TO CONFIRM: the law that governs these terms and where disputes are settled, for example the laws of Bangladesh and the courts of Noakhali or Dhaka]
+These terms are governed by the laws of the country of the Xitoss office that issued your quote or invoice. For our head office, that is Bangladesh. Disputes are settled by the courts of that country.
 
 ## Changes to these terms
 
